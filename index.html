@@ -41,6 +41,78 @@ header{height:72px;border-bottom:1px solid var(--line);background:#041b28ed;back
 @media(max-width:850px){.authwrap{grid-template-columns:1fr;gap:24px;padding:34px 18px}.login-showcase{max-width:650px;margin:auto;text-align:center;padding:10px 0}.login-showcase p{margin-left:auto;margin-right:auto}.login-kicker{margin:auto}.reef-art{margin:25px auto 0}.login-facts{justify-content:center}.auth{justify-self:center}.login-showcase h1{font-size:clamp(2.8rem,10vw,4.7rem)}}
 .field{margin:13px 0}.field label{display:block;font-size:.83rem;color:#c8e8e2;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;background:#052432;border:1px solid #ffffff30;border-radius:10px;padding:12px;color:white;outline:none}.field textarea{min-height:75px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--teal)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.error{color:#ffb4aa;min-height:22px;font-size:.85rem}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.stat{background:#082735;padding:12px 16px;border-radius:12px;color:var(--muted)}.stat b{display:block;font-size:1.3rem;color:white}.inventory{display:grid;gap:12px;margin-top:16px}.invrow{display:grid;grid-template-columns:112px minmax(160px,1fr) 120px 100px auto;gap:13px;align-items:center;padding:13px;background:#082735;border:1px solid var(--line);border-radius:14px}.thumb{height:84px;width:112px;object-fit:cover;border-radius:10px;background:#124451}.thumbemoji{display:grid;place-items:center;font-size:2.5rem}.invrow h3{margin:0 0 4px}.invrow small{color:var(--muted)}.invrow label{font-size:.72rem;color:var(--muted);display:block;margin-bottom:5px}.invrow input{width:100%;min-width:0;background:#052432;border:1px solid #ffffff2c;border-radius:8px;padding:9px;color:white}.invactions{display:flex;gap:7px;flex-wrap:wrap}.notice{font-size:.8rem;color:#f5dba2;line-height:1.55;margin-top:20px}.empty{color:var(--muted);padding:25px;text-align:center}.buyrow{display:flex;gap:8px;margin-top:14px}.buyrow input{width:72px;background:#052432;color:white;border:1px solid #ffffff30;border-radius:9px;padding:9px}.buyrow button{flex:1}.cartbox{margin-top:24px}.cartline,.orderline{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.cartline small,.orderline small{color:var(--muted)}.checkoutgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.paymentqr{max-width:220px;max-height:220px;object-fit:contain;background:white;padding:8px;border-radius:12px}.ordercard{background:#082735;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.orderactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{display:inline-block;border-radius:999px;padding:5px 10px;background:#5b4b25;color:#ffe3a3;font-size:.75rem}.status.accepted{background:#174d3c;color:#a8f3cb}.status.rejected{background:#63363b;color:#ffc0b7}
 @media(max-width:760px){.invrow{grid-template-columns:82px 1fr 1fr}.thumb{width:82px;height:75px}.invrow .invdetails{grid-column:2/4}.invrow .invprice,.invrow .invstock{grid-row:2}.invrow .invactions{grid-column:1/-1}.formgrid{grid-template-columns:1fr}.contact{display:block}.contact .btn{margin-top:10px}.sectionhead{display:block}}
+
+/* Mobile-first refinements: preserve the underwater theme and existing functionality. */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden;min-width:320px}
+img,video,canvas,svg{max-width:100%}
+button,a,input,select,textarea{touch-action:manipulation}
+button,.btn,.pill{min-height:44px}
+input,select,textarea{font-size:16px}
+@media(max-width:760px){
+  header{height:62px}
+  .nav{padding:0 14px;gap:10px}
+  .logo{font-size:.94rem;letter-spacing:1.4px}
+  .navright{gap:7px;min-width:0}
+  .navright .pill,.navright .btn{padding:9px 11px;font-size:.78rem;white-space:nowrap}
+  .wrap{padding:18px 14px 48px}
+  .hero{min-height:300px;padding:38px 18px;border-radius:21px}
+  .hero h1{font-size:clamp(2.25rem,11vw,3.7rem);letter-spacing:-1.8px}
+  .hero p{font-size:.96rem;line-height:1.6}
+  .sectionhead{margin:34px 0 17px}
+  .sectionhead h2{font-size:1.55rem}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .fishcard{min-width:0;border-radius:15px}
+  .fishphoto{height:clamp(112px,35vw,175px)}
+  .fishphoto .emoji{font-size:3.5rem}
+  .fishbody{padding:12px}
+  .fishbody h3{font-size:.96rem;overflow-wrap:anywhere}
+  .fishdesc{font-size:.78rem;min-height:0;line-height:1.45}
+  .tag{font-size:.59rem;letter-spacing:1px}
+  .pricebar{align-items:flex-start;flex-direction:column;gap:5px;margin-top:12px}
+  .price{font-size:1.05rem}
+  .stock{font-size:.72rem}
+  .buyrow{gap:6px}
+  .buyrow input{width:58px;min-width:0}
+  .buyrow .btn{padding:10px 9px;font-size:.78rem}
+  .panel{padding:16px;border-radius:16px}
+  .checkoutgrid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .formgrid{grid-template-columns:minmax(0,1fr);gap:4px}
+  .field{min-width:0}
+  .field input,.field textarea,.field select{min-width:0;padding:13px}
+  .contact{margin-top:34px;padding:22px 18px;border-radius:18px}
+  .contact h2{font-size:1.45rem}
+  .contact .btn{width:100%;margin-top:12px}
+  .authwrap{min-height:calc(100svh - 62px);padding:25px 14px}
+  .auth{padding:23px 18px;border-radius:23px}
+  .login-showcase h1{font-size:clamp(2.5rem,12vw,4rem)}
+  .login-facts{gap:10px 16px}
+  .rolebuttons button{min-height:48px;padding:12px 6px;font-size:.83rem}
+  .invrow{grid-template-columns:72px minmax(0,1fr);gap:10px;padding:11px}
+  .thumb{width:72px;height:72px}
+  .invrow .invdetails{grid-column:2;min-width:0}
+  .invrow .invprice,.invrow .invstock{grid-column:1/-1;grid-row:auto}
+  .invrow .invactions{grid-column:1/-1}
+  .invactions .btn{flex:1}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat{padding:11px;font-size:.78rem;min-width:0}
+  .stat b{font-size:1.15rem}
+  .adminhead{align-items:flex-start}
+  .ordercard{padding:13px;overflow-wrap:anywhere}
+  .orderactions{display:grid;grid-template-columns:1fr}
+  .orderactions .btn{width:100%}
+  .cartline,.orderline{gap:8px;align-items:flex-start;font-size:.88rem}
+  .paymentqr{max-width:min(220px,100%)}
+  .panel h2{font-size:1.3rem}
+}
+@media(max-width:380px){
+  .grid{grid-template-columns:1fr}
+  .fishphoto{height:190px}
+  .nav{padding:0 10px}
+  .navright .pill,.navright .btn{padding:8px 9px;font-size:.72rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style></head>
 <body>
 <header><div class="nav"><div class="logo">SS <span>AQUATIC</span></div><div class="navright"><span id="who" class="muted"></span><button id="navLogout" class="pill hidden">Log out</button></div></div></header>
