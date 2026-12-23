@@ -113,6 +113,52 @@ input,select,textarea{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* SS AQUATIC PRO CONTROL ROOM */
+#adminScreen{background:radial-gradient(ellipse at 92% 4%,#0c7770 0,transparent 27%),linear-gradient(180deg,#041a27,#031521 72%);min-height:calc(100vh - 72px)}
+#adminScreen>.wrap{max-width:1440px;padding:34px 28px 64px;display:grid;grid-template-columns:238px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:26px;align-items:start}
+#adminScreen>.wrap>.adminhead{grid-column:1/-1;padding:24px 28px;margin-bottom:4px;border:1px solid #8df3df26;border-radius:24px;background:linear-gradient(115deg,#0b3545ed,#082b3aed 62%,#07504b);box-shadow:0 20px 55px #0003;position:relative;overflow:hidden}
+#adminScreen>.wrap>.adminhead:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #a7f5e61b;border-radius:50%;right:8%;top:-175px;box-shadow:0 0 0 22px #a7f5e608,0 0 0 48px #a7f5e605;pointer-events:none}
+#adminScreen>.wrap>.adminhead h1{font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-1.2px}
+#adminScreen .admintabs{grid-column:1;grid-row:2/4;position:sticky;top:94px;display:flex;flex-direction:column;gap:8px;margin:0;padding:13px;background:#082735;border:1px solid #ffffff19;border-radius:20px;box-shadow:0 16px 40px #0002}
+#adminScreen .admintabs button{text-align:left;min-height:49px;border:1px solid transparent;border-radius:12px;padding:12px 14px;background:transparent;color:#b9d9d7;font-weight:700;transition:background .18s,border .18s,transform .18s}
+#adminScreen .admintabs button:before{display:inline-block;width:25px;color:#76dccc;font-size:1rem}
+#adminScreen .admintabs button[data-pane="dashPane"]:before{content:"⌂"}
+#adminScreen .admintabs button[data-pane="notifyPane"]:before{content:"◉"}
+#adminScreen .admintabs button[data-pane="salesPane"]:before{content:"↗"}
+#adminScreen .admintabs button[data-pane="ordersPane"]:before{content:"▤"}
+#adminScreen .admintabs button[data-pane="productsPane"]:before{content:"◇"}
+#adminScreen .admintabs button[data-pane="paymentsPane"]:before{content:"▣"}
+#adminScreen .admintabs button:hover{background:#ffffff0a;border-color:#ffffff18;transform:translateX(2px)}
+#adminScreen .admintabs button.active{background:linear-gradient(100deg,#0d716c,#0b4d57);border-color:#5be2cf70;color:#f0fffb;box-shadow:inset 3px 0 #42e1c8,0 7px 18px #0002}
+#adminScreen .adminpane{grid-column:2;grid-row:2;min-width:0;animation:adminFade .22s ease-out}
+#adminScreen .adminpane.active{display:block}
+#adminScreen .panel{background:linear-gradient(145deg,#0b3545,#082938);border:1px solid #a7f5e61c;border-radius:20px;box-shadow:0 14px 36px #0002}
+#adminScreen .stat{background:linear-gradient(145deg,#0c3c4b,#082b39);border:1px solid #a7f5e61d;border-radius:16px;padding:18px 20px;min-height:88px;flex:1}
+#adminScreen .stat b{font-size:1.65rem;letter-spacing:-.5px;color:#eafffa;margin-bottom:5px}
+#adminScreen .salegrid .stat{min-height:100px}
+#adminScreen .ordercard{background:linear-gradient(145deg,#0b3545,#072735);border:1px solid #a7f5e625;border-radius:17px;padding:20px;box-shadow:0 10px 25px #0002}
+#adminScreen .ordercard strong{color:#eafffa}
+#adminScreen .orderactions .btn{border-radius:10px}
+#adminScreen .notification-item{padding:17px 12px;border-bottom:1px solid #a7f5e61c}
+#adminScreen .invrow{background:#082b39;border:1px solid #a7f5e61c;border-radius:16px}
+#adminScreen .field input,#adminScreen .field textarea,#adminScreen .field select{background:#041f2c;border-color:#ffffff24;border-radius:11px}
+#adminScreen .btn{border-radius:11px;box-shadow:0 7px 18px #19c5b022}
+#adminScreen .btn.alt{border:1px solid #a7f5e626;background:#124454}
+#adminScreen .notice{grid-column:2;grid-row:3;margin:18px 2px 0;padding:13px 16px;border:1px solid #f5dba233;border-radius:12px;background:#8c6b2312}
+@keyframes adminFade{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+ #adminScreen>.wrap{display:block;padding:20px 14px 48px}
+ #adminScreen>.wrap>.adminhead{padding:20px;margin-bottom:16px}
+ #adminScreen .admintabs{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 17px;padding:9px}
+ #adminScreen .admintabs button{text-align:left;padding:10px 9px;font-size:.82rem}
+ #adminScreen .adminpane{margin:0}
+ #adminScreen .notice{margin-top:16px}
+}
+@media(min-width:851px) and (max-width:1050px){
+ #adminScreen>.wrap{grid-template-columns:200px minmax(0,1fr);gap:16px;padding-left:18px;padding-right:18px}
+ #adminScreen .admintabs button{font-size:.84rem;padding:10px}
+}
 </style></head>
 <body>
 <header><div class="nav"><div class="logo">SS <span>AQUATIC</span></div><div class="navright"><span id="who" class="muted"></span><button id="navLogout" class="pill hidden">Log out</button></div></div></header>
