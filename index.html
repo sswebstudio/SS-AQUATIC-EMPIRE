@@ -234,6 +234,49 @@ header{background:#061a2df2;border-bottom-color:#8bcdf52b}
 
 /* Checkout and support improvements */
 #floatingWhatsApp{position:fixed;right:22px;bottom:22px;z-index:30;padding:13px 18px;border-radius:999px;background:#20b968;color:#042819;text-decoration:none;font-weight:900;box-shadow:0 12px 35px #0006;border:1px solid #b7ffd066}#floatingWhatsApp:hover{transform:translateY(-2px)}.tracking-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}.tracking-step{padding:12px 8px;text-align:center;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:var(--muted);font-size:.82rem}.tracking-step.done{border-color:#57bce880;background:#17618d44;color:#eaf7ff}.tracking-step.current{box-shadow:inset 0 0 0 1px #7bd1ff;color:#fff}@media(max-width:600px){#floatingWhatsApp{right:13px;bottom:13px;padding:12px 15px;font-size:.84rem}.tracking-step{font-size:.72rem;padding:10px 4px}}
+
+/* Customer storefront refresh */
+#customerScreen .wrap{max-width:1240px;padding-top:34px}
+#customerScreen .hero{position:relative;isolation:isolate;min-height:440px;padding:clamp(34px,6vw,76px);display:flex;align-items:center;justify-content:flex-start;text-align:left;background:radial-gradient(ellipse at 78% 48%,#0e8290 0,transparent 31%),radial-gradient(ellipse at 96% 8%,#176a83 0,transparent 34%),linear-gradient(118deg,#062536 0%,#073e50 56%,#07536a 100%);box-shadow:0 24px 70px #00131e80,inset 0 1px #ffffff18}
+#customerScreen .hero:before{content:"";position:absolute;z-index:-1;width:clamp(230px,32vw,390px);height:clamp(230px,32vw,390px);right:7%;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 36% 32%,#a7f5e6aa 0 2px,transparent 3px),radial-gradient(circle at 72% 25%,#a7f5e688 0 3px,transparent 4px),radial-gradient(circle at 22% 72%,#a7f5e666 0 2px,transparent 3px),radial-gradient(circle,#27b9c855 0%,#1584a044 48%,transparent 70%);border:1px solid #9cefff22;box-shadow:0 0 80px #2dd8dc22}
+#customerScreen .hero:after{content:"🐠";position:absolute;right:13%;top:50%;transform:translateY(-50%) rotate(-9deg);font-size:clamp(105px,17vw,205px);filter:drop-shadow(0 18px 24px #00121c88);animation:storeFishFloat 5s ease-in-out infinite}
+#customerScreen .hero-inner{position:relative;z-index:1;max-width:590px}
+#customerScreen .hero .eyebrow{display:inline-flex;padding:9px 13px;border:1px solid #9cefff55;border-radius:999px;background:#ffffff0c;letter-spacing:2px}
+#customerScreen .hero h1{font-size:clamp(2.8rem,6vw,5.2rem);max-width:620px;letter-spacing:-3.8px;line-height:.99;margin:23px 0 16px;text-wrap:balance}
+#customerScreen .hero h1 em{background:linear-gradient(90deg,#75d9f2,#b4f4e8);background-clip:text;-webkit-background-clip:text;color:transparent}
+#customerScreen .hero p{max-width:470px;font-size:1.04rem;color:#c7e8ef;line-height:1.75;margin:0 0 24px}
+#customerScreen .hero .btn{padding:14px 22px;background:linear-gradient(110deg,#a4f2e7,#6bc9ed);box-shadow:0 8px 26px #2bc4cb35;transition:transform .2s,box-shadow .2s}
+#customerScreen .hero .btn:hover{transform:translateY(-3px);box-shadow:0 13px 32px #2bc4cb55}
+.shop-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 42px}
+.shop-highlight{display:flex;align-items:center;gap:13px;padding:17px 19px;border:1px solid #8bd9ef26;border-radius:17px;background:linear-gradient(130deg,#0b3b50cc,#082c40cc);box-shadow:0 12px 28px #00131e30}
+.shop-highlight .highlight-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:13px;background:#5ed5dc18;font-size:1.3rem}
+.shop-highlight strong{display:block;font-size:.92rem;color:#e9fbff}
+.shop-highlight small{display:block;color:#9fc6d2;font-size:.77rem;margin-top:3px}
+#customerScreen .sectionhead{margin:48px 0 20px}
+#customerScreen .sectionhead h2{font-size:clamp(1.7rem,3vw,2.25rem);letter-spacing:-.7px}
+#customerScreen .categoryfilter select,#customerScreen #fishSearch{background:#082d40;border:1px solid #8bd9ef40;color:#effffb;border-radius:13px;min-height:46px;transition:border-color .2s,box-shadow .2s}
+#customerScreen .categoryfilter select:focus,#customerScreen #fishSearch:focus{outline:none;border-color:#72d8ee;box-shadow:0 0 0 3px #72d8ee20}
+#customerScreen .field:has(#fishSearch){margin:0 0 20px}
+#customerScreen .fishcard{position:relative;border-color:#8bd9ef26;background:linear-gradient(155deg,#10465a,#082b3c);box-shadow:0 12px 30px #00131e40;transition:transform .24s,border-color .24s,box-shadow .24s}
+#customerScreen .fishcard:hover{transform:translateY(-6px);border-color:#70d7e888;box-shadow:0 20px 38px #00131e70}
+#customerScreen .fishphoto{height:225px;background:radial-gradient(circle at 50% 35%,#237e89,#092e42 72%)}
+#customerScreen .fishphoto img{transition:transform .5s}
+#customerScreen .fishcard:hover .fishphoto img{transform:scale(1.055)}
+#customerScreen .fishbody{padding:19px}
+#customerScreen .fishbody h3{font-size:1.12rem}
+#customerScreen .price{color:#9ef0e2}
+#customerScreen .contact{border:1px solid #8bd9ef33;box-shadow:0 16px 40px #00131e50}
+@keyframes storeFishFloat{0%,100%{translate:0 0}50%{translate:0 -13px}}
+@media(max-width:720px){
+ #customerScreen .hero{min-height:500px;padding:35px 25px 190px}
+ #customerScreen .hero:before{width:205px;height:205px;right:8%;top:auto;bottom:2%;transform:none}
+ #customerScreen .hero:after{font-size:112px;right:19%;top:auto;bottom:6%;transform:rotate(-9deg)}
+ #customerScreen .hero h1{font-size:clamp(2.65rem,12vw,4rem)}
+ .shop-highlights{grid-template-columns:1fr;gap:10px;margin-bottom:30px}
+ #customerScreen .sectionhead{align-items:flex-start;flex-direction:column}
+ #customerScreen .categoryfilter,#customerScreen .categoryfilter select{width:100%}
+}
+@media(prefers-reduced-motion:reduce){#customerScreen .hero:after{animation:none}#customerScreen .fishcard,#customerScreen .fishphoto img{transition:none}}
 </style></head>
 <body>
 <header><div class="nav"><div class="logo">SS <span>AQUATIC</span></div><div class="navright"><span id="who" class="muted"></span><button id="navLogout" class="pill hidden">Log out</button></div></div></header>
@@ -254,6 +297,11 @@ header{background:#061a2df2;border-bottom-color:#8bcdf52b}
 </section></main>
 <main id="customerScreen" class="hidden"><div class="wrap">
 <section class="hero"><div class="hero-inner"><div class="eyebrow">A world beneath the surface</div><h1>Bring the <em>extraordinary</em><br>home.</h1><p>Browse available fish, check live stock and place your order directly. No account needed.</p><a class="btn" href="#collection" style="display:inline-block;text-decoration:none">Shop available fish ↓</a></div></section>
+<section class="shop-highlights" aria-label="Shopping benefits">
+ <div class="shop-highlight"><span class="highlight-icon">🐟</span><div><strong>Curated aquatic life</strong><small>Explore our current collection</small></div></div>
+ <div class="shop-highlight"><span class="highlight-icon">✦</span><div><strong>Live stock updates</strong><small>See availability before ordering</small></div></div>
+ <div class="shop-highlight"><span class="highlight-icon">💬</span><div><strong>Friendly WhatsApp support</strong><small>We're here to help with your order</small></div></div>
+</section>
 <section id="comingSoonSection" class="comingsoon-section hidden"><div class="sectionhead"><div><div class="eyebrow">On the horizon</div><h2>Coming Soon</h2><div class="muted">A preview of exciting new arrivals. Check back soon!</div></div><span class="comingsoon-pill">COMING SOON</span></div><div id="comingSoonProducts" class="grid"></div></section>
 <div class="sectionhead" id="collection"><div><div class="eyebrow">Current collection</div><h2>Find your next favourite.</h2><div class="muted">Prices and stock availability are updated by SS Aquatic.</div></div><div class="categoryfilter"><label for="shopCategory">Filter products</label><select id="shopCategory"><option value="All">All products</option><option value="Fish">Fish</option><option value="Aquarium lights">Aquarium lights</option><option value="Fish food">Fish food</option></select></div></div><div class="field"><label>Search products</label><input id="fishSearch" placeholder="Search fish, lights, food, calcium, vitamins…"></div><div id="customerProducts" class="grid"></div><div id="fishDetailModal" class="panel hidden" style="margin-top:18px"></div>
 <section class="panel cartbox" id="cartSection"><div class="adminhead"><div><div class="eyebrow">Your selection</div><h2 style="margin:7px 0">Shopping cart</h2></div><strong id="cartTotal">RM 0.00</strong></div><div id="cartItems" class="muted">Your cart is empty.</div><div class="checkoutgrid"><div><h3>Guest checkout</h3><p class="muted">No registration required. Enter your details so our team can confirm your order.</p><form id="checkoutForm"><div class="field"><label>Full name *</label><input id="orderName" required placeholder="Your name"></div><div class="field"><label>WhatsApp number *</label><input id="orderWhatsapp" required type="tel" placeholder="e.g. 60123456789"></div><div class="field"><label>House address *</label><textarea id="orderAddress" required placeholder="Full delivery address"></textarea></div><div class="field"><label>Email (optional)</label><input id="orderEmail" type="email" placeholder="you@example.com"></div><div class="field"><label>Payment method *</label><select id="orderPaymentMethod" required><option value="qr">QR payment</option><option value="bank_transfer">Bank account transfer</option></select></div><div class="field"><label>Promo code (optional)</label><input id="promoCode" placeholder="Enter voucher code"><button class="btn alt" type="button" id="applyPromo">Apply code</button><small id="promoMessage" class="muted"></small></div><div class="field"><label>Upload payment receipt / transaction screenshot *</label><input id="paymentReceipt" type="file" accept="image/*,.pdf" required><small class="muted">JPG, PNG, WEBP or PDF. Maximum file size: 20 MB.</small></div><div class="field"><label>Additional notes (optional)</label><textarea id="orderNotes" placeholder="Your preferred arrangement"></textarea></div><button class="btn" id="placeOrderBtn">Submit order & receipt →</button><p class="muted" style="font-size:.78rem">Your order will be pending until SS Aquatic accepts it. Stock is reserved when you submit.</p><div class="error" id="checkoutError"></div></form></div><div><h3>Payment details</h3><p class="muted">Choose QR payment or bank transfer. Submit your order and receipt; payment is only confirmed after our admin checks the actual transfer.</p><div id="customerPaymentInfo" class="panel">Payment details will appear here.</div></div></div></section>
