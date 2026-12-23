@@ -412,7 +412,6 @@ $('trackOrderBtn').onclick=async()=>{const result=$('trackResult'),number=$('tra
 <main id="agentScreen" class="hidden"><div class="wrap"><section class="panel"><div class="adminhead"><div><div class="eyebrow">SS AQUATIC RESELLER PORTAL</div><h1>Agent Dashboard</h1><p id="agentWelcome" class="muted"></p></div><button class="btn alt" id="agentLogout">Sign out</button></div><div id="agentPending" class="empty hidden">Your application is awaiting admin approval. Agent prices will appear once approved.</div><button class="btn" id="agentShopButton" type="button">Shop with agent prices →</button><div id="agentProducts" class="grid"></div></section></div></main>
 <script>
 
-let agentPrices={},currentAgentProfile=null;
 const SUPABASE_URL="https://nbdyholkhivwqlsyklbw.supabase.co";
 const SUPABASE_KEY="sb_publishable_TRnaRk1bShJaxNph0eg1Mw_Grj4x1dr";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
