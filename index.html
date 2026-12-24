@@ -452,6 +452,107 @@ header{background:#061a2df2;border-bottom-color:#8bcdf52b}
   }
 }
 
+
+/* Responsive layout refinement: balanced desktop, tablet and phone layouts */
+:root { color-scheme: dark; }
+html { width: 100%; overflow-x: clip; }
+body { min-width: 320px; width: 100%; overflow-x: clip; }
+.wrap { width: min(100% - 44px, 1360px); }
+.hero, .panel, .fishcard, .contact, .auth { min-width: 0; }
+.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+img { max-width: 100%; }
+button, .btn, input, select, textarea { max-width: 100%; }
+#customerScreen, #agentScreen, #adminScreen { min-width: 0; }
+#customerScreen .wrap, #agentScreen .wrap { width: min(100% - 44px, 1360px); }
+#adminScreen > .wrap { width: min(100% - 48px, 1480px); }
+#fishDetailModal .detail-shell { width: min(100%, 900px); }
+#fishDetailModal .detail-shell > * { min-width: 0; }
+@media (min-width: 1100px) {
+  .nav { padding-left: 28px; padding-right: 28px; }
+  .wrap { padding-top: 36px; padding-bottom: 84px; }
+  .hero { min-height: 430px; padding: 72px 48px; }
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+  .fishphoto { height: 225px; }
+  .fishbody { padding: 20px; }
+  .sectionhead { margin-top: 58px; }
+  #adminScreen > .wrap { grid-template-columns: 250px minmax(0, 1fr); column-gap: 28px; }
+  #adminScreen .admintabs { max-height: calc(100dvh - 120px); overflow-y: auto; }
+  #adminScreen .adminpane { min-width: 0; }
+  #adminScreen .inventory { min-width: 0; }
+}
+@media (min-width: 1500px) {
+  .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .fishphoto { height: 240px; }
+}
+@media (min-width: 769px) and (max-width: 1099px) {
+  .wrap, #customerScreen .wrap, #agentScreen .wrap { width: min(100% - 36px, 100%); padding-left: 18px; padding-right: 18px; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  #adminScreen > .wrap { display: block; width: 100%; padding: 22px 18px 52px; }
+  #adminScreen .admintabs { position: sticky; top: 72px; z-index: 30; display: flex; flex-direction: row; overflow-x: auto; white-space: nowrap; }
+  #adminScreen .admintabs button { flex: 0 0 auto; }
+  .authwrap { grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr); gap: 24px; padding-left: 24px; padding-right: 24px; }
+  .login-showcase h1 { font-size: clamp(2.8rem, 5vw, 4.4rem); }
+}
+@media (max-width: 768px) {
+  html { scroll-padding-top: 70px; }
+  .wrap, #customerScreen .wrap, #agentScreen .wrap { width: 100%; padding: 18px 14px 46px; }
+  header { position: sticky; top: 0; }
+  .nav { width: 100%; padding: 8px 14px; gap: 8px; }
+  .navright { flex-wrap: wrap; justify-content: flex-end; }
+  .hero { min-height: 290px; padding: 34px 18px; border-radius: 20px; }
+  .hero h1 { overflow-wrap: anywhere; }
+  .sectionhead { align-items: flex-start; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .fishcard, .fishbody, .pricebar { min-width: 0; }
+  .fishphoto { height: clamp(120px, 34vw, 190px); }
+  .fishbody h3, .fishdesc { overflow-wrap: anywhere; }
+  .contact { align-items: stretch; flex-direction: column; }
+  .contact .btn { width: 100%; }
+  .checkoutgrid { grid-template-columns: minmax(0, 1fr); }
+  .cartline, .orderline { flex-wrap: wrap; }
+  #adminScreen > .wrap { display: block; width: 100%; padding: 14px 12px 42px; }
+  #adminScreen .admintabs { top: 58px; max-width: calc(100vw); }
+  #adminScreen .adminpane, #adminScreen .panel { min-width: 0; max-width: 100%; }
+  #adminScreen .inventory { width: 100%; }
+  #agentScreen #agentProducts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #fishDetailModal:not(.hidden) { padding: 10px; }
+  #fishDetailModal > .detail-shell { width: 100%; padding: 14px; }
+  .tablewrap { max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 520px) {
+  .nav { align-items: flex-start; flex-direction: column; }
+  .navright { width: 100%; justify-content: space-between; gap: 6px; }
+  .navright > * { flex: 0 1 auto; }
+  #who { max-width: 56vw; }
+  .wrap, #customerScreen .wrap, #agentScreen .wrap { padding-left: 12px; padding-right: 12px; }
+  .hero { min-height: 270px; padding: 30px 15px; }
+  .hero h1 { font-size: clamp(2rem, 10vw, 3.2rem); letter-spacing: -1.4px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .fishphoto { height: clamp(112px, 36vw, 158px); }
+  .fishbody { padding: 10px; }
+  .fishbody h3 { font-size: .9rem; }
+  .fishdesc { font-size: .74rem; }
+  .price { font-size: 1rem; }
+  .buyrow { flex-wrap: wrap; }
+  .buyrow input { flex: 0 0 58px; }
+  .buyrow .btn { min-width: 0; }
+  .panel { padding: 14px; }
+  .formgrid { grid-template-columns: minmax(0, 1fr) !important; }
+  .stats, .salegrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #adminScreen .admintabs { margin-left: -12px; margin-right: -12px; }
+  #adminScreen .orderactions { grid-template-columns: minmax(0, 1fr); }
+  #agentScreen #agentProducts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .payment-qr-dialog { width: 100%; }
+}
+@media (max-width: 360px) {
+  .grid, #agentScreen #agentProducts { grid-template-columns: minmax(0, 1fr); }
+  .fishphoto { height: 190px; }
+  .navright { justify-content: flex-start; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
 </style></head>
 <body>
 <header><div class="nav"><div class="logo">SS <span>AQUATIC</span></div><div class="navright"><span id="who" class="muted"></span><button id="navLogout" class="pill hidden">Log out</button></div></div></header>
