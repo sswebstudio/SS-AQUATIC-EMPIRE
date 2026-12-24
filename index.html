@@ -985,7 +985,52 @@ $('competitionAdminPane')?.addEventListener('click',async e=>{const c=e.target.c
  function fill(){const sel=el('agentKitProduct');if(!sel)return false;const list=getProducts().filter(p=>p.is_active&&String(p.category||'').toLowerCase()!=='coming soon');if(!sel.options.length&&list.length)sel.innerHTML=list.map(p=>'<option value="'+String(p.id).replace(/"/g,'&quot;')+'">'+String(p.name||'Fish').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</option>').join('');const p=selected()||list[0];if(p){sel.value=p.id;const price=el('agentKitPrice');if(price&&!price.value){let n=Number(p.price_myr||0);if(p.size_options?.length)n=Math.min(...p.size_options.map(v=>Number(v.price_myr||0)));price.value=n.toFixed(2)}const wa=el('agentKitWhatsapp');if(wa&&!wa.value){try{wa.value=currentAgentProfile?.whatsapp||''}catch(e){}}return true}return false}
  function caption(){const p=selected();if(!p)return '';const price=Number((el('agentKitPrice')||{}).value||0);return '🐠 SS AQUATIC EMPIRE | '+p.name+'\nPrice: RM '+price.toFixed(2)+'\n'+(((el('agentKitCaption')||{}).value||'').trim()||p.description||'Beautiful fish, ready for a new home!')+'\nWhatsApp: '+((el('agentKitWhatsapp')||{}).value||'').trim()+'\nShop: '+location.origin+location.pathname+'?page=shop'}
  async function copy(value){const box=el('agentKitFallback');if(box){box.value=value;box.style.display='block';box.focus();box.select()}try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);if(box)box.style.display='none';return true}}catch(e){}try{return !!(box&&document.execCommand('copy'))}catch(e){return false}}
- function poster(){if(!fill()){status('No active fish could be loaded. Sign out, sign in again, then retry.');return}const p=selected(),c=el('agentPosterCanvas');if(!c){status('Poster area is missing. Refresh the page.');return}const price=Number((el('agentKitPrice')||{}).value);if(!Number.isFinite(price)||price<=0){status('Please enter a selling price greater than RM0.');return}try{const x=c.getContext('2d'),w=c.width,h=c.height;if(!x)throw Error('Canvas is unavailable.');const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#031725');g.addColorStop(.55,'#07515a');g.addColorStop(1,'#031725');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#a7f5e6';x.font='bold 42px Arial';x.fillText('SS AQUATIC EMPIRE',65,105);x.fillStyle='#fff';x.font='bold 76px Arial';x.fillText('FISH FOR SALE',65,205);x.fillStyle='#0b3948';x.fillRect(65,255,950,570);x.strokeStyle='#a7f5e6';x.lineWidth=8;x.strokeRect(85,275,910,530);x.fillStyle='#a7f5e6';x.font='bold 58px Arial';x.fillText(String(p.name||'Arowana').slice(0,25),65,940);x.fillStyle='#fff';x.font='bold 88px Arial';x.fillText('RM '+price.toFixed(2),65,1060);x.font='32px Arial';x.fillStyle='#d3f3ed';x.fillText(String((el('agentKitCaption')||{}).value||p.description||'Available now').slice(0,55),65,1140);x.fillStyle='#a7f5e6';x.font='bold 30px Arial';let agent='SS AQUATIC RESELLER';try{agent=currentAgentProfile?.full_name||agent}catch(e){}x.fillText('AGENT: '+String(agent).slice(0,28),65,1240);x.fillStyle='#fff';x.font='28px Arial';x.fillText('WhatsApp: '+String((el('agentKitWhatsapp')||{}).value||'').slice(0,32),65,1300);c.dataset.generated='yes';status('Poster generated successfully. Tap Download poster PNG.')}catch(e){console.error('Agent poster error',e);status('Poster error: '+e.message)}}
+ async function poster(){
+  if(!fill()){status('No active fish could be loaded. Sign out, sign in again, then retry.');return}
+  const p=selected(),c=el('agentPosterCanvas');
+  if(!c){status('Poster area is missing. Refresh the page.');return}
+  const price=Number((el('agentKitPrice')||{}).value);
+  if(!Number.isFinite(price)||price<=0){status('Please enter a selling price greater than RM0.');return}
+  const x=c.getContext('2d'),w=c.width,h=c.height;
+  if(!x){status('Your browser cannot create a poster.');return}
+  status('Preparing your premium fish poster and loading the fish photo…');
+  try{
+   const round=(ctx,xx,yy,ww,hh,r)=>{ctx.beginPath();ctx.moveTo(xx+r,yy);ctx.arcTo(xx+ww,yy,xx+ww,yy+hh,r);ctx.arcTo(xx+ww,yy+hh,xx,yy+hh,r);ctx.arcTo(xx,yy+hh,xx,yy,r);ctx.arcTo(xx,yy,xx+ww,yy,r);ctx.closePath()};
+   const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#071522');g.addColorStop(.48,'#103d43');g.addColorStop(1,'#06131f');x.fillStyle=g;x.fillRect(0,0,w,h);
+   // Fine ornamental border and header
+   x.strokeStyle='#c8a96b';x.lineWidth=3;x.strokeRect(28,28,w-56,h-56);x.strokeStyle='rgba(224,201,151,.45)';x.lineWidth=1;x.strokeRect(43,43,w-86,h-86);
+   x.textAlign='center';x.fillStyle='#e6cf9d';x.font='600 34px Georgia';x.fillText('S S   A Q U A T I C   E M P I R E',w/2,112);
+   x.fillStyle='#fff';x.font='italic 28px Georgia';x.fillText('A R O W A N A   &   O R N A M E N T A L   F I S H',w/2,162);
+   x.strokeStyle='#c8a96b';x.beginPath();x.moveTo(260,195);x.lineTo(820,195);x.stroke();
+   // Large fish photograph with a subtle gold frame
+   const ix=78,iy=230,iw=924,ih=620;
+   x.save();round(x,ix,iy,iw,ih,22);x.fillStyle='#102b35';x.fill();x.clip();
+   let photoLoaded=false;
+   if(p.image_path){
+    try{
+     const url=imageUrl('fish-images',p.image_path);
+     const im=new Image();im.crossOrigin='anonymous';
+     await Promise.race([new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=()=>reject(new Error('Fish photo could not be loaded'));im.src=url}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Photo loading timed out')),9000))]);
+     const scale=Math.max(iw/im.width,ih/im.height),sw=iw/scale,sh=ih/scale;
+     x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,ix,iy,iw,ih);photoLoaded=true;
+    }catch(photoErr){console.warn('Agent poster fish image:',photoErr)}
+   }
+   if(!photoLoaded){const ph=x.createLinearGradient(ix,iy,ix+iw,iy+ih);ph.addColorStop(0,'#174a50');ph.addColorStop(1,'#071b28');x.fillStyle=ph;x.fillRect(ix,iy,iw,ih);x.fillStyle='#f2dfb6';x.font='30px Georgia';x.fillText('FISH PHOTO UNAVAILABLE',w/2,iy+ih/2)}
+   // Soft lower photo fade for editorial finish
+   const fade=x.createLinearGradient(0,iy+ih-170,0,iy+ih);fade.addColorStop(0,'rgba(3,16,25,0)');fade.addColorStop(1,'rgba(3,16,25,.45)');x.fillStyle=fade;x.fillRect(ix,iy+ih-170,iw,170);x.restore();
+   x.strokeStyle='#d2b77f';x.lineWidth=4;round(x,ix,iy,iw,ih,22);x.stroke();
+   x.textAlign='center';x.fillStyle='#e8d2a3';x.font='600 26px Georgia';x.fillText(String(p.category||'PREMIUM COLLECTION').toUpperCase().slice(0,38),w/2,915);
+   x.fillStyle='#fff';x.font='bold 64px Georgia';let title=String(p.name||'Premium Fish');while(x.measureText(title).width>900&&title.length>8)title=title.slice(0,-1);x.fillText(title,w/2,990);
+   x.strokeStyle='#c8a96b';x.lineWidth=2;x.beginPath();x.moveTo(360,1030);x.lineTo(720,1030);x.stroke();
+   x.fillStyle='#e6cf9d';x.font='28px Georgia';x.fillText('SPECIAL OFFER',w/2,1085);
+   x.fillStyle='#fff';x.font='bold 76px Georgia';x.fillText('RM '+price.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}),w/2,1170);
+   const tagline=String((el('agentKitCaption')||{}).value||p.description||'Beautiful fish, ready for a new home!').trim();
+   x.fillStyle='#d9e4df';x.font='26px Arial';const short=tagline.length>72?tagline.slice(0,69)+'…':tagline;x.fillText(short,w/2,1225);
+   let agent='SS AQUATIC RESELLER';try{agent=currentAgentProfile?.full_name||agent}catch(e){}
+   x.fillStyle='#e6cf9d';x.font='bold 23px Arial';x.fillText(String(agent).slice(0,36)+'  |  WhatsApp: '+String((el('agentKitWhatsapp')||{}).value||'').slice(0,22),w/2,1290);
+   c.dataset.generated='yes';status(photoLoaded?'Elegant poster generated with your selected fish photo. Tap Download poster PNG.':'Poster generated, but this product has no accessible photo. Check its product image in Admin → Products.');
+  }catch(e){console.error('Agent poster error',e);status('Poster error: '+e.message)}
+ }
  document.addEventListener('click',async function(e){const b=e.target.closest('#generateAgentPoster,#copyAgentCaption,#copyAgentProductLink,#downloadAgentPoster');if(!b)return;e.preventDefault();e.stopPropagation();if(b.id==='generateAgentPoster'){poster();return}if(b.id==='copyAgentCaption'||b.id==='copyAgentProductLink'){fill();const value=b.id==='copyAgentCaption'?caption():location.origin+location.pathname+'?page=shop';if(!value){status('Select a fish before copying.');return}const ok=await copy(value);status(ok?'Copied successfully.':'Your text is selected below. Press Ctrl+C or use Copy on your phone.');return}if(b.id==='downloadAgentPoster'){const c=el('agentPosterCanvas');if(!c||c.dataset.generated!=='yes'){status('Generate the poster first.');return}try{const a=document.createElement('a');a.download='SS-Aquatic-Agent-Poster.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();status('Poster download started.')}catch(err){status('Download error: '+err.message)}}},true);
  document.addEventListener('change',function(e){if(e.target?.id==='agentKitProduct'){const p=selected(),price=el('agentKitPrice');if(p&&price){let n=Number(p.price_myr||0);if(p.size_options?.length)n=Math.min(...p.size_options.map(v=>Number(v.price_myr||0)));price.value=n.toFixed(2)}}});
  setTimeout(fill,500);
