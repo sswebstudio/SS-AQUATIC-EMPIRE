@@ -603,6 +603,20 @@ button, .btn, input, select, textarea { max-width: 100%; }
 #adminScreen .adminpane>.panel,#adminScreen .adminpane.panel{border-radius:18px}
 @media(max-width:1050px){.admintabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){#adminScreen>.wrap{padding:18px 13px 42px}.admin-workspace{padding:12px;margin:18px 0 21px;border-radius:17px}.admin-tools{display:grid;gap:12px}.admin-search{width:100%}.admintabs{grid-template-columns:1fr;gap:9px}.admin-nav-group{padding:11px}.admin-nav-items{grid-template-columns:repeat(2,minmax(0,1fr))}.admintabs .admin-nav-items button{font-size:.78rem;padding:9px 8px;gap:7px}.admin-nav-title{margin-bottom:8px}#adminScreen .adminhead{align-items:flex-start}#adminScreen .adminhead>.btn{width:100%}}
+
+/* Dedicated full-page admin workspaces */
+#adminScreen.admin-section-open>.wrap{display:block;max-width:1440px;padding:30px 28px 64px}
+#adminScreen.admin-section-open .admin-workspace{display:none}
+#adminScreen.admin-section-open .adminpane{display:none;grid-column:auto;grid-row:auto;width:100%;min-width:0;margin:0;animation:adminFade .2s ease-out}
+#adminScreen.admin-section-open .adminpane.active{display:block}
+#adminScreen.admin-section-open .adminpane>.admin-pagebar{display:flex;align-items:center;gap:22px;margin:0 0 20px;padding:15px 18px;border:1px solid #8df3df2b;border-radius:16px;background:linear-gradient(110deg,#0b3545f2,#082b3af2);box-shadow:0 10px 28px #0002}
+.admin-back-button{border:1px solid #8df3df44;border-radius:11px;padding:11px 15px;background:#104653;color:#eafffa;font-weight:750;cursor:pointer;white-space:nowrap}
+.admin-back-button:hover{background:#17616a}
+.admin-page-title{display:flex;flex-direction:column;gap:4px;min-width:0}
+.admin-page-title span{font-size:.65rem;letter-spacing:1.5px;font-weight:850;color:#83d9cc}
+.admin-page-title strong{font-size:1.18rem;color:#f0fffb}
+#adminScreen.admin-section-open .adminpane>.panel{width:100%}
+@media(max-width:650px){#adminScreen.admin-section-open>.wrap{padding:18px 13px 42px}#adminScreen.admin-section-open .adminpane>.admin-pagebar{align-items:flex-start;flex-direction:column;gap:12px;padding:13px}.admin-back-button{width:100%;text-align:left}}
 </style><style id="ss-aquatic-customer-background">
 /* Customer-facing 4K aquatic background — Admin remains independent */
 #customerScreen{
@@ -1077,9 +1091,20 @@ $('backToShop').onclick=async()=>{showScreen('customerScreen');await loadProduct
 async function refreshAdmin(){await Promise.all([loadProducts(),loadOrders(),loadPayment()]);renderInventory();await renderOrders();loadPaymentSettings();renderSales();renderCustomers();renderAdvancedDashboard()}
 $('refreshAdminDashboard')?.addEventListener('click',async()=>{const b=$('refreshAdminDashboard');b.disabled=true;b.textContent='Refreshing…';try{await Promise.all([loadProducts(),loadOrders(),loadPayment()]);renderInventory();await renderOrders();loadPaymentSettings();renderSales();renderCustomers();renderAdvancedDashboard()}catch(err){console.error('Dashboard refresh failed:',err);alert('Dashboard refresh failed: '+err.message)}finally{b.disabled=false;b.textContent='↻ Refresh dashboard'}});
 let knownOrderIds=new Set(), knownReceiptIds=new Set(), adminPoll=null, adminNotifications=[];
-function switchAdminPane(id){
+function switchAdminPane(id,fromHistory=false){
+ const pane=$(id);if(!pane)return;
+ const admin=$('adminScreen');
  document.querySelectorAll('.adminpane').forEach(x=>x.classList.toggle('active',x.id===id));
  document.querySelectorAll('.admintabs button').forEach(x=>x.classList.toggle('active',x.dataset.pane===id));
+ const sectionMode=id!=='dashPane';
+ admin?.classList.toggle('admin-section-open',sectionMode);
+ if(sectionMode){
+  let pagebar=pane.querySelector(':scope > .admin-pagebar');
+  if(!pagebar){pagebar=document.createElement('div');pagebar.className='admin-pagebar';pagebar.innerHTML='<button type="button" class="admin-back-button" data-admin-back>← Back to admin sections</button><div class="admin-page-title"><span>SS AQUATIC EMPIRE / WORKSPACE</span><strong></strong></div>';pane.insertBefore(pagebar,pane.firstChild)}
+  const navButton=document.querySelector('.admintabs button[data-pane="'+id+'"]');
+  pagebar.querySelector('.admin-page-title strong').textContent=navButton?.dataset.label||pane.querySelector('h2')?.textContent||'Workspace';
+ }
+ if(!fromHistory){const next=sectionMode?'#admin/'+id:'#admin';if(location.hash!==next)history.pushState({adminPane:id},'',next)}
  if(id==='homepageStatsPane')loadHomepageStatsAdmin();
  if(id==='reservationsPane')loadReservationsAdmin();
  if(id==='salesPane')renderSales();
@@ -1091,15 +1116,14 @@ function switchAdminPane(id){
  if(id==='galleryPane')loadGalleryAdmin();
  if(id==='agentsPane')loadAgentAdmin();
  if(id==='netflixRewardsPane')loadNetflixRewardAdmin();if(id==='competitionAdminPane')loadCompetitionAdmin();
- const pane=$(id);
- // Always bring the selected admin workspace back to the top on desktop and mobile.
- if(pane)setTimeout(()=>{
-  const admin=$('adminScreen');
-  const target=pane.getBoundingClientRect().top+window.scrollY-18;
-  window.scrollTo({top:Math.max(0,target),behavior:'smooth'});
- },40);
+ // Every workspace opens as a clean, full-width page view.
+ setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),40);
 }
 document.querySelectorAll('.admintabs button').forEach(b=>b.addEventListener('click',()=>switchAdminPane(b.dataset.pane)));
+// Dedicated admin page navigation with browser Back/Forward support.
+document.addEventListener('click',e=>{if(e.target.closest('[data-admin-back]'))switchAdminPane('dashPane')});
+window.addEventListener('popstate',()=>{const match=location.hash.match(/^#admin\/(.+)$/);switchAdminPane(match?match[1]:'dashPane',true)});
+
 // Admin section search: filters navigation only; it never hides or changes store data.
 const adminSectionSearch=$('adminSectionSearch');
 if(adminSectionSearch){adminSectionSearch.addEventListener('input',()=>{const q=adminSectionSearch.value.trim().toLowerCase();document.querySelectorAll('.admin-nav-group').forEach(group=>{let visible=0;group.querySelectorAll('.admin-nav-items button').forEach(button=>{const match=!q||String(button.dataset.label||button.textContent).toLowerCase().includes(q);button.hidden=!match;if(match)visible++});group.hidden=visible===0})})}
