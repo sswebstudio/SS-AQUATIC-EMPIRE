@@ -1703,4 +1703,49 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
   }
  },true);
 })();
+
+/* Reliable customer rewards and order-tracking actions. */
+(function(){
+ if(window.__ssCustomerActionsFix)return;window.__ssCustomerActionsFix=true;
+ const phoneDigits=v=>String(v||'').replace(/\\D/g,'');
+ const run=async(button,work)=>{
+  if(button.dataset.busy==='1')return;
+  const old=button.textContent;button.dataset.busy='1';button.disabled=true;button.textContent='Please wait…';
+  try{await work()}catch(err){console.error('Customer action failed:',err);const target=button.id==='trackOrderBtn'?'trackResult':button.id==='checkVouchersBtn'?'voucherResult':'loyaltyResult';const box=document.getElementById(target);if(box)box.textContent='Unable to complete this request: '+(err?.message||'Please try again.')}
+  finally{button.disabled=false;button.textContent=old;delete button.dataset.busy}
+ };
+ document.addEventListener('click',function(e){
+  const button=e.target?.closest?.('#checkVouchersBtn,#checkLoyaltyBtn,#trackOrderBtn');
+  if(!button)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  run(button,async()=>{
+   if(button.id==='checkVouchersBtn'){
+    const phone=document.getElementById('voucherWhatsapp').value.trim(),box=document.getElementById('voucherResult');
+    if(phoneDigits(phone).length<8){box.textContent='Enter a valid WhatsApp number.';return}
+    box.textContent='Checking vouchers…';
+    const {data,error}=await sb.rpc('get_customer_vouchers',{p_whatsapp:phone});if(error)throw error;
+    const available=(data||[]).filter(v=>v.status==='available'&&new Date(v.expires_at)>new Date());
+    box.innerHTML=available.length?available.map(v=>'<div class="panel" style="margin-top:10px"><strong>'+escapeHtml(v.code)+'</strong><p>RM '+Number(v.discount_myr).toFixed(2)+' off · Minimum spend RM '+Number(v.min_order_myr).toFixed(2)+'</p><small>Expires '+new Date(v.expires_at).toLocaleDateString()+'</small><button class="btn alt" type="button" data-copy-voucher="'+escapeHtml(v.code)+'">Copy code</button></div>').join(''):'No available vouchers yet. Your next-purchase voucher appears after payment is confirmed.';
+   }else if(button.id==='checkLoyaltyBtn'){
+    const phone=document.getElementById('loyaltyWhatsapp').value.trim(),out=document.getElementById('loyaltyResult');
+    if(phoneDigits(phone).length<8){out.textContent='Enter a valid WhatsApp number to check your rewards.';return}
+    out.textContent='Checking your rewards…';
+    const {data,error}=await sb.rpc('get_loyalty_balance_by_whatsapp',{p_whatsapp:phone});if(error)throw error;
+    if(!data?.length){out.textContent='No rewards account found for this WhatsApp number yet.';return}
+    const c=data[0],balance=Number(c.points_balance||0),next=100-(balance%100);
+    out.innerHTML='<div class="ordercard"><h2 style="margin:8px 0">'+balance+' points</h2><p>Lifetime points earned: '+Number(c.lifetime_earned||0)+'</p><p>Rewards available: RM '+(Math.floor(balance/100)*5).toFixed(2)+'</p><p>'+next+' more points until your next RM5 reward.</p><p class="muted">To redeem, contact SS Aquatic on WhatsApp. The discount is applied by our admin to your next order.</p></div>';
+   }else{
+    const result=document.getElementById('trackResult'),number=document.getElementById('trackOrderNumber').value.trim(),phone=document.getElementById('trackOrderWhatsapp').value.trim();
+    if(!number||phoneDigits(phone).length<8){result.textContent='Enter your Order ID and a valid WhatsApp number.';return}
+    result.textContent='Checking your order…';
+    const {data,error}=await sb.rpc('track_guest_order',{p_order_number:number,p_whatsapp:phone});if(error)throw error;
+    if(!data){result.textContent='No matching order found. Please check your Order ID and WhatsApp number.';return}
+    const steps=[['order_received','Order received'],['preparing','Preparing your fish'],['packed','Packed and ready'],['shipped','Shipped / Out for delivery'],['delivered','Delivered']],status=String(data.delivery_status||'order_received'),idx=steps.findIndex(x=>x[0]===status);
+    const timeline=steps.map((x,i)=>'<div class="tracking-step '+(i<=idx?'done ':'')+(i===idx?'current':'')+'">'+(i<=idx?'✓ ':'')+x[1]+'</div>').join(''),rejected=String(data.order_status)==='rejected';
+    result.innerHTML='<div class="ordercard"><div class="adminhead"><strong>'+escapeHtml(data.order_number)+'</strong><span class="status">'+(rejected?'Order rejected':escapeHtml(status.replaceAll('_',' ')))+'</span></div>'+(rejected?'<p>This order was rejected. Please contact SS Aquatic for assistance.</p>':'<div class="tracking-steps">'+timeline+'</div>')+'<p>Order status: <strong>'+escapeHtml(data.order_status)+'</strong></p><p>Payment status: <strong>'+escapeHtml(data.payment_status)+'</strong></p><p>Total: <strong>'+money(data.subtotal_myr)+'</strong></p>'+(data.courier_name?'<p>Courier: <strong>'+escapeHtml(data.courier_name)+'</strong></p>':'')+(data.tracking_number?'<p>Tracking number: <strong>'+escapeHtml(data.tracking_number)+'</strong></p>':'')+(data.delivery_note?'<p>Delivery note: '+escapeHtml(data.delivery_note)+'</p>':'')+(data.dispatched_at?'<p class="muted">Dispatched: '+new Date(data.dispatched_at).toLocaleString()+'</p>':'')+(data.delivered_at?'<p class="muted">Delivered: '+new Date(data.delivered_at).toLocaleString()+'</p>':'')+'<p class="muted">Status updates appear here when our team updates your order. Our admin will WhatsApp you as soon as possible.</p><a class="btn alt" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hi SS Aquatic, please update me on order '+data.order_number)+'">Ask about this order on WhatsApp ↗</a></div>';
+   }
+  });
+ },true);
+ document.addEventListener('click',e=>{const b=e.target?.closest?.('[data-copy-voucher]');if(!b)return;const code=b.dataset.copyVoucher;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(code).then(()=>b.textContent='Copied!').catch(()=>{b.textContent=code})}else b.textContent=code});
+})();
 </script></body></html>
