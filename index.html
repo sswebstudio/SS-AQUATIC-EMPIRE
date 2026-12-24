@@ -147,6 +147,7 @@ input,select,textarea{font-size:16px}
 #adminScreen .btn.alt{border:1px solid #a7f5e626;background:#124454}
 #adminScreen .notice{grid-column:2;grid-row:3;margin:18px 2px 0;padding:13px 16px;border:1px solid #f5dba233;border-radius:12px;background:#8c6b2312}
 @keyframes adminFade{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+#adminScreen .adminpane{scroll-margin-top:82px}
 @media(max-width:850px){
  #adminScreen>.wrap{display:block;padding:20px 14px 48px}
  #adminScreen>.wrap>.adminhead{padding:20px;margin-bottom:16px}
@@ -594,7 +595,7 @@ button, .btn, input, select, textarea { max-width: 100%; }
 </div></main>
 <main id="adminScreen" class="hidden"><div class="wrap">
 <div class="adminhead"><div><div class="eyebrow">SS Aquatic control room</div><h1 style="margin:8px 0">Store management</h1><p class="muted">Manage notifications, sales, orders, fish products and payment methods from separate sections.</p></div><button class="btn alt" id="backToShop">View customer shop</button></div>
-<nav class="admintabs" aria-label="Admin sections"><button class="active" data-pane="dashPane">Dashboard</button><button data-pane="promoPane">Promo codes</button><button data-pane="reviewPane">Reviews</button><button data-pane="referralsPane">Referrals</button><button data-pane="galleryPane">Customer Gallery</button><button data-pane="notifyPane">Notifications <span id="notificationBadge"></span></button><button data-pane="salesPane">Sales</button><button data-pane="customersPane">Customers</button><button data-pane="loyaltyPane">Loyalty Rewards</button><button data-pane="reservationsPane">Fish Reservations</button><button data-pane="ordersPane">Orders</button><button data-pane="agentsPane">Reseller Agents</button><button data-pane="productsPane">Products</button><button data-pane="paymentsPane">Payment methods</button><button data-pane="netflixRewardsPane">Netflix Rewards</button></nav>
+<nav class="admintabs" aria-label="Admin sections"><button class="active" data-pane="dashPane">Dashboard</button><button data-pane="agentsPane">Reseller Agents</button><button data-pane="ordersPane">Orders</button><button data-pane="productsPane">Products</button><button data-pane="promoPane">Promo codes</button><button data-pane="reviewPane">Reviews</button><button data-pane="referralsPane">Referrals</button><button data-pane="galleryPane">Customer Gallery</button><button data-pane="notifyPane">Notifications <span id="notificationBadge"></span></button><button data-pane="salesPane">Sales</button><button data-pane="customersPane">Customers</button><button data-pane="loyaltyPane">Loyalty Rewards</button><button data-pane="reservationsPane">Fish Reservations</button><button data-pane="paymentsPane">Payment methods</button><button data-pane="netflixRewardsPane">Netflix Rewards</button></nav>
 <section id="dashPane" class="adminpane active"><div class="stats"><div class="stat"><b id="listingCount">0</b>Products listed</div><div class="stat"><b id="stockCount">0</b>Fish in stock</div><div class="stat"><b id="orderCount">0</b>Orders to review</div></div><div class="panel"><div class="adminhead"><h2 style="margin:0">Store overview</h2><button class="btn alt" id="refreshAdminDashboard" type="button">↻ Refresh dashboard</button></div><p class="muted">Use the tabs above to open each part of your store. Keep this admin page open to receive live in-dashboard order and receipt alerts.</p><button class="btn alt" id="enableNotifications" type="button">Enable browser notifications</button><span class="muted" id="notificationPermission" style="margin-left:10px"></span></div><div id="adminKpiGrid" class="salegrid" style="margin-top:18px"><div class="stat"><b id="dashRevenue">RM 0.00</b>Paid revenue</div><div class="stat"><b id="dashAwaiting">0</b>Awaiting payment</div><div class="stat"><b id="dashLowStock">0</b>Low / out of stock</div></div><div class="panel" style="margin-top:18px"><h2>Recent activity</h2><div id="adminRecentOrders"><p class="muted">Loading…</p></div></div></section>
 <section id="notifyPane" class="adminpane panel"><div class="adminhead"><div><h2 style="margin:0">Notifications</h2><p class="muted">New orders and payment receipts appear here while the admin page is open.</p></div><button class="btn alt" id="clearNotifications" type="button">Clear alerts</button></div><div id="notificationsList"><div class="empty">No new notifications.</div></div></section>
 <section id="salesPane" class="adminpane"><div class="salegrid"><div class="stat"><b id="salesRevenue">RM 0.00</b>Paid sales</div><div class="stat"><b id="salesOrders">0</b>Total orders</div><div class="stat"><b id="salesPending">0</b>Pending orders</div></div><div class="panel" style="margin-top:18px"><h2>Sales summary</h2><p class="muted">Paid sales are calculated only from orders manually marked as paid by the admin.</p><div id="salesSummary"></div><div id="salesAnalytics" style="margin-top:18px"></div></div></section>
@@ -689,7 +690,21 @@ $('backToShop').onclick=async()=>{showScreen('customerScreen');await loadProduct
 async function refreshAdmin(){await Promise.all([loadProducts(),loadOrders(),loadPayment()]);renderInventory();await renderOrders();loadPaymentSettings();renderSales();renderCustomers();renderAdvancedDashboard()}
 $('refreshAdminDashboard')?.addEventListener('click',async()=>{const b=$('refreshAdminDashboard');b.disabled=true;b.textContent='Refreshing…';try{await Promise.all([loadProducts(),loadOrders(),loadPayment()]);renderInventory();await renderOrders();loadPaymentSettings();renderSales();renderCustomers();renderAdvancedDashboard()}catch(err){console.error('Dashboard refresh failed:',err);alert('Dashboard refresh failed: '+err.message)}finally{b.disabled=false;b.textContent='↻ Refresh dashboard'}});
 let knownOrderIds=new Set(), knownReceiptIds=new Set(), adminPoll=null, adminNotifications=[];
-function switchAdminPane(id){document.querySelectorAll('.adminpane').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.admintabs button').forEach(x=>x.classList.toggle('active',x.dataset.pane===id));if(id==='reservationsPane')loadReservationsAdmin();if(id==='salesPane')renderSales();if(id==='customersPane')renderCustomers();if(id==='loyaltyPane')loadLoyaltyAdmin();if(id==='promoPane')loadPromoAdmin();if(id==='reviewPane')loadReviewAdmin();if(id==='referralsPane')loadReferralAdmin();if(id==='galleryPane')loadGalleryAdmin();if(id==='agentsPane')loadAgentAdmin();if(id==='netflixRewardsPane')loadNetflixRewardAdmin();}
+function switchAdminPane(id){
+ document.querySelectorAll('.adminpane').forEach(x=>x.classList.toggle('active',x.id===id));
+ document.querySelectorAll('.admintabs button').forEach(x=>x.classList.toggle('active',x.dataset.pane===id));
+ if(id==='reservationsPane')loadReservationsAdmin();
+ if(id==='salesPane')renderSales();
+ if(id==='customersPane')renderCustomers();
+ if(id==='loyaltyPane')loadLoyaltyAdmin();
+ if(id==='promoPane')loadPromoAdmin();
+ if(id==='reviewPane')loadReviewAdmin();
+ if(id==='referralsPane')loadReferralAdmin();
+ if(id==='galleryPane')loadGalleryAdmin();
+ if(id==='agentsPane')loadAgentAdmin();
+ if(id==='netflixRewardsPane')loadNetflixRewardAdmin();
+ if(window.matchMedia('(max-width:850px)').matches){const pane=$(id);if(pane)setTimeout(()=>pane.scrollIntoView({behavior:'smooth',block:'start'}),40)}
+}
 document.querySelectorAll('.admintabs button').forEach(b=>b.addEventListener('click',()=>switchAdminPane(b.dataset.pane)));
 
 $('closeReserveModal').onclick=()=>$('fishReserveModal').classList.add('hidden');
@@ -705,10 +720,9 @@ $('clearNotifications').onclick=()=>{adminNotifications=[];renderAdminNotificati
 $('enableNotifications').onclick=async()=>{if(!('Notification' in window)){$('notificationPermission').textContent='This browser does not support notifications.';return}const permission=await Notification.requestPermission();$('notificationPermission').textContent=permission==='granted'?'Browser notifications enabled ✓': 'Permission not enabled. Keep the admin page open to see in-dashboard alerts.'};
 let ordersLoadError='';
 async function loadOrders(){
- const box=$('ordersList');
- if(box)box.innerHTML='<div class="empty">Loading customer orders…</div>';
+ // Keep the current cards visible while refreshing; never blank the order list during polling.
  const {data,error}=await sb.from('orders').select('*,order_items(*),payment_receipts(*)').order('created_at',{ascending:false});
- if(error){ordersLoadError=error.message;orders=[];console.error('Could not load customer orders:',error);return false}
+ if(error){ordersLoadError=error.message;console.error('Could not load customer orders:',error);return false}
  ordersLoadError='';
  orders=data||[];
  return true;
@@ -751,7 +765,24 @@ function renderCustomers(){
  const rows=Object.values(groups).sort((x,y)=>y.orders.length-x.orders.length);$('customerCount').textContent=rows.length+' customers';
  $('customersList').innerHTML=rows.length?rows.map(c=>{const latest=c.orders[0],total=c.orders.reduce((n,o)=>n+Number(o.subtotal_myr||0),0);return '<article class="ordercard" style="margin:12px 0"><div class="adminhead"><strong>'+escapeHtml(c.name)+'</strong><span>'+c.orders.length+' order(s)</span></div><p>WhatsApp: '+escapeHtml(c.whatsapp)+'</p><p>Address: '+escapeHtml(c.address)+'</p>'+(c.email?'<p>Email: '+escapeHtml(c.email)+'</p>':'')+'<p>Total order value: <strong>'+money(total)+'</strong></p><p class="muted">Latest: '+escapeHtml(latest.order_number)+' · '+new Date(latest.created_at).toLocaleDateString()+'</p><p class="muted">History: '+c.orders.map(o=>escapeHtml(o.order_number)+' ('+escapeHtml(o.order_status)+')').join(' · ')+'</p>'+(c.whatsapp?'<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/'+c.whatsapp.replace(/[^0-9]/g,'')+'">WhatsApp customer</a>':'')+'</article>'}).join(''):'<div class="empty">No customers recorded yet.</div>';
 }
-async function pollAdminUpdates(){const {data,error}=await sb.from('orders').select('id,order_number,customer_name,created_at,payment_status,order_status,payment_receipts(id)').order('created_at',{ascending:false}).limit(100);if(error){console.error('Notification refresh failed',error);return}const rows=data||[];for(const o of rows){if(!knownOrderIds.has(o.id)){addAdminAlert('New customer order',`${o.order_number} · ${o.customer_name} · ${o.order_status}`);knownOrderIds.add(o.id)}for(const receipt of (o.payment_receipts||[])){if(!knownReceiptIds.has(receipt.id)){addAdminAlert('Payment receipt received',`A receipt was uploaded for ${o.order_number}.`);knownReceiptIds.add(receipt.id)}}}await loadOrders();renderSales();renderAdvancedDashboard();}
+let adminPollBusy=false;
+async function pollAdminUpdates(){
+ if(adminPollBusy)return;
+ adminPollBusy=true;
+ try{
+  const {data,error}=await sb.from('orders').select('id,order_number,customer_name,created_at,payment_status,order_status,payment_receipts(id)').order('created_at',{ascending:false}).limit(100);
+  if(error){console.error('Notification refresh failed',error);return}
+  const rows=data||[];
+  for(const o of rows){
+   if(!knownOrderIds.has(o.id)){addAdminAlert('New customer order',`${o.order_number} · ${o.customer_name} · ${o.order_status}`);knownOrderIds.add(o.id)}
+   for(const receipt of (o.payment_receipts||[])){if(!knownReceiptIds.has(receipt.id)){addAdminAlert('Payment receipt received',`A receipt was uploaded for ${o.order_number}.`);knownReceiptIds.add(receipt.id)}}
+  }
+  const loaded=await loadOrders();
+  if(loaded)await renderOrders();
+  renderSales();renderAdvancedDashboard();
+ }catch(err){console.error('Admin background refresh failed:',err)}
+ finally{adminPollBusy=false}
+}
 function startAdminPolling(){if(adminPoll)clearInterval(adminPoll);knownOrderIds=new Set(orders.map(o=>o.id));knownReceiptIds=new Set(orders.flatMap(o=>(o.payment_receipts||[]).map(r=>r.id)));adminPoll=setInterval(pollAdminUpdates,15000);}
 
 let activeShopCategory='All';const accessoryCategories=['Aquarium lights','Fish food'];async function loadAgentPrices(){agentPrices={};const {data:{session}}=await sb.auth.getSession();if(!session)return;const {data}=await sb.from('agent_profiles').select('status').eq('user_id',session.user.id).maybeSingle();if(data?.status!=='approved')return;const {data:rows}=await sb.from('agent_product_prices').select('product_id,size_label,price_myr');(rows||[]).forEach(x=>agentPrices[x.product_id+'::'+(x.size_label||'')]=Number(x.price_myr))}
