@@ -1583,8 +1583,7 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
    if(redeem.disabled)return;
    const points=Number(redeem.dataset.redeemPoints),phone=redeem.dataset.redeemPhone;
    if(![100,200,500].includes(points)||!phone)return;
-   if(!confirm('Redeem '+points+' points for RM'+(points/20).toFixed(2)+' off? Apply this discount to the customer next order manually.'))return;
-   const old=redeem.textContent;redeem.disabled=true;redeem.textContent='Processing…';
+   const old=redeem.textContent;redeem.disabled=true;redeem.textContent='Redeeming…';
    try{const {error}=await sb.rpc('admin_redeem_loyalty',{p_whatsapp:phone,p_points:points});if(error)throw error;await refreshLoyalty()}
    catch(err){alert('Could not redeem points: '+(err.message||'Unknown error'));redeem.disabled=false;redeem.textContent=old}
    return;
