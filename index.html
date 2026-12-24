@@ -147,7 +147,7 @@ input,select,textarea{font-size:16px}
 #adminScreen .btn.alt{border:1px solid #a7f5e626;background:#124454}
 #adminScreen .notice{grid-column:2;grid-row:3;margin:18px 2px 0;padding:13px 16px;border:1px solid #f5dba233;border-radius:12px;background:#8c6b2312}
 @keyframes adminFade{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-#adminScreen .adminpane{scroll-margin-top:82px}
+#adminScreen .adminpane{scroll-margin-top:18px}
 @media(max-width:850px){
  #adminScreen>.wrap{display:block;padding:20px 14px 48px}
  #adminScreen>.wrap>.adminhead{padding:20px;margin-bottom:16px}
@@ -703,7 +703,13 @@ function switchAdminPane(id){
  if(id==='galleryPane')loadGalleryAdmin();
  if(id==='agentsPane')loadAgentAdmin();
  if(id==='netflixRewardsPane')loadNetflixRewardAdmin();
- if(window.matchMedia('(max-width:850px)').matches){const pane=$(id);if(pane)setTimeout(()=>pane.scrollIntoView({behavior:'smooth',block:'start'}),40)}
+ const pane=$(id);
+ // Always bring the selected admin workspace back to the top on desktop and mobile.
+ if(pane)setTimeout(()=>{
+  const admin=$('adminScreen');
+  const target=pane.getBoundingClientRect().top+window.scrollY-18;
+  window.scrollTo({top:Math.max(0,target),behavior:'smooth'});
+ },40);
 }
 document.querySelectorAll('.admintabs button').forEach(b=>b.addEventListener('click',()=>switchAdminPane(b.dataset.pane)));
 
