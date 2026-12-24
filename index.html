@@ -115,7 +115,11 @@ input,select,textarea{font-size:16px}
 
 
 /* SS AQUATIC PRO CONTROL ROOM */
-#adminScreen{background:radial-gradient(ellipse at 92% 4%,#0c7770 0,transparent 27%),linear-gradient(180deg,#041a27,#031521 72%);min-height:calc(100vh - 72px)}
+#adminScreen{background:linear-gradient(180deg,rgba(2,12,22,.76),rgba(2,12,22,.88)),url('admin-aquatic-background.png') center center/cover fixed;background-color:#031521;min-height:calc(100vh - 72px)}
+@media(max-width:850px){#adminScreen{background-attachment:scroll;background-position:center top}}
+#adminScreen>.wrap>.adminhead{background:linear-gradient(115deg,rgba(5,24,38,.94),rgba(5,34,48,.91) 62%,rgba(5,58,55,.9))}
+#adminScreen .admintabs{background:rgba(4,27,40,.94);backdrop-filter:blur(12px)}
+#adminScreen .panel,#adminScreen .stat,#adminScreen .ordercard{backdrop-filter:blur(10px)}
 #adminScreen>.wrap{max-width:1440px;padding:34px 28px 64px;display:grid;grid-template-columns:238px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:26px;align-items:start}
 #adminScreen>.wrap>.adminhead{grid-column:1/-1;padding:24px 28px;margin-bottom:4px;border:1px solid #8df3df26;border-radius:24px;background:linear-gradient(115deg,#0b3545ed,#082b3aed 62%,#07504b);box-shadow:0 20px 55px #0003;position:relative;overflow:hidden}
 #adminScreen>.wrap>.adminhead:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #a7f5e61b;border-radius:50%;right:8%;top:-175px;box-shadow:0 0 0 22px #a7f5e608,0 0 0 48px #a7f5e605;pointer-events:none}
