@@ -975,7 +975,8 @@ $('competitionAdminPane')?.addEventListener('click',async e=>{const c=e.target.c
 
 (async()=>{const {data:{session}}=await sb.auth.getSession();if(session?.user?.app_metadata?.role==='admin'){$('who').textContent='Admin · '+escapeHtml(session.user.email);showScreen('adminScreen');await refreshAdmin();switchAdminPane('dashPane');startAdminPolling()}else{await sb.auth.signOut().catch(()=>{});await loadProducts();await loadPayment();renderCart()}})();
 
-/* Independent delegated Agent Marketing Kit handlers */
+
+</script><script>/* Independent delegated Agent Marketing Kit handlers */
 (function(){
  function el(id){return document.getElementById(id)}
  function status(msg){const n=el('agentKitMessage');if(n){n.textContent=msg;n.style.whiteSpace='pre-wrap'}}
@@ -988,5 +989,4 @@ $('competitionAdminPane')?.addEventListener('click',async e=>{const c=e.target.c
  document.addEventListener('click',async function(e){const b=e.target.closest('#generateAgentPoster,#copyAgentCaption,#copyAgentProductLink,#downloadAgentPoster');if(!b)return;e.preventDefault();e.stopPropagation();if(b.id==='generateAgentPoster'){poster();return}if(b.id==='copyAgentCaption'||b.id==='copyAgentProductLink'){fill();const value=b.id==='copyAgentCaption'?caption():location.origin+location.pathname+'?page=shop';if(!value){status('Select a fish before copying.');return}const ok=await copy(value);status(ok?'Copied successfully.':'Your text is selected below. Press Ctrl+C or use Copy on your phone.');return}if(b.id==='downloadAgentPoster'){const c=el('agentPosterCanvas');if(!c||c.dataset.generated!=='yes'){status('Generate the poster first.');return}try{const a=document.createElement('a');a.download='SS-Aquatic-Agent-Poster.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();status('Poster download started.')}catch(err){status('Download error: '+err.message)}}},true);
  document.addEventListener('change',function(e){if(e.target?.id==='agentKitProduct'){const p=selected(),price=el('agentKitPrice');if(p&&price){let n=Number(p.price_myr||0);if(p.size_options?.length)n=Math.min(...p.size_options.map(v=>Number(v.price_myr||0)));price.value=n.toFixed(2)}}});
  setTimeout(fill,500);
-})();
-</script></body></html>
+})();</script></body></html>
