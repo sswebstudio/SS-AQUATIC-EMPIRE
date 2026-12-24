@@ -626,6 +626,117 @@ button, .btn, input, select, textarea { max-width: 100%; }
   #loginScreen .auth{max-width:440px;padding:24px}
 }
 </style>
+<style id="ss-aquatic-all-device-layout">
+/* Shared responsive foundation */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{width:100%;max-width:100%;overflow-x:hidden}
+img,video,canvas,svg,iframe{max-width:100%}
+button,input,select,textarea{font:inherit}
+button,.btn,a.btn{touch-action:manipulation}
+.wrap{width:100%;min-width:0}
+.panel,.card,.ordercard,.fishcard,.stat,.adminpane,.field,.formgrid>*{min-width:0}
+input,select,textarea{max-width:100%}
+table{max-width:100%}
+pre,code,.ordercard,.panel,.notice,.muted{overflow-wrap:anywhere}
+#customerScreen,#adminScreen,#agentScreen,#loginScreen{width:100%;max-width:100%;min-width:0}
+#customerScreen .wrap,#adminScreen>.wrap,#agentScreen>.wrap{width:100%;min-width:0}
+#customerScreen .hero-inner,#customerScreen .sectionhead>*{min-width:0}
+#customerScreen .grid,#customerScreen .competition-grid,#customerScreen .directory-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+#agentScreen .agent-kit-grid,#agentScreen .formgrid{min-width:0}
+#agentScreen canvas{display:block;max-width:100%;height:auto}
+#loginScreen .auth{width:min(100%,465px);min-width:0}
+.modal,.modal-backdrop,[role=dialog]{max-width:100vw}
+.modal{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+button,a.btn,.btn{min-height:42px}
+:focus-visible{outline:2px solid #8bdcff;outline-offset:2px}
+@media(min-width:851px) and (max-width:1100px){
+ .wrap{padding-left:20px;padding-right:20px}
+ #customerScreen .wrap{padding-left:22px;padding-right:22px}
+ #adminScreen>.wrap{grid-template-columns:205px minmax(0,1fr);column-gap:18px;padding:26px 18px 52px}
+ #adminScreen .admintabs{padding:10px}
+ #adminScreen .admintabs button{padding:10px 11px;font-size:.88rem}
+ #adminScreen .stats{gap:9px}
+ #adminScreen .stat{padding:14px}
+ #agentScreen>.wrap{padding-left:22px;padding-right:22px}
+}
+@media(max-width:850px){
+ html,body{overflow-x:hidden}
+ .wrap{padding:20px 14px 44px}
+ .hero{min-height:350px;padding:36px 22px;border-radius:20px}
+ .hero h1{font-size:clamp(2.15rem,9vw,3.6rem);letter-spacing:-1.5px}
+ .sectionhead{margin:32px 0 18px;align-items:flex-start;flex-wrap:wrap}
+ .sectionhead h2{font-size:clamp(1.45rem,6vw,2rem)}
+ .contact{flex-direction:column;align-items:flex-start;padding:22px}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:13px}
+ .formgrid,.grid2,.grid3{grid-template-columns:minmax(0,1fr)!important}
+ .buyrow{flex-wrap:wrap}
+ .buyrow input{min-width:78px;min-height:44px}
+ .buyrow button{min-height:44px}
+ .authwrap{width:100%;min-height:calc(100dvh - 60px);padding:22px 14px;gap:16px}
+ #customerScreen .wrap{padding:20px 14px 42px}
+ #customerScreen .hero{min-height:370px;padding:30px 22px;text-align:left}
+ #customerScreen .hero:before{right:-10%;opacity:.55}
+ #customerScreen .hero:after{right:2%;opacity:.55}
+ #adminScreen>.wrap{display:block;padding:16px 12px 38px}
+ #adminScreen>.wrap>.adminhead{padding:17px 15px;border-radius:17px}
+ #adminScreen .admintabs{position:sticky;top:58px;z-index:40;display:flex;flex-direction:row;flex-wrap:nowrap;gap:7px;margin:0 -12px 14px;padding:9px 12px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;border-radius:0 0 14px 14px}
+ #adminScreen .admintabs button{flex:0 0 auto;width:auto;min-width:max-content;min-height:44px;padding:10px 12px;white-space:nowrap;text-align:center;font-size:.84rem}
+ #adminScreen .admintabs button:before{width:auto;margin-right:6px}
+ #adminScreen .adminpane,#adminScreen .notice{width:100%;min-width:0}
+ #adminScreen .panel{padding:14px}
+ #adminScreen .stats,#adminScreen .salegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #adminScreen .stat{min-width:0;padding:12px}
+ #adminScreen .stat b{font-size:1.25rem}
+ #adminScreen .ordercard{padding:14px}
+ #adminScreen .orderactions{display:flex;flex-wrap:wrap;gap:8px}
+ #adminScreen .orderactions>*{flex:1 1 130px}
+ #agentScreen>.wrap{padding:18px 14px 42px}
+ #agentScreen .panel{padding:15px}
+ #agentScreen .agent-kit-grid{grid-template-columns:minmax(0,1fr)!important}
+ #loginScreen{min-height:calc(100dvh - 58px);padding:22px 14px;background-attachment:scroll}
+ #loginScreen .auth{padding:24px 20px;border-radius:22px}
+ .summary{justify-content:stretch}
+ .totalbox{width:100%;max-width:100%}
+ .cart-row,.cartitem{flex-wrap:wrap}
+ .tracking-steps{max-width:100%;overflow-x:auto}
+}
+@media(max-width:600px){
+ body{font-size:15px}
+ .wrap{padding-left:12px;padding-right:12px}
+ .hero{min-height:320px;padding:28px 18px}
+ .hero p{font-size:.95rem}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .fishphoto{height:220px}
+ .fishbody{padding:15px}
+ .pricebar{align-items:flex-start;flex-wrap:wrap}
+ .sectionhead{gap:8px}
+ .sectionhead .btn,.sectionhead button{width:100%}
+ input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;max-width:100%;min-height:46px;font-size:16px!important}
+ textarea{min-height:100px}
+ button,.btn,a.btn{min-height:44px}
+ .panel{padding:14px}
+ #customerScreen .hero{min-height:340px;padding:25px 18px}
+ #customerScreen .hero h1{font-size:clamp(2rem,10vw,3.1rem)}
+ #adminScreen .stats,#adminScreen .salegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adminScreen .adminhead h1{font-size:1.45rem}
+ #adminScreen .admintabs{top:54px}
+ #adminScreen .admintabs button{font-size:.79rem;padding:9px 11px}
+ #adminScreen .panel{padding:12px}
+ #loginScreen .auth{padding:21px 16px}
+ .competition-admin-entry{grid-template-columns:64px minmax(0,1fr)}
+ .competition-admin-entry img{width:64px;height:64px}
+}
+@media(max-width:380px){
+ #adminScreen .stats,#adminScreen .salegrid{grid-template-columns:minmax(0,1fr)}
+ #adminScreen .admintabs button{font-size:.75rem;padding:9px}
+ .hero h1{letter-spacing:-1px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
 </head>
 <body>
 <header><div class="nav"><div class="logo">SS <span>AQUATIC</span></div><div class="navright"><span id="who" class="muted"></span><button id="navLogout" class="pill hidden">Log out</button></div></div></header>
