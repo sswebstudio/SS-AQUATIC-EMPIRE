@@ -570,6 +570,31 @@ button, .btn, input, select, textarea { max-width: 100%; }
   #customerScreen{background-attachment:scroll;background-position:center top}
 }
 </style>
+<style id="ss-aquatic-agent-background">
+/* Premium 4K background for the reseller portal only */
+#agentScreen{
+  min-height:100vh;
+  padding:28px 0 56px;
+  background:
+    linear-gradient(180deg,rgba(2,8,16,.60),rgba(2,10,18,.80)),
+    url('/SS-AQUATIC-EMPIRE/ss-aquatic-agent-background-4k.png') center center/cover fixed;
+  background-color:#050b12;
+}
+#agentScreen>.wrap{position:relative}
+#agentScreen>.wrap>.panel{
+  background:linear-gradient(145deg,rgba(9,16,26,.91),rgba(12,22,34,.87));
+  border:1px solid rgba(224,183,91,.30);
+  box-shadow:0 22px 70px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.06);
+  backdrop-filter:blur(12px);
+}
+#agentScreen .adminhead h1,
+#agentScreen h2{color:#f4d58b}
+#agentScreen .eyebrow{color:#e7c477}
+#agentScreen .btn{border-color:rgba(224,183,91,.42)}
+@media(max-width:850px){
+  #agentScreen{background-attachment:scroll;background-position:center top;padding-top:16px}
+}
+</style>
 </head>
 <body>
 <header><div class="nav"><div class="logo">SS <span>AQUATIC</span></div><div class="navright"><span id="who" class="muted"></span><button id="navLogout" class="pill hidden">Log out</button></div></div></header>
