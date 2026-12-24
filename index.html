@@ -873,7 +873,7 @@ async function loadHomepageStatsAdmin(){
   sb.from('homepage_stats_overrides').select('fish_sold,happy_customers,available_varieties,approved_agents').eq('id',true).maybeSingle(),
   sb.rpc('get_public_store_stats')
  ]);
- if(saved.error){if(state)state.textContent='Could not load settings: '+saved.error.message;return}
+ if(saved.error||live.error){if(state)state.textContent='Could not load settings: '+(saved.error||live.error).message;return}
  const row=Array.isArray(live.data)?live.data[0]:live.data;
  Object.entries(homepageStatFields).forEach(([key,id])=>{const input=$(id);if(!input)return;const value=saved.data?.[key];input.value=value===null||value===undefined?'':String(value);input.placeholder='Automatic · currently '+Number(row?.[key]||0).toLocaleString('en-MY')});
  if(state)state.textContent='Saved settings loaded. Empty fields use live totals.';
@@ -885,7 +885,7 @@ async function saveHomepageStatsAdmin(){
   for(const [key,id] of Object.entries(homepageStatFields)){
    const raw=$(id).value.trim();
    if(raw===''){payload[key]=null;continue}
-   if(!/^\\d+$/.test(raw)||!Number.isSafeInteger(Number(raw))){throw new Error('Enter a whole number (zero or higher) for every field.')}
+   if(!/^\d+$/.test(raw)||!Number.isSafeInteger(Number(raw))){throw new Error('Enter a whole number (zero or higher) for every field.')}
    payload[key]=Number(raw);
   }
   const {error}=await sb.from('homepage_stats_overrides').upsert(payload,{onConflict:'id'});
