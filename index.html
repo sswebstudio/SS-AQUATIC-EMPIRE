@@ -986,7 +986,7 @@ async function loadAgentCertificatesAdmin(agentRows){
    const {data:userData,error:userError}=await sb.auth.getUser();if(userError||!userData.user)throw userError||new Error('Admin session expired.');
    const {error}=await sb.from('agent_certificates').upsert({user_id:uid,certificate_number:number,agent_name:agent.full_name,file_path:path,issued_at:date,status:'active',created_by:userData.user.id,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;
    if(old?.file_path&&old.file_path!==path)await sb.storage.from('agent-certificates').remove([old.file_path]);
-   alert('Official PDF certificate generated and issued successfully.');await loadAgentCertificatesAdmin(agentRows);
+   await loadAgentCertificatesAdmin(agentRows);
   }catch(err){alert('Could not generate certificate: '+err.message)}finally{issue.disabled=false;issue.textContent='Generate / reissue certificate'}
  };
 }
