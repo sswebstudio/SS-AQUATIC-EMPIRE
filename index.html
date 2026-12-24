@@ -1485,6 +1485,57 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
 (async()=>{const {data:{session}}=await sb.auth.getSession();if(session?.user?.app_metadata?.role==='admin'){$('who').textContent='Admin · '+escapeHtml(session.user.email);showScreen('adminScreen');await refreshAdmin();switchAdminPane('dashPane');startAdminPolling()}else{await sb.auth.signOut().catch(()=>{});await loadProducts();await loadPayment();renderCart()}})();
 
 
+</script><script>
+/* Isolated admin product-save fallback: runs even if the main app script stops during initialization. */
+(function(){
+ document.addEventListener('click',async function(e){
+  const target=e.target instanceof Element?e.target:null;
+  const button=target?.closest('#inventory button[data-save]');
+  if(!button)return;
+  /* The primary capture handler stops propagation when it is active. This fallback
+     therefore only runs when that handler was never registered. */
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  const row=button.closest('.invrow'),state=document.getElementById('saveState');
+  if(!row)return;
+  const label=button.textContent;button.disabled=true;button.textContent='Saving…';
+  if(state)state.textContent='Saving changes…';
+  try{
+   const patch={};
+   row.querySelectorAll('[data-field]').forEach(el=>{
+    patch[el.dataset.field]=['price_myr','stock','tank_size_liters'].includes(el.dataset.field)
+      ?(el.value===''?null:Number(el.value)):el.value.trim();
+   });
+   const raw=row.querySelector('[data-sizes]')?.value||'';
+   const sizes=raw.split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean).map(line=>{
+    const parts=line.split('|').map(x=>x.trim());
+    if(parts.length!==3)throw new Error('Use one size per line: Size | Price RM | Stock');
+    const price=Number(parts[1]),stock=Number(parts[2]);
+    if(!parts[0]||!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0)throw new Error('Check each size, price and whole-number stock.');
+    return {label:parts[0],price_myr:price,stock};
+   });
+   patch.size_options=sizes;patch.size_label=sizes.map(x=>x.label).join(', ');
+   if(sizes.length)patch.stock=sizes.reduce((n,x)=>n+x.stock,0);
+   const file=row.querySelector('[data-photo]')?.files?.[0];
+   if(file){
+    if(!file.type.startsWith('image/')||file.size>5*1024*1024)throw new Error('Choose an image up to 5 MB.');
+    const path='fish/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    const uploaded=await sb.storage.from('fish-images').upload(path,file);
+    if(uploaded.error)throw uploaded.error;patch.image_path=path;
+   }
+   const result=await sb.from('products').update(patch).eq('id',row.dataset.id);
+   if(result.error)throw result.error;
+   if(state)state.textContent='Changes saved ✓';
+   const {data,error}=await sb.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});
+   if(error)throw error;
+   products=data||[];renderInventory();
+  }catch(err){
+   console.error('Isolated product save failed:',err);
+   if(state)state.textContent='Save failed: '+(err.message||'Unknown error');
+   alert('Could not save product: '+(err.message||'Unknown error'));
+   button.disabled=false;button.textContent=label;
+  }
+ },true);
+})();
 </script><script>/* Independent delegated Agent Marketing Kit handlers */
 (function(){
  function el(id){return document.getElementById(id)}
