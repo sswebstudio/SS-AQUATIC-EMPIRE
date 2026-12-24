@@ -737,7 +737,7 @@ async function loadAgentAdmin(){
  a.onclick=async e=>{
   const b=e.target.closest('[data-agent-status]');if(!b)return;
   const userId=b.dataset.agentId,status=b.dataset.agentStatus;
-  if(!confirm('Change this agent status to '+status+'?'))return;
+  if(status!=='approved'&&!confirm('Change this agent status to '+status+'?'))return;
   b.disabled=true;
   try{const {data:userData,error:userError}=await sb.auth.getUser();if(userError||!userData.user)throw userError||new Error('Admin session expired. Please sign in again.');const {error}=await sb.from('agent_profiles').update({status,reviewed_at:new Date().toISOString(),reviewed_by:userData.user.id}).eq('user_id',userId);if(error)throw error;await loadAgentAdmin()}catch(err){alert('Could not update agent: '+err.message);b.disabled=false}
  };
