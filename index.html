@@ -553,7 +553,24 @@ button, .btn, input, select, textarea { max-width: 100%; }
 .divider-line{height:1px;background:var(--line);margin:28px 0}
 @media(max-width:850px){.video-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.video-gallery-grid{grid-template-columns:1fr}.video-gallery-cover{min-height:210px}.video-modal{padding:8px}.video-modal-card{padding:10px;border-radius:14px}}
-.agent-kit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.agent-poster-preview{background:#082b39;border:1px solid #7cebd044;border-radius:18px;padding:16px}.agent-poster-preview canvas{width:100%;height:auto;border-radius:12px}.competition-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}.competition-card{overflow:hidden;background:#082735;border:1px solid var(--line);border-radius:16px}.competition-card img{width:100%;height:200px;object-fit:cover}.competition-card .fishbody{padding:14px}.competition-admin-entry{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:12px;background:#082735;border-radius:12px;margin:10px 0}.competition-admin-entry img{width:90px;height:90px;object-fit:cover;border-radius:9px}@media(max-width:760px){.agent-kit-grid{grid-template-columns:1fr}.competition-admin-entry{grid-template-columns:70px 1fr}.competition-admin-entry img{width:70px;height:70px}}</style></head>
+.agent-kit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.agent-poster-preview{background:#082b39;border:1px solid #7cebd044;border-radius:18px;padding:16px}.agent-poster-preview canvas{width:100%;height:auto;border-radius:12px}.competition-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}.competition-card{overflow:hidden;background:#082735;border:1px solid var(--line);border-radius:16px}.competition-card img{width:100%;height:200px;object-fit:cover}.competition-card .fishbody{padding:14px}.competition-admin-entry{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:12px;background:#082735;border-radius:12px;margin:10px 0}.competition-admin-entry img{width:90px;height:90px;object-fit:cover;border-radius:9px}@media(max-width:760px){.agent-kit-grid{grid-template-columns:1fr}.competition-admin-entry{grid-template-columns:70px 1fr}.competition-admin-entry img{width:70px;height:70px}}</style><style id="ss-aquatic-customer-background">
+/* Customer-facing 4K aquatic background — Admin remains independent */
+#customerScreen{
+  background:linear-gradient(180deg,rgba(2,15,27,.70),rgba(2,18,31,.78)),
+    url('/SS-AQUATIC-EMPIRE/ss-aquatic-customer-background-4k.png') center center/cover fixed;
+  background-color:#031521;
+  min-height:100vh;
+}
+#customerScreen .customer-page>.hero{
+  background:linear-gradient(100deg,rgba(3,22,38,.88),rgba(4,35,50,.65),rgba(4,35,50,.28));
+  border-color:rgba(190,220,235,.24);
+}
+#customerScreen .customer-tabs{background:rgba(4,25,40,.88);backdrop-filter:blur(16px)}
+@media(max-width:850px){
+  #customerScreen{background-attachment:scroll;background-position:center top}
+}
+</style>
+</head>
 <body>
 <header><div class="nav"><div class="logo">SS <span>AQUATIC</span></div><div class="navright"><span id="who" class="muted"></span><button id="navLogout" class="pill hidden">Log out</button></div></div></header>
 <main id="loginScreen" class="authwrap">
