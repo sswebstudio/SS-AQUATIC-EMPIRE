@@ -924,7 +924,7 @@ let role='customer', cart={}, products=[], orders=[], activePromo=null, activePr
 const WHATSAPP='601149723828';
 const money=n=>'RM '+Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const imageUrl=(bucket,path)=>path?sb.storage.from(bucket).getPublicUrl(path).data.publicUrl:'';
+const imageUrl=(bucket,path)=>path?(String(path).startsWith('data:image/')?path:sb.storage.from(bucket).getPublicUrl(path).data.publicUrl):'';
 function chooseRole(r){role=r;$('customerChoice').classList.toggle('active',r==='customer');$('adminChoice').classList.toggle('active',r==='admin');$('agentChoice').classList.toggle('active',r==='agent');$('customerAccess').classList.toggle('hidden',r!=='customer');$('adminForm').classList.toggle('hidden',r!=='admin');$('agentAccess').classList.toggle('hidden',r!=='agent');$('authError').textContent=''}
 $('customerChoice').onclick=()=>chooseRole('customer');$('adminChoice').onclick=()=>{chooseRole('admin');$('adminUser').focus()};$('agentChoice').onclick=()=>{chooseRole('agent');$('agentLoginEmail').focus()};
 function chooseAgentForm(which){const login=which==='login';$('agentLoginTab').classList.toggle('active',login);$('agentRegisterTab').classList.toggle('active',!login);$('agentLoginForm').classList.toggle('hidden',!login);$('agentRegisterForm').classList.toggle('hidden',login)}
