@@ -879,26 +879,43 @@ async function loadLoyaltyAdmin(){const box=$('loyaltyAdminList');if(!box)return
 $('refreshLoyalty')?.addEventListener('click',loadLoyaltyAdmin);
 $('loyaltyAdminList')?.addEventListener('click',async e=>{const b=e.target.closest('[data-redeem-points]');if(!b)return;const pts=Number(b.dataset.redeemPoints);if(!confirm('Redeem '+pts+' points for RM'+(pts/20).toFixed(2)+' off? Apply this discount to the customer next order manually.'))return;b.disabled=true;const {error}=await sb.rpc('admin_redeem_loyalty',{p_whatsapp:b.dataset.redeemPhone,p_points:pts});if(error){alert(error.message);b.disabled=false;return}await loadLoyaltyAdmin();});
 $('checkLoyaltyBtn').onclick=async()=>{const out=$('loyaltyResult');const phone=$('loyaltyWhatsapp').value.trim();if(!phone){out.textContent='Enter your WhatsApp number to check your rewards.';return}out.textContent='Checking your rewards…';const {data,error}=await sb.rpc('get_loyalty_balance_by_whatsapp',{p_whatsapp:phone});if(error){out.textContent='Could not check points. Please try again.';return}if(!data?.length){out.textContent='No rewards account found for this WhatsApp number yet.';return}const c=data[0],balance=Number(c.points_balance||0),next=100-(balance%100);out.innerHTML='<div class="ordercard"><h2 style="margin:8px 0">'+balance+' points</h2><p>Lifetime points earned: '+Number(c.lifetime_earned||0)+'</p><p>Rewards available: RM '+(Math.floor(balance/100)*5).toFixed(2)+'</p><p>'+next+' more points until your next RM5 reward.</p><p class="muted">To redeem, contact SS Aquatic on WhatsApp. The discount is applied by our admin to your next order.</p></div>'};
-async function createFishCertificate(orderId,button){
- const order=orders.find(x=>x.id===orderId);if(!order){alert('Order details could not be found. Please refresh orders.');return}
- // Open the print tab immediately from the click gesture so Chrome does not block it after the database request.
- const printWindow=window.open('about:blank','_blank');
- if(!printWindow){alert('Please allow pop-ups for this website, then try again.');return}
- const first=(order.order_items||[]).find(x=>/arowana|fish|kelah|betta|goldfish/i.test(String(x.product_name||'')))||(order.order_items||[])[0];
- const fishName=prompt('Fish name / product name:',first?.product_name||'Premium Arowana');if(!fishName){printWindow.close();return}
- const fishId=prompt('Unique fish ID (must be unique):','SSA-FISH-'+Date.now().toString().slice(-8));if(!fishId){printWindow.close();return}
- const variety=prompt('Variety / breed:','Super Red Arowana');if(variety===null){printWindow.close();return}
- const size=prompt('Fish size:',first?.size_label||'');if(size===null){printWindow.close();return}
- if(!fishName.trim()||!fishId.trim()){printWindow.close();alert('Fish name and fish ID are required.');return}
- if(button)button.disabled=true;
- try{
-  const cert={order_id:order.id,fish_id:fishId.trim(),fish_name:fishName.trim(),variety:variety.trim(),size_label:size.trim(),customer_name:order.customer_name,issued_at:new Date().toISOString()};
-  const {data,error}=await sb.from('fish_certificates').insert(cert).select().single();
-  if(error)throw error;
-  printFishCertificate(data,order,printWindow);
- }catch(err){printWindow.close();alert('Could not create certificate: '+(err?.message||String(err)))}
- finally{if(button)button.disabled=false}
+function createFishCertificate(orderId,button){
+ const order=orders.find(x=>x.id===orderId);
+ if(!order){alert('Order details could not be found. Please refresh orders.');return}
+ const first=(order.order_items||[]).find(x=>/arowana|fish|kelah|betta|goldfish/i.test(String(x.product_name||'')))||(order.order_items||[])[0]||{};
+ document.getElementById('fishCertificateFormModal')?.remove();
+ const modal=document.createElement('div');
+ modal.id='fishCertificateFormModal';
+ modal.style.cssText='position:fixed;inset:0;z-index:20000;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px';
+ modal.innerHTML='<form id="fishCertificateForm" style="width:min(560px,100%);max-height:90vh;overflow:auto;background:#f7faff;color:#173653;border-radius:18px;padding:24px;box-shadow:0 24px 80px #0008;font-family:Arial,sans-serif"><h2 style="margin:0 0 6px;color:#173f70">Create fish certificate</h2><p style="margin:0 0 16px;color:#61758c">Order '+escapeHtml(order.order_number||'')+' · '+escapeHtml(order.customer_name||'')+'</p><label style="display:block;margin:12px 0 5px;font-size:13px;font-weight:700">Fish / product name</label><input name="fishName" required value="'+escapeHtml(first.product_name||'Premium Arowana')+'" style="width:100%;padding:12px;border:1px solid #b8c9dc;border-radius:9px;color:#173653"><label style="display:block;margin:12px 0 5px;font-size:13px;font-weight:700">Unique fish ID</label><input name="fishId" required value="SSA-FISH-'+Date.now().toString().slice(-8)+'" style="width:100%;padding:12px;border:1px solid #b8c9dc;border-radius:9px;color:#173653"><label style="display:block;margin:12px 0 5px;font-size:13px;font-weight:700">Variety / breed</label><input name="variety" value="Super Red Arowana" style="width:100%;padding:12px;border:1px solid #b8c9dc;border-radius:9px;color:#173653"><label style="display:block;margin:12px 0 5px;font-size:13px;font-weight:700">Fish size</label><input name="size" value="'+escapeHtml(first.size_label||'')+'" style="width:100%;padding:12px;border:1px solid #b8c9dc;border-radius:9px;color:#173653"><p id="fishCertificateFormError" style="color:#b42318;min-height:20px;font-size:13px"></p><div style="display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap"><button type="button" id="cancelFishCertificate" style="padding:12px 18px;border:0;border-radius:9px;background:#e1eaf4;color:#173653">Cancel</button><button type="submit" id="saveFishCertificate" style="padding:12px 18px;border:0;border-radius:9px;background:#173f70;color:white;font-weight:700">Create & open certificate</button></div></form>';
+ document.body.appendChild(modal);
+ modal.querySelector('#cancelFishCertificate').onclick=()=>modal.remove();
+ modal.addEventListener('click',e=>{if(e.target===modal)modal.remove()});
+ modal.querySelector('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.currentTarget,fd=new FormData(form);
+  const fishName=String(fd.get('fishName')||'').trim(),fishId=String(fd.get('fishId')||'').trim(),variety=String(fd.get('variety')||'').trim(),size=String(fd.get('size')||'').trim();
+  const errorBox=modal.querySelector('#fishCertificateFormError'),save=modal.querySelector('#saveFishCertificate');
+  if(!fishName||!fishId){errorBox.textContent='Fish name and unique fish ID are required.';return}
+  // Open synchronously from the form submission gesture to avoid Chrome popup blocking.
+  const printWindow=window.open('about:blank','_blank');
+  if(!printWindow){errorBox.textContent='Chrome blocked the certificate tab. Allow pop-ups for this website and try again.';return}
+  save.disabled=true;save.textContent='Saving certificate…';errorBox.textContent='';
+  try{
+   const cert={order_id:order.id,fish_id:fishId,fish_name:fishName,variety,size_label:size,customer_name:order.customer_name,issued_at:new Date().toISOString()};
+   const {data,error}=await sb.from('fish_certificates').insert(cert).select().single();
+   if(error)throw error;
+   modal.remove();
+   printFishCertificate(data,order,printWindow);
+  }catch(err){
+   printWindow.close();save.disabled=false;save.textContent='Create & open certificate';
+   errorBox.textContent='Could not save certificate: '+(err?.message||String(err));
+   console.error('Fish certificate creation failed:',err);
+  }
+ });
+ modal.querySelector('[name="fishName"]').focus();
 }
+
 function printFishCertificate(cert,order,existingWindow){
  const w=existingWindow||window.open('','_blank','width=1000,height=900');if(!w){alert('Please allow pop-ups to print the certificate.');return}
  const safe=escapeHtml,issued=new Date(cert.issued_at||new Date().toISOString());
