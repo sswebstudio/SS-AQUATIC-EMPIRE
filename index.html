@@ -983,7 +983,8 @@ function switchAdminPane(id){
  },40);
 }
 document.querySelectorAll('.admintabs button').forEach(b=>b.addEventListener('click',()=>switchAdminPane(b.dataset.pane)));
-$('saveHomepageStats')?.addEventListener('click',saveHomepageStatsAdmin);\n$('refreshHomepageStats')?.addEventListener('click',loadHomepageStatsAdmin);
+$('saveHomepageStats')?.addEventListener('click',saveHomepageStatsAdmin);
+$('refreshHomepageStats')?.addEventListener('click',loadHomepageStatsAdmin);
 
 $('closeReserveModal').onclick=()=>$('fishReserveModal').classList.add('hidden');
 $('fishReserveModal').addEventListener('click',e=>{if(e.target===$('fishReserveModal'))$('fishReserveModal').classList.add('hidden')});
