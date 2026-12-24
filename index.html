@@ -963,7 +963,8 @@ let knownOrderIds=new Set(), knownReceiptIds=new Set(), adminPoll=null, adminNot
 function switchAdminPane(id){
  document.querySelectorAll('.adminpane').forEach(x=>x.classList.toggle('active',x.id===id));
  document.querySelectorAll('.admintabs button').forEach(x=>x.classList.toggle('active',x.dataset.pane===id));
- if(id==='homepageStatsPane')loadHomepageStatsAdmin();\n if(id==='reservationsPane')loadReservationsAdmin();
+ if(id==='homepageStatsPane')loadHomepageStatsAdmin();
+ if(id==='reservationsPane')loadReservationsAdmin();
  if(id==='salesPane')renderSales();
  if(id==='customersPane')renderCustomers();
  if(id==='loyaltyPane')loadLoyaltyAdmin();
@@ -981,7 +982,8 @@ function switchAdminPane(id){
   window.scrollTo({top:Math.max(0,target),behavior:'smooth'});
  },40);
 }
-document.querySelectorAll('.admintabs button').forEach(b=>b.addEventListener('click',()=>switchAdminPane(b.dataset.pane)));\n$('saveHomepageStats')?.addEventListener('click',saveHomepageStatsAdmin);\n$('refreshHomepageStats')?.addEventListener('click',loadHomepageStatsAdmin);
+document.querySelectorAll('.admintabs button').forEach(b=>b.addEventListener('click',()=>switchAdminPane(b.dataset.pane)));
+$('saveHomepageStats')?.addEventListener('click',saveHomepageStatsAdmin);\n$('refreshHomepageStats')?.addEventListener('click',loadHomepageStatsAdmin);
 
 $('closeReserveModal').onclick=()=>$('fishReserveModal').classList.add('hidden');
 $('fishReserveModal').addEventListener('click',e=>{if(e.target===$('fishReserveModal'))$('fishReserveModal').classList.add('hidden')});
