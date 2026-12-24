@@ -1314,14 +1314,13 @@ async function loadReferralAdmin(){
    if(button.disabled||button.dataset.busy==='1')return;
    const id=button.getAttribute('data-referral-id'),status=button.getAttribute('data-referral-status');
    if(!id||!['rewarded','rejected'].includes(status))return;
-   if(status==='rewarded'&&!confirm('Confirm the friend first paid order and issue RM5 vouchers to both customers?'))return;
    const original=button.textContent;button.dataset.busy='1';button.disabled=true;button.textContent='Please wait…';
    try{
     const {data:result,error:rpcError}=await sb.rpc('admin_set_referral_status',{p_referral_id:id,p_status:status});
     if(rpcError)throw rpcError;
     if(!result||result.status!==status)throw new Error('The referral status was not changed.');
     await loadReferralAdmin();
-    alert(status==='rewarded'?'Referral accepted. Both RM5 vouchers have been issued.':'Referral rejected.');
+    
    }catch(err){
     alert('Could not '+(status==='rewarded'?'accept':'reject')+' referral: '+(err?.message||'Unknown error'));
     button.disabled=false;button.textContent=original;delete button.dataset.busy;
