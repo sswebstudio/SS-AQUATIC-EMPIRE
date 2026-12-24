@@ -1437,6 +1437,51 @@ $('competitionCreateForm')?.addEventListener('submit',async e=>{e.preventDefault
 $('refreshCompetitionsAdmin')?.addEventListener('click',loadCompetitionAdmin);
 $('competitionAdminPane')?.addEventListener('click',async e=>{const c=e.target.closest('[data-comp-state]'),v=e.target.closest('[data-entry-state]');if(c){const {error}=await sb.from('arowana_competitions').update({status:c.dataset.compState,updated_at:new Date().toISOString()}).eq('id',c.dataset.comp);if(error)alert(error.message);else loadCompetitionAdmin()}else if(v){const {error}=await sb.from('arowana_competition_entries').update({status:v.dataset.entryState}).eq('id',v.dataset.entry);if(error)alert(error.message);else loadCompetitionAdmin()}});
 
+
+/* Admin interaction safety bridge: run critical actions in capture phase so
+   nested widgets or other delegated listeners cannot swallow admin clicks. */
+document.addEventListener('click',async function ssAdminActionBridge(e){
+ const target=e.target instanceof Element?e.target:null;if(!target)return;
+ const button=target.closest('#inventory button[data-save],#inventory button[data-delete],#refreshLoyalty,#loyaltyAdminList button[data-redeem-points],#savePayment');
+ if(!button)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ if(button.id==='refreshLoyalty'){try{button.disabled=true;await loadLoyaltyAdmin()}catch(err){console.error(err);alert('Could not refresh loyalty rewards: '+(err.message||err))}finally{button.disabled=false}return}
+ if(button.matches('#loyaltyAdminList button[data-redeem-points]')){
+  if(button.disabled)return;const points=Number(button.dataset.redeemPoints),phone=button.dataset.redeemPhone;
+  if(!Number.isFinite(points)||!phone)return;
+  if(!confirm('Redeem '+points+' points for RM'+(points/20).toFixed(2)+' off? Apply this discount to the customer next order manually.'))return;
+  const label=button.textContent;button.disabled=true;button.textContent='Processing…';
+  try{const {error}=await sb.rpc('admin_redeem_loyalty',{p_whatsapp:phone,p_points:points});if(error)throw error;await loadLoyaltyAdmin()}
+  catch(err){console.error('Loyalty redemption failed:',err);alert('Could not redeem points: '+(err.message||err));button.disabled=false;button.textContent=label}return;
+ }
+ if(button.id==='savePayment'){
+  if(button.disabled)return;const label=button.textContent,state=$('paymentSaveState');button.disabled=true;button.textContent='Saving…';
+  try{
+   let qrPath=null;const file=$('payQrFile').files?.[0];
+   if(file){if(!file.type.startsWith('image/')||file.size>5*1024*1024)throw new Error('Choose an image up to 5 MB.');qrPath='qr/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error}=await sb.storage.from('payment-assets').upload(qrPath,file,{upsert:false});if(error)throw error}
+   const patch={bank_name:$('payBank').value.trim(),account_name:$('payHolder').value.trim(),account_number:$('payAccount').value.trim(),payment_instructions:$('payNote').value.trim(),updated_at:new Date().toISOString()};if(qrPath)patch.qr_image_path=qrPath;
+   const {data,error}=await sb.from('payment_settings').update(patch).eq('id',true).select('id').maybeSingle();if(error)throw error;if(!data)throw new Error('No payment settings row was updated.');
+   state.textContent='Payment details saved ✓';state.style.color='var(--mint)';await loadPayment();await loadPaymentSettings();
+  }catch(err){console.error('Payment save failed:',err);state.textContent='Save failed: '+(err.message||err);state.style.color='#ffb4aa';alert('Could not save payment details: '+(err.message||err))}
+  finally{button.disabled=false;button.textContent=label}return;
+ }
+ const row=button.closest('.invrow');if(!row)return;
+ if(button.matches('[data-delete]')){
+  if(!confirm('Delete this fish from the catalogue?'))return;button.disabled=true;
+  try{const {error}=await sb.from('products').update({is_active:false}).eq('id',row.dataset.id);if(error)throw error;await loadProducts();renderInventory()}
+  catch(err){console.error('Product delete failed:',err);alert('Could not delete product: '+(err.message||err));button.disabled=false}return;
+ }
+ if(button.matches('[data-save]')){
+  const label=button.textContent;button.disabled=true;button.textContent='Saving…';$('saveState').textContent='Saving changes…';
+  try{
+   const patch={};row.querySelectorAll('[data-field]').forEach(el=>patch[el.dataset.field]=['price_myr','stock','tank_size_liters'].includes(el.dataset.field)?(el.value===''?null:Number(el.value)):el.value.trim());
+   const sizeField=row.querySelector('[data-sizes]'),sizes=parseSizeOptions(sizeField?.value||'');patch.size_options=sizes;patch.size_label=sizes.map(x=>x.label).join(', ');if(sizes.length)patch.stock=sizes.reduce((n,x)=>n+x.stock,0);
+   const file=row.querySelector('[data-photo]')?.files?.[0];if(file){if(!file.type.startsWith('image/')||file.size>5*1024*1024)throw new Error('Choose an image up to 5 MB.');const path='fish/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error}=await sb.storage.from('fish-images').upload(path,file);if(error)throw error;patch.image_path=path}
+   const {error}=await sb.from('products').update(patch).eq('id',row.dataset.id);if(error)throw error;$('saveState').textContent='Changes saved ✓';await loadProducts();renderInventory();
+  }catch(err){console.error('Product save failed:',err);$('saveState').textContent='Save failed: '+(err.message||err);alert('Could not save product: '+(err.message||err));button.disabled=false;button.textContent=label}
+ }
+},true);
+
 (async()=>{const {data:{session}}=await sb.auth.getSession();if(session?.user?.app_metadata?.role==='admin'){$('who').textContent='Admin · '+escapeHtml(session.user.email);showScreen('adminScreen');await refreshAdmin();switchAdminPane('dashPane');startAdminPolling()}else{await sb.auth.signOut().catch(()=>{});await loadProducts();await loadPayment();renderCart()}})();
 
 
