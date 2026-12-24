@@ -1317,15 +1317,6 @@ async function loadReferralAdmin(){
   });
  });
 }
-window.handleReferralStatus==='function') window.handleReferralStatus(button);
-  else alert('Referral action could not load. Please refresh the admin page.');
- });
-});
-}
-window.handleReferralStatus==='function') window.handleReferralStatus(button);
-  else alert('Referral action could not load. Please refresh the admin page.');
- });
-});
 window.handleReferralStatus=async function(button){
  if(!button||button.dataset.busy==='1')return;
  const id=button.getAttribute('data-referral-id'),status=button.getAttribute('data-referral-status');
