@@ -754,6 +754,20 @@ async function renderOrders(){
   return '<article class="ordercard" data-order-card="'+o.id+'"><div class="adminhead"><div><strong>'+escapeHtml(o.order_number)+'</strong><p class="muted" style="margin:5px 0 0">'+new Date(o.created_at).toLocaleString()+'</p></div><span class="status '+(status==='accepted'?'accepted':status==='rejected'?'rejected':'')+'">'+escapeHtml(status.replaceAll('_',' '))+'</span></div><div class="formgrid"><div><p><strong>'+escapeHtml(o.customer_name)+'</strong></p><p class="muted">WhatsApp: '+escapeHtml(o.whatsapp)+'</p><p class="muted">Email: '+escapeHtml(o.email||'—')+'</p></div><div><p><strong>Delivery address</strong></p><p class="muted">'+escapeHtml(o.house_address||'—')+'</p><p class="muted">'+escapeHtml([o.delivery_postcode,o.delivery_zone,o.delivery_method].filter(Boolean).join(' · '))+'</p></div></div><h4>Order items</h4>'+(items||'<p class="muted">No item details available.</p>')+'<div class="orderline"><span>Subtotal</span><strong>'+money(o.subtotal_myr)+'</strong></div><div class="orderline"><span>Delivery</span><strong>'+money(o.delivery_fee_myr)+'</strong></div><div class="orderline"><strong>Total</strong><strong>'+money(total)+'</strong></div><p>Payment: <span class="status '+(payment==='paid'?'accepted':'')+'">'+escapeHtml(payment)+'</span> · Method: '+escapeHtml(o.payment_method||'—')+'</p>'+(o.customer_notes?'<p class="muted">Customer note: '+escapeHtml(o.customer_notes)+'</p>':'')+(receipts.length?'<div><strong>Payment receipts</strong><br>'+receipts.join('')+'</div>':'<p class="muted">No payment receipt uploaded.</p>')+'<div class="orderactions"><button class="btn alt" type="button" data-invoice="'+o.id+'">Print invoice</button><button class="btn alt" type="button" data-fish-certificate="'+o.id+'">Create certificate</button>'+(payment!=='paid'?'<button class="btn" type="button" data-paid="'+o.id+'">Mark as paid</button>':'')+(status==='pending'?'<button class="btn" type="button" data-accept="'+o.id+'">Accept order</button>':'')+(status!=='rejected'?'<button class="btn danger" type="button" data-reject="'+o.id+'">Reject order</button>':'')+wa+'</div><div class="panel" style="margin-top:14px;padding:14px"><strong>Delivery update</strong><div class="formgrid"><div class="field"><label>Delivery status</label><select data-delivery-status>'+deliveryOptions.map(v=>'<option value="'+v+'" '+(delivery===v?'selected':'')+'>'+v.replaceAll('_',' ')+'</option>').join('')+'</select></div><div class="field"><label>Courier</label><input data-courier value="'+escapeHtml(o.courier_name||'')+'" placeholder="Courier name"></div><div class="field"><label>Tracking number</label><input data-tracking value="'+escapeHtml(o.tracking_number||'')+'" placeholder="Tracking number"></div><div class="field"><label>Delivery note</label><input data-delivery-note value="'+escapeHtml(o.delivery_note||'')+'" placeholder="Optional update for customer"></div></div><button class="btn alt" type="button" data-delivery-save="'+o.id+'">Save delivery update</button></div></article>';
  }));
  box.innerHTML=cards.join('');
+ // Bind these two actions directly after rendering each order card.
+ box.querySelectorAll('[data-invoice]').forEach(button=>{
+  button.addEventListener('click',e=>{
+   e.preventDefault();e.stopPropagation();
+   try{printInvoice(button.dataset.invoice)}catch(err){console.error('Invoice action failed:',err);alert('Could not open invoice: '+(err?.message||String(err)))}
+  });
+ });
+ box.querySelectorAll('[data-fish-certificate]').forEach(button=>{
+  button.addEventListener('click',async e=>{
+   e.preventDefault();e.stopPropagation();
+   await createFishCertificate(button.dataset.fishCertificate,button);
+  });
+ });
+
 }
 $('ordersList').addEventListener('click',async e=>{if(e.target.closest('#retryOrdersInline')){await loadOrders();await renderOrders();return}});
 $('refreshOrders').onclick=async()=>{const b=$('refreshOrders');b.disabled=true;b.textContent='Refreshing…';try{await loadOrders();await renderOrders();renderSales();renderCustomers();renderAdvancedDashboard()}finally{b.disabled=false;b.textContent='Refresh orders'}};
