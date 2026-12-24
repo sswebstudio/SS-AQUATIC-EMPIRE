@@ -455,35 +455,12 @@ header{background:#061a2df2;border-bottom-color:#8bcdf52b}
 
 /* Responsive layout refinement: balanced desktop, tablet and phone layouts */
 :root { color-scheme: dark; }
-html { width: 100%; overflow-x: clip; }
-body { min-width: 320px; width: 100%; overflow-x: clip; }
-.wrap { width: min(100% - 44px, 1360px); }
 .hero, .panel, .fishcard, .contact, .auth { min-width: 0; }
-.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
 img { max-width: 100%; }
 button, .btn, input, select, textarea { max-width: 100%; }
 #customerScreen, #agentScreen, #adminScreen { min-width: 0; }
-#customerScreen .wrap, #agentScreen .wrap { width: min(100% - 44px, 1360px); }
-#adminScreen > .wrap { width: min(100% - 48px, 1480px); }
 #fishDetailModal .detail-shell { width: min(100%, 900px); }
 #fishDetailModal .detail-shell > * { min-width: 0; }
-@media (min-width: 1100px) {
-  .nav { padding-left: 28px; padding-right: 28px; }
-  .wrap { padding-top: 36px; padding-bottom: 84px; }
-  .hero { min-height: 430px; padding: 72px 48px; }
-  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-  .fishphoto { height: 225px; }
-  .fishbody { padding: 20px; }
-  .sectionhead { margin-top: 58px; }
-  #adminScreen > .wrap { grid-template-columns: 250px minmax(0, 1fr); column-gap: 28px; }
-  #adminScreen .admintabs { max-height: calc(100dvh - 120px); overflow-y: auto; }
-  #adminScreen .adminpane { min-width: 0; }
-  #adminScreen .inventory { min-width: 0; }
-}
-@media (min-width: 1500px) {
-  .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .fishphoto { height: 240px; }
-}
 @media (min-width: 769px) and (max-width: 1099px) {
   .wrap, #customerScreen .wrap, #agentScreen .wrap { width: min(100% - 36px, 100%); padding-left: 18px; padding-right: 18px; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
