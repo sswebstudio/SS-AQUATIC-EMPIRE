@@ -1649,4 +1649,41 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
  document.addEventListener('click',async function(e){const b=e.target.closest('#generateAgentPoster,#copyAgentCaption,#copyAgentProductLink,#downloadAgentPoster');if(!b)return;e.preventDefault();e.stopPropagation();if(b.id==='generateAgentPoster'){poster();return}if(b.id==='copyAgentCaption'||b.id==='copyAgentProductLink'){fill();const value=b.id==='copyAgentCaption'?caption():location.origin+location.pathname+'?page=shop';if(!value){status('Select a fish before copying.');return}const ok=await copy(value);status(ok?'Copied successfully.':'Your text is selected below. Press Ctrl+C or use Copy on your phone.');return}if(b.id==='downloadAgentPoster'){const c=el('agentPosterCanvas');if(!c||c.dataset.generated!=='yes'){status('Generate the poster first.');return}try{const a=document.createElement('a');a.download='SS-Aquatic-Agent-Poster.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();status('Poster download started.')}catch(err){status('Download error: '+err.message)}}},true);
  document.addEventListener('change',function(e){if(e.target?.id==='agentKitProduct'){const p=selected(),price=el('agentKitPrice');if(p&&price){let n=Number(p.price_myr||0);if(p.size_options?.length)n=Math.min(...p.size_options.map(v=>Number(v.price_myr||0)));price.value=n.toFixed(2)}}});
  setTimeout(fill,500);
-})();</script></body></html>
+})();</script><script>
+/* Independent capture-phase order action handler: bypasses fragile card listeners. */
+(function(){
+ if(window.__ssOrderActionFix)return;window.__ssOrderActionFix=true;
+ document.addEventListener('click',async function(e){
+  const button=e.target&&e.target.closest&&e.target.closest('#ordersList [data-paid],#ordersList [data-accept],#ordersList [data-reject]');
+  if(!button)return;
+  e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+  if(button.dataset.busy==='1')return;
+  const orderId=button.dataset.paid||button.dataset.accept||button.dataset.reject;
+  if(!orderId){alert('Order ID is missing. Please refresh orders.');return}
+  const oldText=button.textContent;button.dataset.busy='1';button.disabled=true;
+  button.textContent=button.dataset.reject?'Rejecting…':button.dataset.paid?'Updating…':'Accepting…';
+  try{
+   if(button.dataset.reject){
+    const result=await sb.rpc('admin_reject_order',{p_order_id:orderId,p_reason:'Rejected by admin'});
+    if(result.error)throw result.error;
+   }else{
+    const patch=button.dataset.paid?{payment_status:'paid',updated_at:new Date().toISOString()}:{order_status:'accepted',updated_at:new Date().toISOString()};
+    const result=await sb.from('orders').update(patch).eq('id',orderId).select('id').maybeSingle();
+    if(result.error)throw result.error;
+    if(!result.data)throw new Error('No order was updated. Please check your admin access and refresh the page.');
+   }
+   if(typeof loadOrders==='function')await loadOrders();
+   if(typeof renderOrders==='function')await renderOrders();
+   if(typeof loadProducts==='function')await loadProducts();
+   if(typeof renderInventory==='function')renderInventory();
+   if(typeof renderSales==='function')renderSales();
+   if(typeof renderCustomers==='function')renderCustomers();
+   if(typeof renderAdvancedDashboard==='function')renderAdvancedDashboard();
+   if(typeof addAdminAlert==='function')addAdminAlert('Order updated','Order '+orderId+' was updated successfully.');
+  }catch(err){
+   console.error('Order action failed:',err);alert('Could not update this order: '+(err&&err.message?err.message:String(err)));
+   button.disabled=false;button.textContent=oldText;delete button.dataset.busy;
+  }
+ },true);
+})();
+</script></body></html>
