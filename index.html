@@ -965,21 +965,38 @@ async function loadAgentCertificatesAdmin(agentRows){
   try{
    const agent=agentRows.find(x=>x.user_id===uid);if(!agent)throw new Error('Agent record not found.');
    const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),W=297,H=210;
-   doc.setFillColor(5,24,33);doc.rect(0,0,W,H,'F');doc.setFillColor(10,43,52);doc.rect(7,7,W-14,H-14,'F');
-   doc.setDrawColor(211,177,108);doc.setLineWidth(1.2);doc.rect(12,12,W-24,H-24);doc.setLineWidth(.35);doc.rect(16,16,W-32,H-32);
-   doc.setTextColor(221,190,125);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('SS AQUATIC EMPIRE',W/2,34,{align:'center'});
-   doc.setTextColor(250,247,238);doc.setFontSize(26);doc.text('CERTIFICATE OF APPOINTMENT',W/2,56,{align:'center'});
-   doc.setDrawColor(211,177,108);doc.setLineWidth(.6);doc.line(82,65,W-82,65);
-   doc.setTextColor(220,216,204);doc.setFont('helvetica','normal');doc.setFontSize(12);doc.text('This certificate is proudly presented to',W/2,82,{align:'center'});
-   doc.setTextColor(232,199,133);doc.setFont('helvetica','bold');doc.setFontSize(28);
-   const nameLines=doc.splitTextToSize(String(agent.full_name||'Authorised Agent').toUpperCase(),210);doc.text(nameLines.slice(0,2),W/2,103,{align:'center'});
-   doc.setTextColor(241,237,225);doc.setFont('helvetica','normal');doc.setFontSize(11);
-   doc.text('in recognition of their appointment as an authorised reseller partner',W/2,122,{align:'center'});
-   doc.text('of SS Aquatic Empire, subject to the company reseller terms and policies.',W/2,130,{align:'center'});
-   doc.setDrawColor(211,177,108);doc.circle(W/2,151,11,'S');doc.setTextColor(232,199,133);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('SSAE',W/2,153,{align:'center'});
-   doc.setTextColor(241,237,225);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('CERTIFICATE NO.',45,174);doc.text('DATE OF ISSUE',W-45,174,{align:'right'});
-   doc.setTextColor(232,199,133);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(number,45,182);doc.text(date,W-45,182,{align:'right'});
-   doc.setTextColor(195,198,190);doc.setFont('helvetica','italic');doc.setFontSize(8);doc.text('Officially issued by SS Aquatic Empire · Verify certificate status with the company.',W/2,193,{align:'center'});
+   // Elegant ivory-and-deep-navy appreciation certificate
+   doc.setFillColor(248,246,239);doc.rect(0,0,W,H,'F');
+   doc.setFillColor(255,254,250);doc.roundedRect(8,8,W-16,H-16,2,2,'F');
+   doc.setDrawColor(176,143,83);doc.setLineWidth(1.1);doc.rect(12,12,W-24,H-24);
+   doc.setDrawColor(213,195,157);doc.setLineWidth(.35);doc.rect(16,16,W-32,H-32);
+   // Restrained corner detailing
+   [[22,22,1,1],[W-22,22,-1,1],[22,H-22,1,-1],[W-22,H-22,-1,-1]].forEach(([x,y,sx,sy])=>{
+    doc.setDrawColor(176,143,83);doc.setLineWidth(.65);doc.line(x,y,x+sx*13,y);doc.line(x,y,x,y+sy*13);
+   });
+   doc.setTextColor(31,52,60);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('SS AQUATIC EMPIRE',W/2,34,{align:'center'});
+   doc.setTextColor(151,119,62);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('PREMIUM AROWANA SPECIALIST',W/2,41,{align:'center'});
+   doc.setDrawColor(176,143,83);doc.setLineWidth(.55);doc.line(91,49,W-91,49);
+   doc.setTextColor(31,52,60);doc.setFont('helvetica','bold');doc.setFontSize(25);doc.text('CERTIFICATE OF APPRECIATION',W/2,69,{align:'center'});
+   doc.setTextColor(112,105,91);doc.setFont('helvetica','italic');doc.setFontSize(11);doc.text('With sincere gratitude and appreciation, this certificate is presented to',W/2,87,{align:'center'});
+   doc.setTextColor(151,119,62);doc.setFont('times','bold');doc.setFontSize(29);
+   const nameLines=doc.splitTextToSize(String(agent.full_name||'Valued Partner'),220);
+   doc.text(nameLines.slice(0,2),W/2,108,{align:'center'});
+   const nameBottom=108+(Math.min(nameLines.length,2)-1)*12;
+   doc.setDrawColor(194,169,119);doc.setLineWidth(.45);doc.line(91,nameBottom+7,W-91,nameBottom+7);
+   doc.setTextColor(55,69,70);doc.setFont('helvetica','normal');doc.setFontSize(11);
+   doc.text('In recognition of your valued partnership, trust and continued support',W/2,nameBottom+20,{align:'center'});
+   doc.text('as part of the SS Aquatic Empire reseller community.',W/2,nameBottom+28,{align:'center'});
+   // Small understated brand seal
+   doc.setDrawColor(176,143,83);doc.setLineWidth(.7);doc.circle(W/2,160,9,'S');
+   doc.setTextColor(151,119,62);doc.setFont('times','bold');doc.setFontSize(10);doc.text('SSAE',W/2,163,{align:'center'});
+   doc.setDrawColor(213,195,157);doc.setLineWidth(.4);doc.line(42,181,100,181);doc.line(W-100,181,W-42,181);
+   doc.setTextColor(112,105,91);doc.setFont('helvetica','normal');doc.setFontSize(8);
+   doc.text('CERTIFICATE NO.',45,188);doc.text('DATE OF ISSUE',W-45,188,{align:'right'});
+   doc.setTextColor(31,52,60);doc.setFont('helvetica','bold');doc.setFontSize(9);
+   doc.text(number,45,194);const issueDate=new Date(date+'T00:00:00').toLocaleDateString('en-MY',{day:'2-digit',month:'long',year:'numeric'});doc.text(issueDate,W-45,194,{align:'right'});
+   doc.setTextColor(125,119,106);doc.setFont('helvetica','italic');doc.setFontSize(7);
+   doc.text('Presented with appreciation by the management of SS Aquatic Empire.',W/2,201,{align:'center'});
    const pdfBlob=doc.output('blob'),path=uid+'/'+number.replace(/[^a-zA-Z0-9_-]/g,'_')+'.pdf';issue.textContent='Saving certificate…';
    const {data:old}=await sb.from('agent_certificates').select('file_path').eq('user_id',uid).maybeSingle();
    const {error:uploadError}=await sb.storage.from('agent-certificates').upload(path,pdfBlob,{upsert:true,contentType:'application/pdf'});if(uploadError)throw uploadError;
