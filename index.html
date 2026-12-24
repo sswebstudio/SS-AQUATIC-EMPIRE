@@ -578,6 +578,31 @@ button, .btn, input, select, textarea { max-width: 100%; }
 #homepageStatsPane .field input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #19c5b033}
 #homepageStatsPane .field input::placeholder{color:#8eb5b7}
 @media(max-width:650px){#homepageStatsPane .formgrid{grid-template-columns:1fr}}
+
+/* Admin workspace organisation */
+#adminScreen>.wrap{max-width:1320px;padding-top:30px}
+#adminScreen .adminhead{align-items:center}
+#adminScreen .adminhead>div:first-child{max-width:760px}
+#adminScreen .adminhead h1{font-size:clamp(1.9rem,4vw,2.65rem);letter-spacing:-1.4px}
+.admin-workspace{margin:24px 0 26px;padding:18px;border:1px solid #ffffff18;border-radius:22px;background:linear-gradient(145deg,#082b3aee,#062331ee);box-shadow:0 16px 42px #0002}
+.admin-tools{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 2px 17px}
+.admin-tools strong{display:block;margin-top:5px;font-size:1.05rem}
+.admin-tools p{margin:5px 0 0;font-size:.82rem}
+.admin-search{display:flex;align-items:center;gap:10px;width:min(100%,330px);padding:0 13px;border:1px solid #ffffff25;border-radius:12px;background:#031d2a;color:var(--mint)}
+.admin-search>span{font-size:1.45rem}.admin-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:white;padding:12px 0;font-size:16px}
+.admintabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:12px;margin:0}
+.admin-nav-group{min-width:0;padding:13px;border:1px solid #ffffff16;border-radius:15px;background:#ffffff06}
+.admin-nav-title{margin:0 0 10px 3px;color:#8edfd2;font-size:.68rem;font-weight:900;letter-spacing:1.35px;text-transform:uppercase}
+.admin-nav-items{display:grid;gap:6px}
+.admintabs .admin-nav-items button{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:42px;padding:9px 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:#c9e5e1;text-align:left;font-size:.84rem;font-weight:650;transition:background .18s,border-color .18s,color .18s}
+.admintabs .admin-nav-items button>span:first-of-type{min-width:0}
+.admintabs .admin-nav-items button:hover{background:#ffffff0b;border-color:#ffffff18;color:#fff}
+.admintabs .admin-nav-items button.active{background:linear-gradient(110deg,#147b78,#0c4a57);border-color:#65d9c788;color:#effffb;box-shadow:0 5px 16px #001b2440}
+.admintabs .admin-nav-items button[hidden],.admin-nav-group[hidden]{display:none!important}
+#adminScreen .adminpane{scroll-margin-top:18px}
+#adminScreen .adminpane>.panel,#adminScreen .adminpane.panel{border-radius:18px}
+@media(max-width:1050px){.admintabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#adminScreen>.wrap{padding:18px 13px 42px}.admin-workspace{padding:12px;margin:18px 0 21px;border-radius:17px}.admin-tools{display:grid;gap:12px}.admin-search{width:100%}.admintabs{grid-template-columns:1fr;gap:9px}.admin-nav-group{padding:11px}.admin-nav-items{grid-template-columns:repeat(2,minmax(0,1fr))}.admintabs .admin-nav-items button{font-size:.78rem;padding:9px 8px;gap:7px}.admin-nav-title{margin-bottom:8px}#adminScreen .adminhead{align-items:flex-start}#adminScreen .adminhead>.btn{width:100%}}
 </style><style id="ss-aquatic-customer-background">
 /* Customer-facing 4K aquatic background — Admin remains independent */
 #customerScreen{
@@ -819,7 +844,14 @@ button,a.btn,.btn{min-height:42px}
 </div></main>
 <main id="adminScreen" class="hidden"><div class="wrap">
 <div class="adminhead"><div><div class="eyebrow">SS Aquatic control room</div><h1 style="margin:8px 0">Store management</h1><p class="muted">Manage notifications, sales, orders, fish products and payment methods from separate sections.</p></div><button class="btn alt" id="backToShop">View customer shop</button></div>
-<nav class="admintabs" aria-label="Admin sections"><button class="active" data-pane="dashPane">Dashboard</button><button data-pane="homepageStatsPane">Homepage Stats</button><button data-pane="agentsPane">Reseller Agents</button><button data-pane="ordersPane">Orders</button><button data-pane="productsPane">Products</button><button data-pane="promoPane">Promo codes</button><button data-pane="reviewPane">Reviews</button><button data-pane="referralsPane">Referrals</button><button data-pane="galleryPane">Customer Gallery</button><button data-pane="notifyPane">Notifications <span id="notificationBadge"></span></button><button data-pane="salesPane">Sales</button><button data-pane="customersPane">Customers</button><button data-pane="loyaltyPane">Loyalty Rewards</button><button data-pane="reservationsPane">Fish Reservations</button><button data-pane="paymentsPane">Payment methods</button><button data-pane="netflixRewardsPane">Netflix Rewards</button><button data-pane="competitionAdminPane">🏆 Competitions</button></nav>
+<div class="admin-workspace">
+<div class="admin-tools"><div><div class="eyebrow">WORKSPACE NAVIGATION</div><strong>Find a section</strong><p class="muted">Choose a workspace below. Your store data and existing controls stay unchanged.</p></div><div class="admin-search"><span aria-hidden="true">⌕</span><input id="adminSectionSearch" type="search" placeholder="Search admin sections…" aria-label="Search admin sections"></div></div>
+<nav class="admintabs" aria-label="Admin sections">
+<div class="admin-nav-group"><div class="admin-nav-title">Overview</div><div class="admin-nav-items"><button class="active" data-pane="dashPane" data-label="Dashboard">▦ <span>Dashboard</span></button><button data-pane="notifyPane" data-label="Notifications">♢ <span>Notifications <span id="notificationBadge"></span></span></button><button data-pane="salesPane" data-label="Sales">↗ <span>Sales</span></button></div></div>
+<div class="admin-nav-group"><div class="admin-nav-title">Orders & customers</div><div class="admin-nav-items"><button data-pane="ordersPane" data-label="Orders">▤ <span>Orders</span></button><button data-pane="customersPane" data-label="Customers">♙ <span>Customers</span></button><button data-pane="reservationsPane" data-label="Fish Reservations">◷ <span>Fish Reservations</span></button><button data-pane="referralsPane" data-label="Referrals">↗ <span>Referrals</span></button><button data-pane="reviewPane" data-label="Reviews">☆ <span>Reviews</span></button></div></div>
+<div class="admin-nav-group"><div class="admin-nav-title">Store & content</div><div class="admin-nav-items"><button data-pane="productsPane" data-label="Products">♧ <span>Products</span></button><button data-pane="homepageStatsPane" data-label="Homepage Stats">▥ <span>Homepage Stats</span></button><button data-pane="paymentsPane" data-label="Payment methods">▣ <span>Payment methods</span></button><button data-pane="promoPane" data-label="Promo codes">％ <span>Promo codes</span></button><button data-pane="galleryPane" data-label="Customer Gallery">▧ <span>Customer Gallery</span></button><button data-pane="competitionAdminPane" data-label="Competitions">🏆 <span>Competitions</span></button></div></div>
+<div class="admin-nav-group"><div class="admin-nav-title">Agents & rewards</div><div class="admin-nav-items"><button data-pane="agentsPane" data-label="Reseller Agents">♧ <span>Reseller Agents</span></button><button data-pane="loyaltyPane" data-label="Loyalty Rewards">✧ <span>Loyalty Rewards</span></button><button data-pane="netflixRewardsPane" data-label="Netflix Rewards">🎁 <span>Netflix Rewards</span></button></div></div>
+</nav></div>
 <section id="dashPane" class="adminpane active"><div class="stats"><div class="stat"><b id="listingCount">0</b>Products listed</div><div class="stat"><b id="stockCount">0</b>Fish in stock</div><div class="stat"><b id="orderCount">0</b>Orders to review</div></div><div class="panel"><div class="adminhead"><h2 style="margin:0">Store overview</h2><button class="btn alt" id="refreshAdminDashboard" type="button">↻ Refresh dashboard</button></div><p class="muted">Use the tabs above to open each part of your store. Keep this admin page open to receive live in-dashboard order and receipt alerts.</p><button class="btn alt" id="enableNotifications" type="button">Enable browser notifications</button><span class="muted" id="notificationPermission" style="margin-left:10px"></span></div><div id="adminKpiGrid" class="salegrid" style="margin-top:18px"><div class="stat"><b id="dashRevenue">RM 0.00</b>Paid revenue</div><div class="stat"><b id="dashAwaiting">0</b>Awaiting payment</div><div class="stat"><b id="dashLowStock">0</b>Low / out of stock</div></div><div class="panel" style="margin-top:18px"><h2>Recent activity</h2><div id="adminRecentOrders"><p class="muted">Loading…</p></div></div></section>
 <section id="notifyPane" class="adminpane panel"><div class="adminhead"><div><h2 style="margin:0">Notifications</h2><p class="muted">New orders and payment receipts appear here while the admin page is open.</p></div><button class="btn alt" id="clearNotifications" type="button">Clear alerts</button></div><div id="notificationsList"><div class="empty">No new notifications.</div></div></section>
 <section id="salesPane" class="adminpane"><div class="salegrid"><div class="stat"><b id="salesRevenue">RM 0.00</b>Paid sales</div><div class="stat"><b id="salesOrders">0</b>Total orders</div><div class="stat"><b id="salesPending">0</b>Pending orders</div></div><div class="panel" style="margin-top:18px"><h2>Sales summary</h2><p class="muted">Paid sales are calculated only from orders manually marked as paid by the admin.</p><div id="salesSummary"></div><div id="salesAnalytics" style="margin-top:18px"></div></div></section>
@@ -1068,6 +1100,10 @@ function switchAdminPane(id){
  },40);
 }
 document.querySelectorAll('.admintabs button').forEach(b=>b.addEventListener('click',()=>switchAdminPane(b.dataset.pane)));
+// Admin section search: filters navigation only; it never hides or changes store data.
+const adminSectionSearch=$('adminSectionSearch');
+if(adminSectionSearch){adminSectionSearch.addEventListener('input',()=>{const q=adminSectionSearch.value.trim().toLowerCase();document.querySelectorAll('.admin-nav-group').forEach(group=>{let visible=0;group.querySelectorAll('.admin-nav-items button').forEach(button=>{const match=!q||String(button.dataset.label||button.textContent).toLowerCase().includes(q);button.hidden=!match;if(match)visible++});group.hidden=visible===0})})}
+
 $('saveHomepageStats')?.addEventListener('click',saveHomepageStatsAdmin);
 $('refreshHomepageStats')?.addEventListener('click',loadHomepageStatsAdmin);
 
