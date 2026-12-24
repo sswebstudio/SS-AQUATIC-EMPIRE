@@ -1536,6 +1536,62 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
   }
  },true);
 })();
+</script><script>
+/* Independent admin fallbacks for Loyalty Rewards and Payment Methods.
+   Capture clicks so these critical controls still work if the main app listeners fail. */
+(function(){
+ const el=id=>document.getElementById(id);
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function refreshLoyalty(){
+  const box=el('loyaltyAdminList');if(!box)return;
+  box.innerHTML='<p class="muted">Loading loyalty balances…</p>';
+  try{
+   const {data,error}=await sb.rpc('admin_loyalty_balances');if(error)throw error;
+   box.innerHTML=data?.length?data.map(c=>'<article class="ordercard" style="margin:12px 0"><div class="adminhead"><strong>'+esc(c.customer_name||'Customer')+'</strong><span class="status">'+Number(c.points_balance||0)+' points</span></div><p>WhatsApp: '+esc(c.whatsapp_digits)+'</p><p>Earned: '+Number(c.lifetime_earned||0)+' · Redeemed: '+Number(c.lifetime_redeemed||0)+'</p><p>Available rewards: RM '+(Math.floor(Number(c.points_balance||0)/100)*5).toFixed(2)+'</p><div class="formgrid"><button class="btn alt" type="button" data-redeem-points="100" data-redeem-phone="'+esc(c.whatsapp_digits)+'" '+(Number(c.points_balance)<100?'disabled':'')+'>Redeem 100 pts · RM5</button><button class="btn alt" type="button" data-redeem-points="200" data-redeem-phone="'+esc(c.whatsapp_digits)+'" '+(Number(c.points_balance)<200?'disabled':'')+'>Redeem 200 pts · RM10</button><button class="btn alt" type="button" data-redeem-points="500" data-redeem-phone="'+esc(c.whatsapp_digits)+'" '+(Number(c.points_balance)<500?'disabled':'')+'>Redeem 500 pts · RM25</button></div></article>').join(''):'<p class="muted">No loyalty points earned yet. Points are added automatically when orders are marked paid.</p>';
+  }catch(err){box.innerHTML='<p class="error">Could not load loyalty rewards: '+esc(err.message||err)+'</p>'}
+ }
+ async function savePayment(button){
+  const state=el('paymentSaveState'),original=button.textContent;if(button.disabled)return;
+  button.disabled=true;button.textContent='Saving…';if(state){state.textContent='Saving payment settings…';state.style.color='var(--mint)'}
+  try{
+   let qrPath=null;const file=el('payQrFile')?.files?.[0];
+   if(file){
+    if(!file.type.startsWith('image/')||file.size>5*1024*1024)throw new Error('Choose an image up to 5 MB.');
+    qrPath='qr/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    const up=await sb.storage.from('payment-assets').upload(qrPath,file,{upsert:false});if(up.error)throw up.error;
+   }
+   const update={bank_name:el('payBank').value.trim(),account_name:el('payHolder').value.trim(),account_number:el('payAccount').value.trim(),payment_instructions:el('payNote').value.trim(),updated_at:new Date().toISOString()};
+   if(qrPath)update.qr_image_path=qrPath;
+   const result=await sb.from('payment_settings').update(update).eq('id',true).select('id').maybeSingle();
+   if(result.error)throw result.error;if(!result.data)throw new Error('No payment settings row was updated. Please sign in again as admin.');
+   const {data,error}=await sb.from('payment_settings').select('*').eq('id',true).single();if(error)throw error;
+   const preview=el('qrPreview');if(preview)preview.innerHTML=data.qr_image_path?'<img class="paymentqr" src="'+esc(sb.storage.from('payment-assets').getPublicUrl(data.qr_image_path).data.publicUrl)+'" alt="Current payment QR">':'';
+   if(typeof loadPayment==='function')await loadPayment();
+   if(state){state.textContent='Payment details saved ✓';state.style.color='var(--mint)'}
+  }catch(err){console.error('Independent payment save failed:',err);if(state){state.textContent='Save failed: '+(err.message||'Unknown error');state.style.color='#ffb4aa'}}
+  finally{button.disabled=false;button.textContent=original}
+ }
+ document.addEventListener('click',async function(e){
+  const target=e.target instanceof Element?e.target:null;if(!target)return;
+  const refresh=target.closest('#refreshLoyalty');
+  const redeem=target.closest('#loyaltyAdminList button[data-redeem-points]');
+  const payment=target.closest('#savePayment');
+  if(!refresh&&!redeem&&!payment)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  if(refresh){const b=refresh,old=b.textContent;b.disabled=true;b.textContent='Refreshing…';await refreshLoyalty();b.disabled=false;b.textContent=old;return}
+  if(redeem){
+   if(redeem.disabled)return;
+   const points=Number(redeem.dataset.redeemPoints),phone=redeem.dataset.redeemPhone;
+   if(![100,200,500].includes(points)||!phone)return;
+   if(!confirm('Redeem '+points+' points for RM'+(points/20).toFixed(2)+' off? Apply this discount to the customer next order manually.'))return;
+   const old=redeem.textContent;redeem.disabled=true;redeem.textContent='Processing…';
+   try{const {error}=await sb.rpc('admin_redeem_loyalty',{p_whatsapp:phone,p_points:points});if(error)throw error;await refreshLoyalty()}
+   catch(err){alert('Could not redeem points: '+(err.message||'Unknown error'));redeem.disabled=false;redeem.textContent=old}
+   return;
+  }
+  await savePayment(payment);
+ },true);
+})();
 </script><script>/* Independent delegated Agent Marketing Kit handlers */
 (function(){
  function el(id){return document.getElementById(id)}
