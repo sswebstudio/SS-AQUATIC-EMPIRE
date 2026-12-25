@@ -1999,8 +1999,17 @@ function switchAdminPane(id,fromHistory=false){
  if(id==='galleryPane')loadGalleryAdmin();
  if(id==='agentsPane')loadAgentAdmin();
  if(id==='netflixRewardsPane')loadNetflixRewardAdmin();if(id==='competitionAdminPane')loadCompetitionAdmin();
- // Every workspace opens as a clean, full-width page view.
- setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),40);
+ // Keep the viewport at the top when switching admin workspaces.
+ // Manual restoration prevents the browser from jumping to a stale scroll position.
+ if('scrollRestoration' in history) history.scrollRestoration='manual';
+ const resetAdminViewport=()=>{
+  window.scrollTo({top:0,left:0,behavior:'auto'});
+  document.documentElement.scrollTop=0;
+  document.body.scrollTop=0;
+ };
+ resetAdminViewport();
+ requestAnimationFrame(()=>resetAdminViewport());
+ setTimeout(resetAdminViewport,100);
 }
 document.querySelectorAll('.admintabs button').forEach(b=>b.addEventListener('click',()=>switchAdminPane(b.dataset.pane)));
 // Dedicated admin page navigation with browser Back/Forward support.
