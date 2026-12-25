@@ -1371,127 +1371,7 @@ function printInvoice(orderId){
  const lines=(o.order_items||[]).map((i,n)=>'<tr><td class="itemno">'+String(n+1).padStart(2,'0')+'</td><td><strong>'+safe(i.product_name)+'</strong><small>'+(i.size_label?'Size: '+safe(i.size_label)+' · ':'')+'SS Aquatic collection</small></td><td class="num">'+safe(i.quantity)+'</td><td class="num">'+money(i.unit_price_myr)+'</td><td class="num amount">'+money(i.line_total_myr)+'</td></tr>').join('');
  const paid=String(o.payment_status||'').toLowerCase()==='paid';const waPhone=String(o.whatsapp||'').replace(/[^0-9]/g,'');const waMessage='Hi '+(o.customer_name||'there')+', please find the SS Aquatic invoice details for order '+o.order_number+' (total: '+money(Number(o.subtotal_myr||0)+Number(o.delivery_fee_myr||0))+'). I will attach the invoice PDF here.';
  w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SS Aquatic · '+safe(o.order_number)+'</title><style>*{box-sizing:border-box}body{margin:0;background:#edf6fc;color:#174b70;font:14px/1.55 Inter,Arial,sans-serif}.sheet{max-width:850px;margin:34px auto;background:#fff;box-shadow:0 18px 60px #1233;overflow:hidden}.top{padding:42px 48px 36px;background:radial-gradient(circle at 90% 0,#438fbf 0,transparent 42%),linear-gradient(120deg,#174b70,#246b98);color:#ffffff}.brand{font-size:13px;font-weight:900;letter-spacing:4px;color:#a9d7f2}.brand span{color:#ffffff}.tagline{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#dceffc;margin-top:5px}.toprow{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-top:40px}.top h1{font-size:42px;letter-spacing:-2px;margin:0;line-height:1}.top p{margin:8px 0 0;color:#dceffc}.invoice-meta{text-align:right}.invoice-meta b{display:block;font-size:18px;color:#ffffff}.invoice-meta span{font-size:11px;color:#dceffc}.content{padding:38px 48px 44px}.eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#438fbf;margin-bottom:10px}.details{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:32px}.detail{padding:18px 20px;border:1px solid #d8e9f4;border-radius:12px;background:#f8fcff;min-width:0}.detail strong{display:block;font-size:15px;margin-bottom:7px;color:#174b70}.detail p{margin:3px 0;color:#587487;overflow-wrap:anywhere}.status{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:30px;background:#fff0d4;color:#805315;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px}.status.paid{background:#dff7eb;color:#176647}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:12px}thead th{padding:12px 10px;background:#e8f4fc;color:#426780;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:1px;border-top:1px solid #dceffc;border-bottom:1px solid #dceffc}tbody td{padding:16px 10px;border-bottom:1px solid #e7efed}td small{display:block;color:#819797;font-size:10px;margin-top:3px}.itemno{color:#91aaa7;font-size:11px;width:38px}.num{text-align:right;white-space:nowrap}.amount{font-weight:800;color:#174b70}.summary{display:flex;justify-content:flex-end;margin-top:24px}.totalbox{width:280px;padding:18px 20px;background:#f0f8fd;border:1px solid #d7e9f4;border-radius:12px}.totalrow{display:flex;justify-content:space-between;color:#547077;font-size:12px}.grand{border-top:1px solid #d3e4df;margin-top:12px;padding-top:13px;color:#174b70;font-size:17px;font-weight:900}.grand b{color:#438fbf;font-size:22px}.thanks{margin-top:36px;padding:18px 20px;border-left:3px solid #438fbf;background:#f1f8fd;color:#52748a}.thanks strong{display:block;color:#214d69;margin-bottom:3px}.footer{padding:20px 48px;background:#f3f9fd;border-top:1px solid #dceaf4;display:flex;justify-content:space-between;gap:15px;color:#78908e;font-size:10px;letter-spacing:.5px}.actions{max-width:850px;margin:0 auto 30px;display:flex;justify-content:center;gap:10px}.actions button{border:0;border-radius:9px;padding:12px 20px;background:#174b70;color:#fff;font-weight:800;cursor:pointer}.actions .secondary{background:#dceffc;color:#174b70}@media(max-width:600px){.sheet{margin:0}.top{padding:30px 22px}.toprow{align-items:flex-start;flex-direction:column;margin-top:30px}.invoice-meta{text-align:left}.content{padding:25px 20px}.details{grid-template-columns:1fr}.footer{padding:18px 20px;flex-direction:column}.top h1{font-size:35px}.totalbox{width:100%}.summary{justify-content:stretch}}@page{size:A4;margin:12mm}@media print{body{background:#fff}.sheet{margin:0 auto;box-shadow:none;max-width:none}.actions{display:none}.top,.footer,.detail,.totalbox,.thanks,thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><main class="sheet"><header class="top"><div class="brand">SS <span>AQUATIC</span></div><div class="tagline">The Aquatic Collection · Malaysia</div><div class="toprow"><div><h1>INVOICE</h1><p>Thank you for choosing SS Aquatic.</p></div><div class="invoice-meta"><b>'+safe(o.order_number)+'</b><span>ISSUED '+(isNaN(date.getTime())?'—':date.toLocaleDateString())+'</span></div></div></header><section class="content"><div class="details"><div class="detail"><div class="eyebrow">Billed to</div><strong>'+safe(o.customer_name)+'</strong><p>WhatsApp: '+safe(o.whatsapp)+'</p>'+(o.email?'<p>'+safe(o.email)+'</p>':'')+'<p>'+safe(o.house_address)+'</p></div><div class="detail"><div class="eyebrow">Order details</div><strong>SS Aquatic · Customer order</strong><p>Order date: '+(isNaN(date.getTime())?'—':date.toLocaleString())+'</p><p>Payment method: '+safe(o.payment_method)+'</p><p>Order status: '+safe(o.order_status)+'</p><span class="status '+(paid?'paid':'')+'">'+safe(o.payment_status)+'</span></div></div><div class="eyebrow">Your aquatic selection</div><div class="tablewrap"><table><thead><tr><th>#</th><th>Fish / Item</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead><tbody>'+lines+'</tbody></table></div><div class="summary"><div class="totalbox"><div class="totalrow"><span>Items subtotal</span><strong>'+money(o.subtotal_myr)+'</strong></div><div class="totalrow"><span>Delivery · '+safe(o.delivery_zone||'—')+'</span><strong>'+(Number(o.delivery_fee_myr||0)===0?'FREE':money(o.delivery_fee_myr))+'</strong></div><div class="totalrow grand"><span>Total due</span><b>'+money(Number(o.subtotal_myr||0)+Number(o.delivery_fee_myr||0))+'</b></div></div></div><div class="thanks"><strong>A little thank-you from our team</strong>We appreciate your support of SS Aquatic. For any questions about this order, contact us on WhatsApp at +60 11-4972 3828.</div></section><footer class="footer"><span>SS AQUATIC · THE AQUATIC COLLECTION</span><span>'+safe(o.order_number)+' · THANK YOU</span></footer></main><div class="actions"><button id="downloadInvoicePdf" type="button">Download invoice PDF</button><button onclick="window.open(&quot;https://wa.me/&quot;+waPhone+&quot;?text=&quot;+encodeURIComponent(waMessage),&quot;_blank&quot;)">Send via WhatsApp</button><button class="secondary" onclick="window.close()">Close</button></div><p style="max-width:850px;margin:0 auto 24px;text-align:center;color:#78908e;font:12px Arial">Save the invoice as a PDF, then attach it in the WhatsApp chat.</p>
-<script>
-/* SS Aquatic wallet UI: customer + approved agent + admin. All money mutations are server-side RPCs. */
-(function(){
- const el=id=>document.getElementById(id);
- const moneyWallet=v=>'RM '+Number(v||0).toFixed(2);
- const digits=v=>String(v||'').replace(/\\D/g,'');
- const showError=(box,err)=>{if(box)box.textContent=err?.message||String(err||'Something went wrong.')};
- let lastCustomerWalletIdentity=null;
- async function loadCustomerWallet(){
-  const phone=el('walletCustomerPhone')?.value.trim()||'',order=el('walletCustomerOrder')?.value.trim()||'',box=el('walletCustomerSummary');
-  if(digits(phone).length<8||!order){box.textContent='Enter your WhatsApp number and matching order number.';return}
-  box.textContent='Verifying and loading wallet…';
-  const {data,error}=await sb.rpc('wallet_customer_overview',{p_whatsapp:phone,p_order_number:order});
-  if(error)throw error;
-  lastCustomerWalletIdentity={phone,order};
-  renderWalletSummary(box,data,'customer');
- }
- function renderWalletSummary(box,data,kind){
-  const tx=Array.isArray(data?.transactions)?data.transactions:[];
-  const pending=Array.isArray(data?.pending_topups)?data.pending_topups:[];
-  box.innerHTML='<div class="ordercard" style="border-color:#80d8e766"><div class="eyebrow">AVAILABLE WALLET BALANCE</div><h2 style="font-size:2.1rem;margin:8px 0">'+moneyWallet(data?.balance)+'</h2><p class="muted">Only approved top-ups, bonuses, refunds and purchases affect this balance.</p></div>'+
-   (pending.length?'<h3>Pending top-ups</h3>'+pending.map(x=>'<article class="ordercard"><strong>'+moneyWallet(x.amount_myr)+'</strong><p>Reference: '+escapeHtml(x.payment_reference)+'</p><span class="status">Awaiting admin verification</span></article>').join(''):'')+
-   '<h3>Transaction history</h3>'+(tx.length?tx.map(x=>'<article class="ordercard"><div class="adminhead"><strong>'+escapeHtml(String(x.description||x.transaction_type||'Wallet activity'))+'</strong><strong style="color:'+(Number(x.amount_myr)>=0?'#8ce8b6':'#ffb4a9')+'">'+(Number(x.amount_myr)>0?'+':'')+moneyWallet(x.amount_myr)+'</strong></div><p class="muted">'+new Date(x.created_at).toLocaleString()+' · '+escapeHtml(x.transaction_type)+'</p>'+(x.reference?'<small>Ref: '+escapeHtml(x.reference)+'</small>':'')+'</article>').join(''):'<p class="muted">No wallet transactions yet.</p>');
- }
- el('walletCustomerCheck')?.addEventListener('click',async()=>{const b=el('walletCustomerCheck');b.disabled=true;try{await loadCustomerWallet()}catch(e){showError(el('walletCustomerSummary'),e)}finally{b.disabled=false}});
- el('walletCustomerTopup')?.addEventListener('click',async()=>{
-  const b=el('walletCustomerTopup'),status=el('walletCustomerTopupStatus'),phone=el('walletCustomerPhone').value.trim(),order=el('walletCustomerOrder').value.trim(),amount=Number(el('walletCustomerAmount').value),reference=el('walletCustomerReference').value.trim(),note=el('walletCustomerNote').value.trim();
-  if(digits(phone).length<8||!order){status.textContent='Enter and verify your WhatsApp number and order number first.';return}
-  if(!Number.isFinite(amount)||amount<5||amount>10000){status.textContent='Top-up must be between RM5 and RM10,000.';return}
-  if(!reference){status.textContent='Enter the bank transfer reference.';return}
-  b.disabled=true;status.textContent='Submitting top-up request…';
-  try{const {data,error}=await sb.rpc('wallet_customer_request_topup',{p_whatsapp:phone,p_order_number:order,p_amount:amount,p_payment_reference:reference,p_note:note||null});if(error)throw error;status.textContent='Request submitted. Your wallet will be credited after admin verifies the transfer.';el('walletCustomerAmount').value='';el('walletCustomerReference').value='';el('walletCustomerNote').value='';await loadCustomerWallet()}catch(e){showError(status,e)}finally{b.disabled=false}
- });
- async function loadAgentWallet(){
-  const box=el('agentWalletSummary');if(!box||!currentAgentProfile)return;
-  box.textContent='Loading agent wallet…';
-  const {data,error}=await sb.rpc('wallet_agent_overview');if(error)throw error;
-  renderWalletSummary(box,data,'agent');
- }
- el('agentWalletTopup')?.addEventListener('click',async()=>{
-  const b=el('agentWalletTopup'),status=el('agentWalletTopupStatus'),amount=Number(el('agentWalletAmount').value),reference=el('agentWalletReference').value.trim(),note=el('agentWalletNote').value.trim();
-  if(!Number.isFinite(amount)||amount<5||amount>10000){status.textContent='Top-up must be between RM5 and RM10,000.';return}
-  if(!reference){status.textContent='Enter the bank transfer reference.';return}
-  b.disabled=true;status.textContent='Submitting top-up request…';
-  try{const {data,error}=await sb.rpc('wallet_agent_request_topup',{p_amount:amount,p_payment_reference:reference,p_note:note||null});if(error)throw error;status.textContent='Request submitted. Admin approval is required.';el('agentWalletAmount').value='';el('agentWalletReference').value='';el('agentWalletNote').value='';await loadAgentWallet()}catch(e){showError(status,e)}finally{b.disabled=false}
- });
- async function loadWalletAdmin(){
-  const req=el('walletAdminRequests'),bal=el('walletAdminBalances');if(!req||!bal)return;
-  req.textContent='Loading pending top-ups…';bal.textContent='Loading wallets…';
-  const {data,error}=await sb.rpc('admin_wallet_data');if(error){showError(req,error);return}
-  const requests=Array.isArray(data?.requests)?data.requests:[];
-  req.innerHTML=requests.length?requests.map(r=>'<article class="ordercard"><div class="adminhead"><strong>'+escapeHtml(r.owner_name||r.owner_type)+' · '+escapeHtml(r.owner_type)+'</strong><strong>'+moneyWallet(r.amount_myr)+'</strong></div><p>WhatsApp: '+escapeHtml(r.whatsapp_digits||'—')+'</p><p>Payment reference: <strong>'+escapeHtml(r.payment_reference)+'</strong></p>'+(r.customer_note?'<p class="muted">'+escapeHtml(r.customer_note)+'</p>':'')+'<p class="muted">'+new Date(r.created_at).toLocaleString()+'</p><div class="orderactions"><button class="btn" type="button" data-wallet-approve="'+r.id+'">Approve & credit</button><button class="btn danger" type="button" data-wallet-reject="'+r.id+'">Reject</button></div><p class="muted" data-wallet-status="'+r.id+'"></p></article>').join(''):'<p class="muted">No pending top-up requests.</p>';
-  const wallets=Array.isArray(data?.wallets)?data.wallets:[];
-  bal.innerHTML=wallets.length?wallets.map(w=>'<article class="ordercard"><div class="adminhead"><strong>'+escapeHtml(w.owner_name||w.owner_type)+'</strong><strong>'+moneyWallet(w.balance)+'</strong></div><p>Type: '+escapeHtml(w.owner_type)+' · WhatsApp: '+escapeHtml(w.whatsapp_digits||'—')+'</p><p class="muted">Wallet key: '+escapeHtml(w.owner_key)+'</p></article>').join(''):'<p class="muted">No wallets have been created yet.</p>';
- }
- el('walletAdminRefresh')?.addEventListener('click',loadWalletAdmin);
- el('walletAdminAdjust')?.addEventListener('click',async()=>{
-  const b=el('walletAdminAdjust'),status=el('walletAdminAdjustStatus'),type=el('walletAdminOwnerType').value,key=el('walletAdminOwnerKey').value.trim(),amount=Number(el('walletAdminAmount').value),reason=el('walletAdminReason').value.trim();
-  if(!key||!Number.isFinite(amount)||amount===0||Math.abs(amount)>10000||!reason){status.textContent='Enter wallet key, non-zero amount up to RM10,000 and reason.';return}
-  b.disabled=true;status.textContent='Applying wallet adjustment…';
-  try{const {error}=await sb.rpc('admin_wallet_adjust',{p_owner_type:type,p_owner_key:key,p_amount:amount,p_note:reason});if(error)throw error;status.textContent='Wallet adjustment applied.';el('walletAdminAmount').value='';el('walletAdminReason').value='';await loadWalletAdmin()}catch(e){showError(status,e)}finally{b.disabled=false}
- });
- document.addEventListener('click',async e=>{
-  const approve=e.target.closest('[data-wallet-approve]'),reject=e.target.closest('[data-wallet-reject]'),button=approve||reject;if(!button)return;
-  e.preventDefault();e.stopPropagation();if(button.disabled)return;
-  const id=button.dataset.walletApprove||button.dataset.walletReject,status=el('walletAdminRequests').querySelector('[data-wallet-status="'+id+'"]');
-  button.disabled=true;button.textContent=approve?'Approving…':'Rejecting…';
-  try{const {error}=await sb.rpc('admin_wallet_review_topup',{p_request_id:id,p_approve:!!approve,p_admin_note:null});if(error)throw error;if(status)status.textContent=approve?'Approved and credited.':'Request rejected.';await loadWalletAdmin()}catch(err){if(status)showError(status,err);button.disabled=false;button.textContent=approve?'Approve & credit':'Reject'}
- },true);
- // Show/hide the receipt requirement and wallet verification field without altering QR/bank checkout.
- const method=el('orderPaymentMethod'),verifyField=el('walletCheckoutVerifyField'),receipt=el('paymentReceipt'),receiptField=el('paymentReceiptFieldActual');
- function updateCheckoutWalletFields(){
-  const wallet=method?.value==='wallet';
-  verifyField?.classList.toggle('hidden',!wallet||!!currentAgentProfile);
-  if(receipt){receipt.required=!wallet;if(wallet)receipt.value=''}
-  receiptField?.classList.toggle('hidden',wallet);
-  const info=el('customerPaymentInfo');
-  if(wallet&&info)info.innerHTML='<p><strong>SS Aquatic Wallet</strong></p><p>Wallet payment is deducted securely when you submit your order. Customers must verify with a previous order number. Approved agents use their agent wallet.</p><p class="muted">If your balance is insufficient, submit a manual top-up request from My Wallet first.</p>';
-  else if(info&&method)info.dataset.walletHidden='0';
- }
- method?.addEventListener('change',updateCheckoutWalletFields);updateCheckoutWalletFields();
- // Intercept only wallet checkout; existing QR/bank flow remains untouched.
- el('checkoutForm')?.addEventListener('submit',async e=>{
-  if(method?.value!=='wallet')return;
-  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-  const btn=el('placeOrderBtn'),out=el('checkoutError');if(btn.disabled)return;
-  const entries=Object.entries(cart).filter(([,q])=>q>0).map(([key,q])=>{const [product_id,size_label]=key.split('::');return {product_id,quantity:q,...(size_label?{size_label}:{})}});
-  if(!entries.length){out.textContent='Please add fish to your cart first.';return}
-  if(!currentAgentProfile&&!el('walletCheckoutVerifyOrder').value.trim()){out.textContent='Enter a previous order number linked to this WhatsApp number to verify your wallet.';return}
-  btn.disabled=true;btn.textContent='Paying from wallet…';out.textContent='Checking wallet balance and creating your order securely…';
-  try{
-   const payload={p_customer_name:el('orderName').value.trim(),p_whatsapp:el('orderWhatsapp').value.trim(),p_house_address:el('orderAddress').value.trim(),p_email:el('orderEmail').value.trim()||null,p_customer_notes:el('orderNotes').value.trim()||null,p_items:entries,p_promo_code:activePromo||null,p_delivery_postcode:el('deliveryPostcode').value.trim(),p_verification_order_number:currentAgentProfile?null:el('walletCheckoutVerifyOrder').value.trim(),p_wallet_owner_type:currentAgentProfile?'agent':'customer'};
-   const {data,error}=await sb.rpc('create_wallet_order',payload);if(error)throw error;
-   const order=Array.isArray(data)?data[0]:data;if(!order?.order_number)throw new Error('The database did not return an order number.');
-   out.textContent='Wallet payment successful. Order '+order.order_number+' has been submitted as paid.';
-   activePromo=null;activePromoData=null;if(el('promoCode'))el('promoCode').value='';if(el('promoMessage'))el('promoMessage').textContent='';
-   cart={};await loadProducts();renderCart();e.target.reset();updateCheckoutWalletFields();
-  }catch(err){showError(out,err)}
-  finally{btn.disabled=false;btn.textContent='Submit order →'}
- },true);
 
- async function loadWalletPaymentInfo(){
-  const box=el('walletPaymentDetails');if(!box)return;
-  box.textContent='Loading payment details…';
-  try{
-   const {data,error}=await sb.from('payment_settings').select('*').eq('id',true).single();if(error)throw error;
-   const qr=data.qr_image_path?imageUrl('payment-assets',data.qr_image_path):'';
-   box.innerHTML='<strong>Bank transfer</strong><p>'+escapeHtml(data.bank_name||'Bank details not set')+'<br>Account name: '+escapeHtml(data.account_name||'—')+'<br>Account number: '+escapeHtml(data.account_number||'—')+'</p>'+
-    (qr?'<strong>QR payment</strong><p><img src="'+qr+'" alt="SS Aquatic payment QR" style="display:block;max-width:min(100%,240px);max-height:240px;object-fit:contain;background:#fff;padding:8px;border-radius:12px"></p>':'')+
-    '<p class="muted">'+escapeHtml(data.payment_instructions||'Include your WhatsApp number as the transfer reference.')+'</p>';
-  }catch(e){showError(box,e)}
- }
- document.querySelector('[data-customer-page="walletPage"]')?.addEventListener('click',()=>loadWalletPaymentInfo());
- // Expose loaders to the existing navigation and login flow.
- document.querySelector('button[data-pane="walletPane"]')?.addEventListener('click',loadWalletAdmin);
- const priorAgentDashboardLoader=loadAgentDashboard;
- loadAgentDashboard=async function(){await priorAgentDashboardLoader();try{await loadAgentWallet()}catch(e){showError(el('agentWalletSummary'),e)}};
- el('agentShopButton')?.addEventListener('click',()=>setTimeout(()=>updateCheckoutWalletFields(),100));
- if(typeof customerPageMap!=='undefined')customerPageMap.wallet='walletPage';
-})();
-</script>
 </body></html>');
  w.document.close();
  const pdfScript=w.document.createElement('script');
@@ -1919,4 +1799,125 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
   finally{button.disabled=false;button.textContent=label}
  },true);
 })();
-</script></body></html>
+</script><script>
+/* SS Aquatic wallet UI: customer + approved agent + admin. All money mutations are server-side RPCs. */
+(function(){
+ const el=id=>document.getElementById(id);
+ const moneyWallet=v=>'RM '+Number(v||0).toFixed(2);
+ const digits=v=>String(v||'').replace(/\\D/g,'');
+ const showError=(box,err)=>{if(box)box.textContent=err?.message||String(err||'Something went wrong.')};
+ let lastCustomerWalletIdentity=null;
+ async function loadCustomerWallet(){
+  const phone=el('walletCustomerPhone')?.value.trim()||'',order=el('walletCustomerOrder')?.value.trim()||'',box=el('walletCustomerSummary');
+  if(digits(phone).length<8||!order){box.textContent='Enter your WhatsApp number and matching order number.';return}
+  box.textContent='Verifying and loading wallet…';
+  const {data,error}=await sb.rpc('wallet_customer_overview',{p_whatsapp:phone,p_order_number:order});
+  if(error)throw error;
+  lastCustomerWalletIdentity={phone,order};
+  renderWalletSummary(box,data,'customer');
+ }
+ function renderWalletSummary(box,data,kind){
+  const tx=Array.isArray(data?.transactions)?data.transactions:[];
+  const pending=Array.isArray(data?.pending_topups)?data.pending_topups:[];
+  box.innerHTML='<div class="ordercard" style="border-color:#80d8e766"><div class="eyebrow">AVAILABLE WALLET BALANCE</div><h2 style="font-size:2.1rem;margin:8px 0">'+moneyWallet(data?.balance)+'</h2><p class="muted">Only approved top-ups, bonuses, refunds and purchases affect this balance.</p></div>'+
+   (pending.length?'<h3>Pending top-ups</h3>'+pending.map(x=>'<article class="ordercard"><strong>'+moneyWallet(x.amount_myr)+'</strong><p>Reference: '+escapeHtml(x.payment_reference)+'</p><span class="status">Awaiting admin verification</span></article>').join(''):'')+
+   '<h3>Transaction history</h3>'+(tx.length?tx.map(x=>'<article class="ordercard"><div class="adminhead"><strong>'+escapeHtml(String(x.description||x.transaction_type||'Wallet activity'))+'</strong><strong style="color:'+(Number(x.amount_myr)>=0?'#8ce8b6':'#ffb4a9')+'">'+(Number(x.amount_myr)>0?'+':'')+moneyWallet(x.amount_myr)+'</strong></div><p class="muted">'+new Date(x.created_at).toLocaleString()+' · '+escapeHtml(x.transaction_type)+'</p>'+(x.reference?'<small>Ref: '+escapeHtml(x.reference)+'</small>':'')+'</article>').join(''):'<p class="muted">No wallet transactions yet.</p>');
+ }
+ el('walletCustomerCheck')?.addEventListener('click',async()=>{const b=el('walletCustomerCheck');b.disabled=true;try{await loadCustomerWallet()}catch(e){showError(el('walletCustomerSummary'),e)}finally{b.disabled=false}});
+ el('walletCustomerTopup')?.addEventListener('click',async()=>{
+  const b=el('walletCustomerTopup'),status=el('walletCustomerTopupStatus'),phone=el('walletCustomerPhone').value.trim(),order=el('walletCustomerOrder').value.trim(),amount=Number(el('walletCustomerAmount').value),reference=el('walletCustomerReference').value.trim(),note=el('walletCustomerNote').value.trim();
+  if(digits(phone).length<8||!order){status.textContent='Enter and verify your WhatsApp number and order number first.';return}
+  if(!Number.isFinite(amount)||amount<5||amount>10000){status.textContent='Top-up must be between RM5 and RM10,000.';return}
+  if(!reference){status.textContent='Enter the bank transfer reference.';return}
+  b.disabled=true;status.textContent='Submitting top-up request…';
+  try{const {data,error}=await sb.rpc('wallet_customer_request_topup',{p_whatsapp:phone,p_order_number:order,p_amount:amount,p_payment_reference:reference,p_note:note||null});if(error)throw error;status.textContent='Request submitted. Your wallet will be credited after admin verifies the transfer.';el('walletCustomerAmount').value='';el('walletCustomerReference').value='';el('walletCustomerNote').value='';await loadCustomerWallet()}catch(e){showError(status,e)}finally{b.disabled=false}
+ });
+ async function loadAgentWallet(){
+  const box=el('agentWalletSummary');if(!box||!currentAgentProfile)return;
+  box.textContent='Loading agent wallet…';
+  const {data,error}=await sb.rpc('wallet_agent_overview');if(error)throw error;
+  renderWalletSummary(box,data,'agent');
+ }
+ el('agentWalletTopup')?.addEventListener('click',async()=>{
+  const b=el('agentWalletTopup'),status=el('agentWalletTopupStatus'),amount=Number(el('agentWalletAmount').value),reference=el('agentWalletReference').value.trim(),note=el('agentWalletNote').value.trim();
+  if(!Number.isFinite(amount)||amount<5||amount>10000){status.textContent='Top-up must be between RM5 and RM10,000.';return}
+  if(!reference){status.textContent='Enter the bank transfer reference.';return}
+  b.disabled=true;status.textContent='Submitting top-up request…';
+  try{const {data,error}=await sb.rpc('wallet_agent_request_topup',{p_amount:amount,p_payment_reference:reference,p_note:note||null});if(error)throw error;status.textContent='Request submitted. Admin approval is required.';el('agentWalletAmount').value='';el('agentWalletReference').value='';el('agentWalletNote').value='';await loadAgentWallet()}catch(e){showError(status,e)}finally{b.disabled=false}
+ });
+ async function loadWalletAdmin(){
+  const req=el('walletAdminRequests'),bal=el('walletAdminBalances');if(!req||!bal)return;
+  req.textContent='Loading pending top-ups…';bal.textContent='Loading wallets…';
+  const {data,error}=await sb.rpc('admin_wallet_data');if(error){showError(req,error);return}
+  const requests=Array.isArray(data?.requests)?data.requests:[];
+  req.innerHTML=requests.length?requests.map(r=>'<article class="ordercard"><div class="adminhead"><strong>'+escapeHtml(r.owner_name||r.owner_type)+' · '+escapeHtml(r.owner_type)+'</strong><strong>'+moneyWallet(r.amount_myr)+'</strong></div><p>WhatsApp: '+escapeHtml(r.whatsapp_digits||'—')+'</p><p>Payment reference: <strong>'+escapeHtml(r.payment_reference)+'</strong></p>'+(r.customer_note?'<p class="muted">'+escapeHtml(r.customer_note)+'</p>':'')+'<p class="muted">'+new Date(r.created_at).toLocaleString()+'</p><div class="orderactions"><button class="btn" type="button" data-wallet-approve="'+r.id+'">Approve & credit</button><button class="btn danger" type="button" data-wallet-reject="'+r.id+'">Reject</button></div><p class="muted" data-wallet-status="'+r.id+'"></p></article>').join(''):'<p class="muted">No pending top-up requests.</p>';
+  const wallets=Array.isArray(data?.wallets)?data.wallets:[];
+  bal.innerHTML=wallets.length?wallets.map(w=>'<article class="ordercard"><div class="adminhead"><strong>'+escapeHtml(w.owner_name||w.owner_type)+'</strong><strong>'+moneyWallet(w.balance)+'</strong></div><p>Type: '+escapeHtml(w.owner_type)+' · WhatsApp: '+escapeHtml(w.whatsapp_digits||'—')+'</p><p class="muted">Wallet key: '+escapeHtml(w.owner_key)+'</p></article>').join(''):'<p class="muted">No wallets have been created yet.</p>';
+ }
+ el('walletAdminRefresh')?.addEventListener('click',loadWalletAdmin);
+ el('walletAdminAdjust')?.addEventListener('click',async()=>{
+  const b=el('walletAdminAdjust'),status=el('walletAdminAdjustStatus'),type=el('walletAdminOwnerType').value,key=el('walletAdminOwnerKey').value.trim(),amount=Number(el('walletAdminAmount').value),reason=el('walletAdminReason').value.trim();
+  if(!key||!Number.isFinite(amount)||amount===0||Math.abs(amount)>10000||!reason){status.textContent='Enter wallet key, non-zero amount up to RM10,000 and reason.';return}
+  b.disabled=true;status.textContent='Applying wallet adjustment…';
+  try{const {error}=await sb.rpc('admin_wallet_adjust',{p_owner_type:type,p_owner_key:key,p_amount:amount,p_note:reason});if(error)throw error;status.textContent='Wallet adjustment applied.';el('walletAdminAmount').value='';el('walletAdminReason').value='';await loadWalletAdmin()}catch(e){showError(status,e)}finally{b.disabled=false}
+ });
+ document.addEventListener('click',async e=>{
+  const approve=e.target.closest('[data-wallet-approve]'),reject=e.target.closest('[data-wallet-reject]'),button=approve||reject;if(!button)return;
+  e.preventDefault();e.stopPropagation();if(button.disabled)return;
+  const id=button.dataset.walletApprove||button.dataset.walletReject,status=el('walletAdminRequests').querySelector('[data-wallet-status="'+id+'"]');
+  button.disabled=true;button.textContent=approve?'Approving…':'Rejecting…';
+  try{const {error}=await sb.rpc('admin_wallet_review_topup',{p_request_id:id,p_approve:!!approve,p_admin_note:null});if(error)throw error;if(status)status.textContent=approve?'Approved and credited.':'Request rejected.';await loadWalletAdmin()}catch(err){if(status)showError(status,err);button.disabled=false;button.textContent=approve?'Approve & credit':'Reject'}
+ },true);
+ // Show/hide the receipt requirement and wallet verification field without altering QR/bank checkout.
+ const method=el('orderPaymentMethod'),verifyField=el('walletCheckoutVerifyField'),receipt=el('paymentReceipt'),receiptField=el('paymentReceiptFieldActual');
+ function updateCheckoutWalletFields(){
+  const wallet=method?.value==='wallet';
+  verifyField?.classList.toggle('hidden',!wallet||!!currentAgentProfile);
+  if(receipt){receipt.required=!wallet;if(wallet)receipt.value=''}
+  receiptField?.classList.toggle('hidden',wallet);
+  const info=el('customerPaymentInfo');
+  if(wallet&&info)info.innerHTML='<p><strong>SS Aquatic Wallet</strong></p><p>Wallet payment is deducted securely when you submit your order. Customers must verify with a previous order number. Approved agents use their agent wallet.</p><p class="muted">If your balance is insufficient, submit a manual top-up request from My Wallet first.</p>';
+  else if(info&&method)info.dataset.walletHidden='0';
+ }
+ method?.addEventListener('change',updateCheckoutWalletFields);updateCheckoutWalletFields();
+ // Intercept only wallet checkout; existing QR/bank flow remains untouched.
+ el('checkoutForm')?.addEventListener('submit',async e=>{
+  if(method?.value!=='wallet')return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  const btn=el('placeOrderBtn'),out=el('checkoutError');if(btn.disabled)return;
+  const entries=Object.entries(cart).filter(([,q])=>q>0).map(([key,q])=>{const [product_id,size_label]=key.split('::');return {product_id,quantity:q,...(size_label?{size_label}:{})}});
+  if(!entries.length){out.textContent='Please add fish to your cart first.';return}
+  if(!currentAgentProfile&&!el('walletCheckoutVerifyOrder').value.trim()){out.textContent='Enter a previous order number linked to this WhatsApp number to verify your wallet.';return}
+  btn.disabled=true;btn.textContent='Paying from wallet…';out.textContent='Checking wallet balance and creating your order securely…';
+  try{
+   const payload={p_customer_name:el('orderName').value.trim(),p_whatsapp:el('orderWhatsapp').value.trim(),p_house_address:el('orderAddress').value.trim(),p_email:el('orderEmail').value.trim()||null,p_customer_notes:el('orderNotes').value.trim()||null,p_items:entries,p_promo_code:activePromo||null,p_delivery_postcode:el('deliveryPostcode').value.trim(),p_verification_order_number:currentAgentProfile?null:el('walletCheckoutVerifyOrder').value.trim(),p_wallet_owner_type:currentAgentProfile?'agent':'customer'};
+   const {data,error}=await sb.rpc('create_wallet_order',payload);if(error)throw error;
+   const order=Array.isArray(data)?data[0]:data;if(!order?.order_number)throw new Error('The database did not return an order number.');
+   out.textContent='Wallet payment successful. Order '+order.order_number+' has been submitted as paid.';
+   activePromo=null;activePromoData=null;if(el('promoCode'))el('promoCode').value='';if(el('promoMessage'))el('promoMessage').textContent='';
+   cart={};await loadProducts();renderCart();e.target.reset();updateCheckoutWalletFields();
+  }catch(err){showError(out,err)}
+  finally{btn.disabled=false;btn.textContent='Submit order →'}
+ },true);
+
+ async function loadWalletPaymentInfo(){
+  const box=el('walletPaymentDetails');if(!box)return;
+  box.textContent='Loading payment details…';
+  try{
+   const {data,error}=await sb.from('payment_settings').select('*').eq('id',true).single();if(error)throw error;
+   const qr=data.qr_image_path?imageUrl('payment-assets',data.qr_image_path):'';
+   box.innerHTML='<strong>Bank transfer</strong><p>'+escapeHtml(data.bank_name||'Bank details not set')+'<br>Account name: '+escapeHtml(data.account_name||'—')+'<br>Account number: '+escapeHtml(data.account_number||'—')+'</p>'+
+    (qr?'<strong>QR payment</strong><p><img src="'+qr+'" alt="SS Aquatic payment QR" style="display:block;max-width:min(100%,240px);max-height:240px;object-fit:contain;background:#fff;padding:8px;border-radius:12px"></p>':'')+
+    '<p class="muted">'+escapeHtml(data.payment_instructions||'Include your WhatsApp number as the transfer reference.')+'</p>';
+  }catch(e){showError(box,e)}
+ }
+ document.querySelector('[data-customer-page="walletPage"]')?.addEventListener('click',()=>loadWalletPaymentInfo());
+ // Expose loaders to the existing navigation and login flow.
+ document.querySelector('button[data-pane="walletPane"]')?.addEventListener('click',loadWalletAdmin);
+ const priorAgentDashboardLoader=loadAgentDashboard;
+ loadAgentDashboard=async function(){await priorAgentDashboardLoader();try{await loadAgentWallet()}catch(e){showError(el('agentWalletSummary'),e)}};
+ el('agentShopButton')?.addEventListener('click',()=>setTimeout(()=>updateCheckoutWalletFields(),100));
+ if(typeof customerPageMap!=='undefined')customerPageMap.wallet='walletPage';
+})();
+</script>
+</body></html>
