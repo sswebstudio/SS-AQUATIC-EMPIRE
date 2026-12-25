@@ -904,7 +904,19 @@ button,a.btn,.btn{min-height:42px}
 <section id="notifyPane" class="adminpane panel"><div class="adminhead"><div><h2 style="margin:0">Notifications</h2><p class="muted">New orders and payment receipts appear here while the admin page is open.</p></div><button class="btn alt" id="clearNotifications" type="button">Clear alerts</button></div><div id="notificationsList"><div class="empty">No new notifications.</div></div></section>
 <section id="salesPane" class="adminpane"><div class="salegrid"><div class="stat"><b id="salesRevenue">RM 0.00</b>Paid sales</div><div class="stat"><b id="salesOrders">0</b>Total orders</div><div class="stat"><b id="salesPending">0</b>Pending orders</div></div><div class="panel" style="margin-top:18px"><h2>Sales summary</h2><p class="muted">Paid sales are calculated only from orders manually marked as paid by the admin.</p><div id="salesSummary"></div><div id="salesAnalytics" style="margin-top:18px"></div></div></section>
 <section id="customersPane" class="adminpane panel"><div class="adminhead"><h2 style="margin:0">Customer directory</h2><span class="muted" id="customerCount">0 customers</span></div><p class="muted">Customers are grouped by WhatsApp number from their order history.</p><div id="customersList"></div></section>
-<section id="loyaltyPane" class="adminpane panel"><div class="adminhead"><h2 style="margin:0">Loyalty Rewards</h2><button class="btn alt" id="refreshLoyalty" type="button">Refresh</button></div><p class="muted">Customers earn 1 point per RM1 on paid orders. Redeem 100 points for RM5, 200 for RM10, or 500 for RM25. Redemptions are recorded here; apply the matching discount to the customer's next order manually.</p><div id="loyaltyAdminList"><p class="muted">Loading loyalty balances…</p></div></section>
+<section id="loyaltyPane" class="adminpane panel"><div class="adminhead"><h2 style="margin:0">Loyalty Rewards</h2><button class="btn alt" id="refreshLoyalty" type="button">Refresh</button></div><p class="muted">Customers earn 1 point per RM1 on paid orders. Admins can also award bonus points manually. Redeem 100 points for RM5, 200 for RM10, or 500 for RM25.</p>
+<div class="panel" style="margin:14px 0;padding:16px">
+ <h3 style="margin-top:0">＋ Add points to a customer</h3>
+ <div class="formgrid">
+  <div class="field"><label>Customer WhatsApp number *</label><input id="adminLoyaltyPhone" type="tel" inputmode="tel" placeholder="60123456789" autocomplete="tel"></div>
+  <div class="field"><label>Customer name (optional)</label><input id="adminLoyaltyName" type="text" placeholder="Customer name"></div>
+  <div class="field"><label>Points to add *</label><input id="adminLoyaltyPoints" type="number" min="1" max="100000" step="1" placeholder="e.g. 100"></div>
+  <div class="field"><label>Reason (optional)</label><input id="adminLoyaltyNote" type="text" maxlength="160" placeholder="Bonus / promotion / goodwill"></div>
+ </div>
+ <button class="btn" id="addLoyaltyPointsBtn" type="button">Add points</button>
+ <p id="loyaltyAddStatus" class="muted" role="status" aria-live="polite"></p>
+</div>
+<div id="loyaltyAdminList"><p class="muted">Loading loyalty balances…</p></div></section>
 <section id="reservationsPane" class="adminpane panel"><div class="adminhead"><h2 style="margin:0">Fish reservation requests</h2><button class="btn alt" id="refreshReservations" type="button">Refresh</button></div><p class="muted">Approve a request to mark that fish as reserved on the customer shop. Contact the customer on WhatsApp to confirm the arrangement.</p><div id="reservationsList"><p class="muted">Loading reservations…</p></div></section>\n<section id="ordersPane" class="adminpane panel"><div class="adminhead"><h2 style="margin:0">Customer orders</h2><button class="btn alt" id="refreshOrders" type="button">Refresh orders</button></div><p class="muted">Review customer details, delivery address, payment receipt and order status.</p><div id="ordersList"></div></section>
 <section id="productsPane" class="adminpane"><section class="panel"><h2 style="margin-top:0">＋ Add a product listing</h2><form id="addForm"><div class="formgrid"><div class="field"><label>Product name *</label><input id="newName" placeholder="e.g. Premium LED Aquarium Light" required></div><div class="field"><label>Category</label><input id="newCategory" list="productCategories" placeholder="e.g. Fish food"><datalist id="productCategories"><option>Freshwater fish</option><option>Arowana</option><option>Betta</option><option>Goldfish</option><option>Aquarium lights</option><option>Fish food</option><option>Calcium</option><option>Vitamins</option><option>Water care</option><option>Filters & pumps</option><option>Coming Soon</option><option>Aquarium accessories</option></datalist></div><div class="field"><label>Price (RM) *</label><input id="newPrice" type="number" min="0" step=".01" placeholder="0.00" required></div><div class="field"><label>Stock quantity *</label><input id="newStock" type="number" min="0" step="1" value="1" required></div><div class="field"><label>Product photo</label><input id="newPhoto" type="file" accept="image/*"></div><div class="field"><label>Or use an emoji if no photo</label><input id="newEmoji" value="🐠" maxlength="8"></div></div><div class="field"><label>Description</label><textarea id="newDesc" placeholder="Product features, usage instructions and suitable aquarium size"></textarea></div><div class="formgrid"><div class="field"><label>Optional variants (one per line: Size / pack | Price RM | Stock)</label><textarea id="newSizeOptions" rows="4" placeholder="Small 5–7 cm | 15 | 10&#10;Medium 8–10 cm | 25 | 6&#10;Large 11–13 cm | 40 | 3"></textarea><small class="muted">For accessories, leave blank unless you sell different sizes or pack options.</small></div><div class="field"><label>Care level</label><select id="newCare"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><div class="field"><label>Minimum tank size (litres)</label><input id="newTank" type="number" min="1" placeholder="e.g. 100"></div><div class="field"><label>Tank conditions / notes</label><input id="newTankNotes" placeholder="Temperature, pH, tank mates…"></div></div><p id="addProductStatus" class="error" role="status" aria-live="polite"></p><button class="btn" type="submit" style="width:100%;min-height:50px">Add to customer website</button></form></section><section class="panel" style="margin-top:20px"><div class="adminhead"><h2 style="margin:0">Manage current fish</h2><span class="muted" id="saveState">Connected to Supabase</span></div><div id="inventory" class="inventory"></div></section></section>
 <section id="promoPane" class="adminpane panel"><h2>Promo codes</h2><div class="formgrid"><div class="field"><label>Code</label><input id="promoAdminCode" placeholder="WELCOME10"></div><div class="field"><label>Discount type</label><select id="promoAdminType"><option value="percent">Percentage</option><option value="fixed">Fixed RM</option></select></div><div class="field"><label>Discount value</label><input id="promoAdminValue" type="number" min="0.01" step=".01"></div><div class="field"><label>Minimum order (RM)</label><input id="promoAdminMin" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Expiry date (optional)</label><input id="promoAdminExpiry" type="date"></div><div class="field"><label>Maximum uses (optional)</label><input id="promoAdminMax" type="number" min="1"></div></div><button class="btn" id="createPromo">Create promo code</button><div id="promoAdminList"></div></section><section id="reviewPane" class="adminpane panel"><h2>Customer reviews</h2><p class="muted">Approve reviews before they appear in the shop.</p><div id="reviewAdminList"></div></section>
@@ -1756,5 +1768,33 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
   });
  },true);
  document.addEventListener('click',e=>{const b=e.target?.closest?.('[data-copy-voucher]');if(!b)return;const code=b.dataset.copyVoucher;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(code).then(()=>b.textContent='Copied!').catch(()=>{b.textContent=code})}else b.textContent=code});
+})();
+
+/* Admin-only manual loyalty point awards. The database RPC verifies app_metadata.role. */
+(function(){
+ const byId=id=>document.getElementById(id);
+ document.addEventListener('click',async function(e){
+  const button=e.target instanceof Element?e.target.closest('#addLoyaltyPointsBtn'):null;
+  if(!button)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  if(button.disabled)return;
+  const phone=byId('adminLoyaltyPhone')?.value.trim()||'';
+  const name=byId('adminLoyaltyName')?.value.trim()||'';
+  const points=Number(byId('adminLoyaltyPoints')?.value);
+  const note=byId('adminLoyaltyNote')?.value.trim()||'';
+  const status=byId('loyaltyAddStatus');
+  const digits=phone.replace(/\D/g,'');
+  if(digits.length<8){if(status)status.textContent='Enter a valid customer WhatsApp number.';return}
+  if(!Number.isInteger(points)||points<1||points>100000){if(status)status.textContent='Enter points between 1 and 100,000.';return}
+  const label=button.textContent;button.disabled=true;button.textContent='Adding…';if(status)status.textContent='Saving points…';
+  try{
+   const {data,error}=await sb.rpc('admin_add_loyalty_points',{p_whatsapp:phone,p_points:points,p_customer_name:name||null,p_note:note||null});
+   if(error)throw error;
+   if(status)status.textContent=points+' points added successfully to '+digits+'.';
+   byId('adminLoyaltyPoints').value='';byId('adminLoyaltyNote').value='';
+   if(typeof loadLoyaltyAdmin==='function')await loadLoyaltyAdmin();
+  }catch(err){console.error('Manual loyalty points award failed:',err);if(status)status.textContent='Could not add points: '+(err.message||'Please try again.')}
+  finally{button.disabled=false;button.textContent=label}
+ },true);
 })();
 </script></body></html>
