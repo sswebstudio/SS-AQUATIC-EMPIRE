@@ -651,6 +651,11 @@ button, .btn, input, select, textarea { max-width: 100%; }
 #productsPane .invrow .invactions button{min-height:44px}
 #paymentsPane #savePayment{min-height:48px;min-width:180px}
 #loyaltyPane [data-redeem-points]{min-height:44px}
+
+/* Keep shopping shortcuts out of the portal-selection/login screen. */
+body:has(#loginScreen:not(.hidden)) header .navright #storeSearchButton,
+body:has(#loginScreen:not(.hidden)) header .navright #storeCartButton,
+body:has(#loginScreen:not(.hidden)) header .navright #storeWalletButton{display:none!important}
 </style><style id="ss-aquatic-customer-background">
 /* Customer-facing 4K aquatic background — Admin remains independent */
 #customerScreen{
