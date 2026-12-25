@@ -895,7 +895,7 @@ button,a.btn,.btn{min-height:42px}
 <div class="admin-workspace">
 <div class="admin-tools"><div><div class="eyebrow">WORKSPACE NAVIGATION</div><strong>Find a section</strong><p class="muted">Choose a workspace below. Your store data and existing controls stay unchanged.</p></div><div class="admin-search"><span aria-hidden="true">⌕</span><input id="adminSectionSearch" type="search" placeholder="Search admin sections…" aria-label="Search admin sections"></div></div>
 <nav class="admintabs" aria-label="Admin sections">
-<div class="admin-nav-group"><div class="admin-nav-title">Overview</div><div class="admin-nav-items"><button class="active" data-pane="dashPane" data-label="Dashboard">▦ <span>Dashboard</span></button><button data-pane="notifyPane" data-label="Notifications">♢ <span>Notifications <span id="notificationBadge"></span></span></button><button data-pane="salesPane" data-label="Sales">↗ <span>Sales</span></button></div></div>
+<div class="admin-nav-group"><div class="admin-nav-title">Overview</div><div class="admin-nav-items"><button class="active" data-pane="dashPane" data-label="Dashboard">▦ <span>Dashboard</span></button><button data-pane="notifyPane" data-label="Notifications">♢ <span>Notifications <span id="notificationBadge"></span></span></button><button data-pane="salesPane" data-label="Sales">↗ <span>Sales</span></button><button data-pane="accountingPane" data-label="Accounting & Weekly Statements">▤ <span>Accounting & Weekly Statements</span></button></div></div>
 <div class="admin-nav-group"><div class="admin-nav-title">Orders & customers</div><div class="admin-nav-items"><button data-pane="ordersPane" data-label="Orders">▤ <span>Orders</span></button><button data-pane="customersPane" data-label="Customers">♙ <span>Customers</span></button><button data-pane="reservationsPane" data-label="Fish Reservations">◷ <span>Fish Reservations</span></button><button data-pane="referralsPane" data-label="Referrals">↗ <span>Referrals</span></button><button data-pane="reviewPane" data-label="Reviews">☆ <span>Reviews</span></button></div></div>
 <div class="admin-nav-group"><div class="admin-nav-title">Store & content</div><div class="admin-nav-items"><button data-pane="productsPane" data-label="Products">♧ <span>Products</span></button><button data-pane="homepageStatsPane" data-label="Homepage Stats">▥ <span>Homepage Stats</span></button><button data-pane="paymentsPane" data-label="Payment methods">▣ <span>Payment methods</span></button><button data-pane="promoPane" data-label="Promo codes">％ <span>Promo codes</span></button><button data-pane="galleryPane" data-label="Customer Gallery">▧ <span>Customer Gallery</span></button><button data-pane="competitionAdminPane" data-label="Competitions">🏆 <span>Competitions</span></button></div></div>
 <div class="admin-nav-group"><div class="admin-nav-title">Agents & rewards</div><div class="admin-nav-items"><button data-pane="agentsPane" data-label="Reseller Agents">♧ <span>Reseller Agents</span></button><button data-pane="loyaltyPane" data-label="Loyalty Rewards">✧ <span>Loyalty Rewards</span></button><button data-pane="walletPane" data-label="Wallet Management">◉ <span>Wallet Management</span></button><button data-pane="netflixRewardsPane" data-label="Netflix Rewards">🎁 <span>Netflix Rewards</span></button></div></div>
@@ -903,6 +903,35 @@ button,a.btn,.btn{min-height:42px}
 <section id="dashPane" class="adminpane active"><div class="stats"><div class="stat"><b id="listingCount">0</b>Products listed</div><div class="stat"><b id="stockCount">0</b>Fish in stock</div><div class="stat"><b id="orderCount">0</b>Orders to review</div></div><div class="panel"><div class="adminhead"><h2 style="margin:0">Store overview</h2><button class="btn alt" id="refreshAdminDashboard" type="button">↻ Refresh dashboard</button></div><p class="muted">Use the tabs above to open each part of your store. Keep this admin page open to receive live in-dashboard order and receipt alerts.</p><button class="btn alt" id="enableNotifications" type="button">Enable browser notifications</button><span class="muted" id="notificationPermission" style="margin-left:10px"></span></div><div id="adminKpiGrid" class="salegrid" style="margin-top:18px"><div class="stat"><b id="dashRevenue">RM 0.00</b>Paid revenue</div><div class="stat"><b id="dashAwaiting">0</b>Awaiting payment</div><div class="stat"><b id="dashLowStock">0</b>Low / out of stock</div></div><div class="panel" style="margin-top:18px"><h2>Recent activity</h2><div id="adminRecentOrders"><p class="muted">Loading…</p></div></div></section>
 <section id="notifyPane" class="adminpane panel"><div class="adminhead"><div><h2 style="margin:0">Notifications</h2><p class="muted">New orders and payment receipts appear here while the admin page is open.</p></div><button class="btn alt" id="clearNotifications" type="button">Clear alerts</button></div><div id="notificationsList"><div class="empty">No new notifications.</div></div></section>
 <section id="salesPane" class="adminpane"><div class="salegrid"><div class="stat"><b id="salesRevenue">RM 0.00</b>Paid sales</div><div class="stat"><b id="salesOrders">0</b>Total orders</div><div class="stat"><b id="salesPending">0</b>Pending orders</div></div><div class="panel" style="margin-top:18px"><h2>Sales summary</h2><p class="muted">Paid sales are calculated only from orders manually marked as paid by the admin.</p><div id="salesSummary"></div><div id="salesAnalytics" style="margin-top:18px"></div></div></section>
+<section id="accountingPane" class="adminpane">
+ <div class="panel" style="padding:18px">
+  <div class="adminhead"><div><h2 style="margin:0">Accounting & Weekly Statements</h2><p class="muted">Weekly cashbook based on paid orders and expenses entered by your team.</p></div><button class="btn alt" id="accountingRefresh" type="button">↻ Refresh</button></div>
+  <div class="formgrid" style="align-items:end;margin:14px 0">
+   <div class="field"><label>Statement week</label><input id="accountingWeek" type="week"></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" id="accountingPrevWeek" type="button">← Previous week</button><button class="btn alt" id="accountingNextWeek" type="button">Next week →</button><button class="btn" id="accountingPrint" type="button">Print statement</button><button class="btn alt" id="accountingCsv" type="button">Download CSV</button></div>
+  </div>
+  <p id="accountingDateRange" class="muted">Loading statement…</p>
+  <div class="salegrid" style="margin:14px 0">
+   <div class="stat"><b id="accountingIncome">RM 0.00</b>Paid income</div>
+   <div class="stat"><b id="accountingExpenses">RM 0.00</b>Total expenses</div>
+   <div class="stat"><b id="accountingProfit">RM 0.00</b>Net balance</div>
+   <div class="stat"><b id="accountingOrders">0</b>Paid orders</div>
+  </div>
+  <div class="panel" style="padding:16px;margin:14px 0">
+   <h3 style="margin-top:0">Add business expense</h3>
+   <div class="formgrid">
+    <div class="field"><label>Date</label><input id="accountingExpenseDate" type="date"></div>
+    <div class="field"><label>Category</label><select id="accountingExpenseCategory"><option>Fish stock</option><option>Fish food</option><option>Delivery</option><option>Packaging</option><option>Equipment</option><option>Marketing</option><option>Utilities</option><option>Other</option></select></div>
+    <div class="field"><label>Amount (RM)</label><input id="accountingExpenseAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+    <div class="field"><label>Description / supplier</label><input id="accountingExpenseDescription" maxlength="240" placeholder="e.g. Fish stock purchase"></div>
+   </div>
+   <button class="btn" id="accountingAddExpense" type="button">Add expense</button><span id="accountingExpenseStatus" class="muted" role="status" style="margin-left:10px"></span>
+  </div>
+  <div class="panel" style="padding:16px;margin:14px 0"><h3 style="margin-top:0">Income transactions</h3><div id="accountingIncomeRows"><p class="muted">Loading…</p></div></div>
+  <div class="panel" style="padding:16px;margin:14px 0"><h3 style="margin-top:0">Expense transactions</h3><div id="accountingExpenseRows"><p class="muted">Loading…</p></div></div>
+  <p class="muted">Accounting note: only paid orders are counted as income. Rejected/unpaid orders and wallet top-ups are excluded. Net balance is a simple operating summary, not a tax or audited financial statement.</p>
+ </div>
+</section>
 <section id="customersPane" class="adminpane panel"><div class="adminhead"><h2 style="margin:0">Customer directory</h2><span class="muted" id="customerCount">0 customers</span></div><p class="muted">Customers are grouped by WhatsApp number from their order history.</p><div id="customersList"></div></section>
 <section id="walletPane" class="adminpane panel"><div class="adminhead"><h2 style="margin:0">Wallet Management</h2><button class="btn alt" id="walletAdminRefresh" type="button">Refresh</button></div><p class="muted">Review manual top-ups, inspect customer and agent balances, and issue promotional credits or adjustments. Approvals credit the wallet once only.</p><div class="panel" style="margin:14px 0;padding:16px"><h3 style="margin-top:0">Wallet top-up QR code</h3><p class="muted">This QR is separate from your normal checkout QR. Customers and agents see this QR when they request a wallet top-up.</p><div class="field"><label>Upload wallet top-up QR image (max 5 MB)</label><input id="walletAdminQrFile" type="file" accept="image/*"></div><div id="walletAdminQrPreview" style="margin:12px 0"></div><button class="btn" id="walletAdminQrSave" type="button">Save wallet QR</button><p id="walletAdminQrStatus" class="muted" role="status" aria-live="polite"></p></div><div class="panel" style="margin:14px 0;padding:16px"><h3 style="margin-top:0">Manual wallet adjustment / bonus</h3><div class="formgrid"><div class="field"><label>Wallet type</label><select id="walletAdminOwnerType"><option value="customer">Customer</option><option value="agent">Agent</option></select></div><div class="field"><label>WhatsApp digits (customer) or agent user ID *</label><input id="walletAdminOwnerKey" type="text" placeholder="60123456789 or agent user ID"></div><div class="field"><label>Amount (RM) · positive adds, negative deducts</label><input id="walletAdminAmount" type="number" step=".01" min="-10000" max="10000" placeholder="10.00"></div><div class="field"><label>Reason *</label><input id="walletAdminReason" type="text" maxlength="180" placeholder="Welcome bonus / adjustment"></div></div><button class="btn" id="walletAdminAdjust" type="button">Apply adjustment</button><p id="walletAdminAdjustStatus" class="muted" role="status"></p></div><h3>Pending top-up requests</h3><div id="walletAdminRequests"><p class="muted">Loading requests…</p></div><h3>Wallet balances</h3><div id="walletAdminBalances"><p class="muted">Loading wallets…</p></div></section><section id="loyaltyPane" class="adminpane panel"><div class="adminhead"><h2 style="margin:0">Loyalty Rewards</h2><button class="btn alt" id="refreshLoyalty" type="button">Refresh</button></div><p class="muted">Customers earn 1 point per RM1 on paid orders. Admins can also award bonus points manually. Redeem 100 points for RM5, 200 for RM10, or 500 for RM25.</p>
 <div class="panel" style="margin:14px 0;padding:16px">
@@ -1154,6 +1183,7 @@ function switchAdminPane(id,fromHistory=false){
  if(id==='homepageStatsPane')loadHomepageStatsAdmin();
  if(id==='reservationsPane')loadReservationsAdmin();
  if(id==='salesPane')renderSales();
+ if(id==='accountingPane')loadAccountingStatement();
  if(id==='customersPane')renderCustomers();
  if(id==='loyaltyPane')loadLoyaltyAdmin();
  if(id==='promoPane')loadPromoAdmin();
@@ -1937,6 +1967,67 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
  loadAgentDashboard=async function(){await priorAgentDashboardLoader();try{await loadAgentWallet()}catch(e){showError(el('agentWalletSummary'),e)}};
  el('agentShopButton')?.addEventListener('click',()=>setTimeout(()=>updateCheckoutWalletFields(),100));
  if(typeof customerPageMap!=='undefined')customerPageMap.wallet='walletPage';
+})();
+</script>
+
+<script>
+(function(){
+ const byId=id=>document.getElementById(id);
+ let accountingOrders=[],accountingExpenses=[],accountingStart=null,accountingEnd=null;
+ const pad=n=>String(n).padStart(2,'0');
+ function localDate(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+ function weekKey(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));const jan4=new Date(x.getFullYear(),0,4);const first=new Date(jan4.getFullYear(),0,4);first.setDate(first.getDate()-((first.getDay()+6)%7));const w=1+Math.round((x-first)/604800000);return x.getFullYear()+'-W'+pad(w)}
+ function parseWeek(v){const m=/^(\d{4})-W(\d{2})$/.exec(v||'');if(!m)return null;const d=new Date(Number(m[1]),0,4);d.setDate(d.getDate()-((d.getDay()+6)%7)+(Number(m[2])-1)*7);return d}
+ function moneyA(n){return money(Number(n||0))}
+ function safeA(s){return escapeHtml(s)}
+ function isoStart(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T00:00:00'}
+ async function loadAccountingStatement(){
+  const week=byId('accountingWeek');if(!week)return;
+  if(!week.value)week.value=weekKey(new Date());
+  const start=parseWeek(week.value);if(!start)return;
+  const end=new Date(start);end.setDate(end.getDate()+7);
+  accountingStart=start;accountingEnd=end;
+  byId('accountingDateRange').textContent=start.toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'})+' – '+new Date(end.getTime()-86400000).toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'});
+  byId('accountingIncomeRows').innerHTML='<p class="muted">Loading paid orders…</p>';
+  byId('accountingExpenseRows').innerHTML='<p class="muted">Loading expenses…</p>';
+  const [ordersResult,expenseResult]=await Promise.all([
+   sb.from('orders').select('id,order_number,customer_name,created_at,payment_method,subtotal_myr,delivery_fee_myr,payment_status,order_status').eq('payment_status','paid').gte('created_at',isoStart(start)).lt('created_at',isoStart(end)).order('created_at',{ascending:true}),
+   sb.from('accounting_expenses').select('id,expense_date,category,description,amount_myr,created_at').gte('expense_date',localDate(start)).lt('expense_date',localDate(end)).order('expense_date',{ascending:true})
+  ]);
+  if(ordersResult.error){byId('accountingIncomeRows').innerHTML='<p class="muted">Could not load paid orders: '+safeA(ordersResult.error.message)+'</p>';accountingOrders=[]}else accountingOrders=ordersResult.data||[];
+  if(expenseResult.error){byId('accountingExpenseRows').innerHTML='<p class="muted">Could not load expenses: '+safeA(expenseResult.error.message)+'</p>';accountingExpenses=[]}else accountingExpenses=expenseResult.data||[];
+  const income=accountingOrders.reduce((s,o)=>s+Number(o.subtotal_myr||0)+Number(o.delivery_fee_myr||0),0);
+  const expenses=accountingExpenses.reduce((s,e)=>s+Number(e.amount_myr||0),0);
+  byId('accountingIncome').textContent=moneyA(income);byId('accountingExpenses').textContent=moneyA(expenses);byId('accountingProfit').textContent=moneyA(income-expenses);byId('accountingOrders').textContent=String(accountingOrders.length);
+  byId('accountingIncomeRows').innerHTML=accountingOrders.length?'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th align="left">Date</th><th align="left">Order</th><th align="left">Customer</th><th align="left">Payment</th><th align="right">Income</th></tr></thead><tbody>'+accountingOrders.map(o=>'<tr><td>'+new Date(o.created_at).toLocaleDateString('en-MY')+'</td><td>'+safeA(o.order_number)+'</td><td>'+safeA(o.customer_name||'Customer')+'</td><td>'+safeA(o.payment_method||'—')+'</td><td align="right">'+moneyA(Number(o.subtotal_myr||0)+Number(o.delivery_fee_myr||0))+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">No paid orders in this week.</p>';
+  byId('accountingExpenseRows').innerHTML=accountingExpenses.length?'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th align="left">Date</th><th align="left">Category</th><th align="left">Description</th><th align="right">Amount</th><th></th></tr></thead><tbody>'+accountingExpenses.map(e=>'<tr><td>'+safeA(e.expense_date)+'</td><td>'+safeA(e.category)+'</td><td>'+safeA(e.description)+'</td><td align="right">'+moneyA(e.amount_myr)+'</td><td align="right"><button type="button" class="btn alt" data-accounting-delete="'+e.id+'" style="padding:6px 9px">Delete</button></td></tr>').join('')+'</tbody></table></div>':'<p class="muted">No expenses recorded in this week.</p>';
+ }
+ byId('accountingWeek')?.addEventListener('change',loadAccountingStatement);
+ byId('accountingRefresh')?.addEventListener('click',loadAccountingStatement);
+ byId('accountingPrevWeek')?.addEventListener('click',()=>{const d=parseWeek(byId('accountingWeek').value)||new Date();d.setDate(d.getDate()-7);byId('accountingWeek').value=weekKey(d);loadAccountingStatement()});
+ byId('accountingNextWeek')?.addEventListener('click',()=>{const d=parseWeek(byId('accountingWeek').value)||new Date();d.setDate(d.getDate()+7);byId('accountingWeek').value=weekKey(d);loadAccountingStatement()});
+ byId('accountingExpenseDate').value=localDate(new Date());
+ byId('accountingAddExpense')?.addEventListener('click',async()=>{
+  const status=byId('accountingExpenseStatus'),date=byId('accountingExpenseDate').value,category=byId('accountingExpenseCategory').value,amount=Number(byId('accountingExpenseAmount').value),description=byId('accountingExpenseDescription').value.trim(),button=byId('accountingAddExpense');
+  if(!date||!description||description.length<2||!Number.isFinite(amount)||amount<=0){status.textContent='Enter a valid date, description and amount.';return}
+  button.disabled=true;status.textContent='Saving…';
+  try{const {error}=await sb.from('accounting_expenses').insert({expense_date:date,category,amount_myr:amount,description,created_by:(await sb.auth.getUser()).data.user?.id||null});if(error)throw error;byId('accountingExpenseAmount').value='';byId('accountingExpenseDescription').value='';status.textContent='Expense saved.';if(date>=localDate(accountingStart)&&date<localDate(accountingEnd))await loadAccountingStatement()}catch(e){status.textContent='Could not save: '+e.message}finally{button.disabled=false}
+ });
+ byId('accountingExpenseRows')?.addEventListener('click',async e=>{const b=e.target.closest('[data-accounting-delete]');if(!b)return;const id=b.dataset.accountingDelete;b.disabled=true;const {error}=await sb.from('accounting_expenses').delete().eq('id',id);if(error){b.disabled=false;byId('accountingExpenseStatus').textContent='Delete failed: '+error.message;return}await loadAccountingStatement()});
+ byId('accountingCsv')?.addEventListener('click',()=>{
+  const rows=[['Type','Date','Reference','Name / Description','Category / Payment','Amount (MYR)']];
+  accountingOrders.forEach(o=>rows.push(['Income',o.created_at,o.order_number,o.customer_name||'',o.payment_method||'',(Number(o.subtotal_myr||0)+Number(o.delivery_fee_myr||0)).toFixed(2)]));
+  accountingExpenses.forEach(e=>rows.push(['Expense',e.expense_date,'',e.description,e.category,(-Number(e.amount_myr||0)).toFixed(2)]));
+  const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SS-Aquatic-weekly-statement-'+byId('accountingWeek').value+'.csv';a.click();URL.revokeObjectURL(url)
+ });
+ byId('accountingPrint')?.addEventListener('click',()=>{
+  const w=window.open('','_blank');if(!w){byId('accountingExpenseStatus').textContent='Please allow pop-ups to print the statement.';return}
+  const income=accountingOrders.reduce((s,o)=>s+Number(o.subtotal_myr||0)+Number(o.delivery_fee_myr||0),0),expenses=accountingExpenses.reduce((s,e)=>s+Number(e.amount_myr||0),0);
+  const esc=s=>String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  w.document.write('<!doctype html><html><head><title>SS Aquatic Weekly Statement</title><style>body{font:14px Arial;padding:28px;color:#152b36}h1{margin-bottom:4px}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{padding:9px;border-bottom:1px solid #ddd;text-align:left}td:last-child,th:last-child{text-align:right}.totals{font-size:16px;line-height:1.9}</style></head><body><h1>SS Aquatic Empire</h1><h2>Weekly Accounting Statement</h2><p>'+esc(byId('accountingDateRange').textContent)+'</p><div class="totals">Paid income: <b>'+moneyA(income)+'</b><br>Expenses: <b>'+moneyA(expenses)+'</b><br>Net balance: <b>'+moneyA(income-expenses)+'</b></div><h3>Income transactions</h3><table><tr><th>Date</th><th>Order</th><th>Customer</th><th>Amount</th></tr>'+accountingOrders.map(o=>'<tr><td>'+esc(new Date(o.created_at).toLocaleDateString('en-MY'))+'</td><td>'+esc(o.order_number)+'</td><td>'+esc(o.customer_name)+'</td><td>'+moneyA(Number(o.subtotal_myr||0)+Number(o.delivery_fee_myr||0))+'</td></tr>').join('')+'</table><h3>Expenses</h3><table><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th></tr>'+accountingExpenses.map(e=>'<tr><td>'+esc(e.expense_date)+'</td><td>'+esc(e.category)+'</td><td>'+esc(e.description)+'</td><td>'+moneyA(e.amount_myr)+'</td></tr>').join('')+'</table><p>Generated from SS Aquatic Empire admin records. This is an internal management statement, not an audited financial statement.</p><script>window.onload=()=>window.print()<\/script></body></html>');w.document.close()
+ });
+ window.loadAccountingStatement=loadAccountingStatement;
 })();
 </script>
 </body></html>
