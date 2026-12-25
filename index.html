@@ -2532,6 +2532,49 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
   #adminScreen #dashPane>.panel .adminhead{align-items:flex-start;flex-direction:column}
 }
 
+
+
+/* Keep the same professional sidebar visible inside every admin workspace */
+#adminScreen.admin-section-open>.wrap{
+  display:grid!important;grid-template-columns:248px minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);gap:22px;align-items:start;
+  max-width:1680px;min-height:calc(100vh - 72px);padding:26px 26px 54px;
+}
+#adminScreen.admin-section-open .admin-workspace{
+  display:block!important;grid-column:1;grid-row:1;
+  position:sticky;top:92px;width:100%;max-width:none;height:calc(100vh - 116px);
+  overflow-y:auto;margin:0;padding:15px;border:1px solid #168dd866;border-radius:20px;
+  background:linear-gradient(180deg,rgba(3,20,39,.97),rgba(4,30,53,.96));
+  box-shadow:0 16px 44px #0005,inset 0 1px #ffffff12;
+}
+#adminScreen.admin-section-open .admin-tools{display:none!important}
+#adminScreen.admin-section-open .admintabs{
+  display:flex!important;flex-direction:column;gap:12px;width:100%;
+  margin:0;padding:0;border:0;background:transparent;
+}
+#adminScreen.admin-section-open .admin-nav-group{padding:11px 9px}
+#adminScreen.admin-section-open .admin-nav-items{display:grid;grid-template-columns:1fr;gap:5px}
+#adminScreen.admin-section-open .adminpane{
+  display:none!important;grid-column:2;grid-row:1;min-width:0;width:100%;margin:0;
+}
+#adminScreen.admin-section-open .adminpane.active{display:block!important}
+#adminScreen.admin-section-open .adminpane>.admin-pagebar{margin-bottom:18px}
+@media(max-width:1050px){
+  #adminScreen.admin-section-open>.wrap{grid-template-columns:218px minmax(0,1fr);gap:15px;padding:20px 16px 44px}
+  #adminScreen.admin-section-open .admin-workspace{padding:11px}
+}
+@media(max-width:760px){
+  #adminScreen.admin-section-open>.wrap{display:flex!important;flex-direction:column;gap:15px;padding:16px 12px 40px}
+  #adminScreen.admin-section-open .admin-workspace{position:static;height:auto;max-height:none;overflow:visible;width:100%;padding:11px}
+  #adminScreen.admin-section-open .admintabs{display:grid!important;grid-template-columns:1fr 1fr;gap:9px}
+  #adminScreen.admin-section-open .admin-nav-items{grid-template-columns:1fr 1fr}
+  #adminScreen.admin-section-open .adminpane.active{width:100%}
+}
+@media(max-width:420px){
+  #adminScreen.admin-section-open .admintabs{grid-template-columns:1fr}
+  #adminScreen.admin-section-open .admin-nav-items{grid-template-columns:1fr 1fr}
+}
+
 </style></head><body><main class="sheet"><header class="top"><div class="brand">SS Aquatic Empire</div><h1>Weekly Financial Statement</h1><p>Management accounts · Malaysian Ringgit (MYR)</p><div class="topmeta"><span>STATEMENT PERIOD&nbsp; <strong>${dateLabel}</strong></span><span>REFERENCE&nbsp; <strong>${weekLabel}</strong></span></div></header>
   <section class="content"><p class="eyebrow">Financial overview</p><div class="summary"><div class="metric"><span>Total paid income</span><strong>${moneyA(income)}</strong></div><div class="metric"><span>Total recorded expenses</span><strong>${moneyA(expenses)}</strong></div><div class="metric primary"><span>Net operating balance</span><strong>${moneyA(net)}</strong></div></div>
   <p class="eyebrow">Transaction details</p><h2>01 / Sales income</h2>${incomeRows?'<table><thead><tr><th>Date</th><th>Order reference</th><th>Customer</th><th>Payment method</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+incomeRows+'</tbody></table>':'<div class="empty">No paid sales were recorded during this statement period.</div>'}<h2>02 / Operating expenses</h2>${expenseRows?'<table><thead><tr><th>Date</th><th>Category</th><th>Description / Supplier</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+expenseRows+'</tbody></table>':'<div class="empty">No expenses were recorded during this statement period.</div>'}<div class="closing"><table><tbody><tr><td>Paid income</td><td class="amount">${moneyA(income)}</td></tr><tr><td>Less: expenses</td><td class="amount">− ${moneyA(expenses)}</td></tr><tr><td>NET BALANCE</td><td class="amount">${moneyA(net)}</td></tr></tbody></table></div>
