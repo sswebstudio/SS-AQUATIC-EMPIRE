@@ -1261,7 +1261,95 @@ header .logo{flex:0 0 auto}
  button,.btn,a.btn,.store-nav-link{ -webkit-tap-highlight-color:transparent }
  button,.btn,a.btn{touch-action:manipulation}
 }
-</style><style id="accounting-blue-theme">#accountingPane>.panel{background:linear-gradient(145deg,#f8fbff,#edf5fc)!important;color:#173b5b;border:1px solid #c8ddef!important;box-shadow:0 14px 36px #0b3d6812!important}#accountingPane h2,#accountingPane h3{color:#123f69}#accountingPane .stat{background:linear-gradient(145deg,#155b96,#0a3762)!important;border:1px solid #5b9acb!important;color:#fff}#accountingPane .stat b{color:#fff!important}#accountingPane .panel{background:#fff!important;border:1px solid #d4e5f3!important;box-shadow:0 8px 22px #174b7610!important}#accountingPane .field label{color:#214f77}#accountingPane .field input,#accountingPane .field select{background:#f6faff!important;border:1px solid #c5d9eb!important;color:#153b5d!important}#accountingPane .btn{background:linear-gradient(120deg,#1768a8,#104879)!important;color:#fff!important;border:1px solid #2e77b3!important}#accountingPane .btn.alt{background:#e7f1fa!important;color:#164f7e!important;border:1px solid #c2d9ec!important}#accountingPane table th{background:#e8f2fb;color:#164d7c}#accountingPane table td{border-bottom:1px solid #dce8f2}#accountingPane #accountingDateRange{color:#426987;font-weight:600}</style></head>
+</style><style id="accounting-blue-theme">#accountingPane>.panel{background:linear-gradient(145deg,#f8fbff,#edf5fc)!important;color:#173b5b;border:1px solid #c8ddef!important;box-shadow:0 14px 36px #0b3d6812!important}#accountingPane h2,#accountingPane h3{color:#123f69}#accountingPane .stat{background:linear-gradient(145deg,#155b96,#0a3762)!important;border:1px solid #5b9acb!important;color:#fff}#accountingPane .stat b{color:#fff!important}#accountingPane .panel{background:#fff!important;border:1px solid #d4e5f3!important;box-shadow:0 8px 22px #174b7610!important}#accountingPane .field label{color:#214f77}#accountingPane .field input,#accountingPane .field select{background:#f6faff!important;border:1px solid #c5d9eb!important;color:#153b5d!important}#accountingPane .btn{background:linear-gradient(120deg,#1768a8,#104879)!important;color:#fff!important;border:1px solid #2e77b3!important}#accountingPane .btn.alt{background:#e7f1fa!important;color:#164f7e!important;border:1px solid #c2d9ec!important}#accountingPane table th{background:#e8f2fb;color:#164d7c}#accountingPane table td{border-bottom:1px solid #dce8f2}#accountingPane #accountingDateRange{color:#426987;font-weight:600}</style>
+<style id="ssae-admin-professional-layout">
+/* SS Aquatic Empire — consistent admin control-room layout */
+#adminScreen{--adm-bg:#071426;--adm-panel:#0d1d34;--adm-panel2:#102744;--adm-line:#234b70;--adm-cyan:#26b9f5;--adm-gold:#e9bd55;color:#eaf4ff;background:radial-gradient(ellipse at 70% 0%,#123c61 0,transparent 42%),linear-gradient(160deg,#061326,#081a30 55%,#071426);min-height:calc(100vh - 72px)}
+#adminScreen>.wrap,#adminScreen.admin-section-open>.wrap{width:min(100%,1680px);max-width:1680px;margin:0 auto;padding:24px clamp(12px,2vw,30px) 56px;display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:18px}
+#adminScreen>.wrap>.adminhead{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:20px;min-width:0;margin:0;padding:22px 26px;border:1px solid #2874a5;border-radius:18px;background:linear-gradient(110deg,#0d2b4a 0%,#0a1d35 65%,#123452 100%);box-shadow:0 14px 34px #0004;overflow:hidden}
+#adminScreen>.wrap>.adminhead h1{font-size:clamp(1.45rem,2.3vw,2.15rem);line-height:1.15;letter-spacing:-.6px;color:#fff}
+#adminScreen>.wrap>.adminhead p{margin:7px 0 0;color:#a9c4df;font-size:.9rem}
+#adminScreen .admin-workspace{grid-column:1;grid-row:2;display:block!important;position:sticky;top:88px;min-width:0;max-height:calc(100vh - 108px);overflow:auto;margin:0;padding:14px;border:1px solid var(--adm-line);border-radius:17px;background:linear-gradient(180deg,#0b2039f5,#091a30f5);box-shadow:0 12px 30px #0004;scrollbar-width:thin;scrollbar-color:#2b6b96 transparent}
+#adminScreen .admin-tools{display:block;margin:0 0 13px;padding:2px 2px 12px;border-bottom:1px solid #ffffff17}
+#adminScreen .admin-tools strong{color:#f4f8ff;font-size:.98rem}
+#adminScreen .admin-tools p{font-size:.76rem;line-height:1.45;color:#9db6d0}
+#adminScreen .admin-search{width:100%;max-width:none;margin-top:12px;min-height:40px;border-color:#2a5278;background:#07172b}
+#adminScreen .admin-search input{font-size:14px}
+#adminScreen .admintabs{display:flex!important;flex-direction:column;align-items:stretch;gap:12px;margin:0;padding:0;background:transparent;border:0;box-shadow:none;position:static;min-width:0}
+#adminScreen .admin-nav-group{display:block;min-width:0;margin:0;padding:10px 8px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff05}
+#adminScreen .admin-nav-title{margin:0 0 7px 5px;color:#66c9f4;font-size:.65rem;line-height:1.3;font-weight:850;letter-spacing:1.15px}
+#adminScreen .admin-nav-items{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}
+#adminScreen .admintabs .admin-nav-items button{display:flex!important;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-width:0;height:42px;min-height:42px;max-height:42px;margin:0;padding:0 11px;border:1px solid transparent;border-radius:9px;background:transparent;color:#c8d9eb;text-align:left;font-size:.82rem;line-height:1.2;font-weight:650;white-space:normal;overflow:hidden}
+#adminScreen .admintabs .admin-nav-items button>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#adminScreen .admintabs .admin-nav-items button:hover{background:#12385b;border-color:#28608a;color:#fff}
+#adminScreen .admintabs .admin-nav-items button.active{background:linear-gradient(100deg,#f1cc69,#bd842b);border-color:#ffe39a;color:#14243a;box-shadow:0 4px 14px #d49b3430}
+#adminScreen .adminpane,#adminScreen.admin-section-open .adminpane{grid-column:2;grid-row:2;display:none;width:100%;min-width:0;max-width:none;margin:0;scroll-margin-top:90px}
+#adminScreen .adminpane.active,#adminScreen.admin-section-open .adminpane.active{display:block!important;animation:adminFade .18s ease-out}
+#adminScreen.admin-section-open .admin-workspace{display:block!important}
+#adminScreen.admin-section-open>.wrap{display:grid!important;grid-template-columns:260px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:18px}
+#adminScreen.admin-section-open .adminpane>.admin-pagebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;width:100%;min-width:0;margin:0 0 16px;padding:14px 16px;border:1px solid #28577d;border-radius:14px;background:linear-gradient(110deg,#102b49,#0b1e35);box-shadow:0 8px 22px #0003}
+#adminScreen .admin-page-title{min-width:0}
+#adminScreen .admin-page-title h1,#adminScreen .admin-page-title h2{margin:0;color:#f4f8ff}
+#adminScreen .admin-back-button{flex:0 0 auto}
+#adminScreen .adminpane>.panel,#adminScreen .adminpane .panel,#adminScreen .adminpane .ordercard{min-width:0;max-width:100%;border:1px solid #254b70;border-radius:14px;background:linear-gradient(145deg,#102744,#0b1d34);color:#e8f2ff;box-shadow:0 9px 24px #0003}
+#adminScreen .adminpane h2,#adminScreen .adminpane h3{color:#f2f7ff;line-height:1.25}
+#adminScreen .adminpane .muted{color:#a9bfd7}
+#adminScreen .stats,#adminScreen .salegrid,#adminScreen #adminKpiGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+#adminScreen .stat{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;min-height:100px;padding:16px;border:1px solid #27618d;border-radius:13px;background:linear-gradient(145deg,#123456,#0b2039);color:#a9c4df;box-shadow:0 8px 20px #0002;overflow-wrap:anywhere}
+#adminScreen .stat b{font-size:clamp(1.15rem,1.8vw,1.55rem);line-height:1.15;color:#fff;overflow-wrap:anywhere}
+#adminScreen .admin-hero{position:relative;isolation:isolate;min-height:150px;margin:0 0 14px;padding:22px 24px;border:1px solid #27618d;border-radius:16px;background:linear-gradient(105deg,#0c2b4bdf,#071b31e8),url('admin-aquatic-background.png') center 42%/cover;overflow:hidden}
+#adminScreen .admin-hero h2{font-size:clamp(1.55rem,2.6vw,2.25rem);color:#f4ca69}
+#adminScreen .admin-hero p{color:#c2d5e8}
+#adminScreen .panel{padding:18px}
+#adminScreen .adminpane input,#adminScreen .adminpane select,#adminScreen .adminpane textarea{width:100%;max-width:100%;min-width:0;min-height:42px;padding:10px 12px;border:1px solid #315b80;border-radius:9px;background:#081b31;color:#eef6ff}
+#adminScreen .adminpane textarea{min-height:100px}
+#adminScreen .adminpane input:focus,#adminScreen .adminpane select:focus,#adminScreen .adminpane textarea:focus{outline:2px solid #27b9f566;border-color:#35c2ff}
+#adminScreen .adminpane .btn{min-height:40px;max-width:100%;border-radius:9px;background:linear-gradient(110deg,#138ac8,#1265a1);border:1px solid #42baf1;color:#fff;font-weight:750}
+#adminScreen .adminpane .btn.alt{background:#102d4b;border-color:#3b6d96;color:#e4f3ff}
+#adminScreen .adminpane .btn.danger{background:#713d4a;border-color:#b86c7d;color:#fff}
+#adminScreen .adminpane table{display:table;width:100%;max-width:100%;border-collapse:collapse}
+#adminScreen .adminpane th{background:#153b60;color:#e9f5ff}
+#adminScreen .adminpane td,#adminScreen .adminpane th{padding:10px 11px;border-bottom:1px solid #ffffff18;vertical-align:middle}
+#adminScreen .adminpane .table-wrap,#adminScreen .adminpane .table-responsive{max-width:100%;overflow-x:auto}
+#adminScreen .notice{grid-column:2;grid-row:3;min-width:0;margin:0;padding:12px 15px;border:1px solid #b48b3a55;border-radius:11px;background:#8a68231c;color:#f5d991}
+#adminScreen .adminpane .formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#adminScreen .adminpane .field{min-width:0}
+#adminScreen .adminpane .field label{display:block;margin:0 0 6px;color:#bfd5e9;font-weight:700}
+@media(max-width:1050px){
+ #adminScreen>.wrap,#adminScreen.admin-section-open>.wrap{grid-template-columns:220px minmax(0,1fr);gap:14px;padding:18px 14px 42px}
+ #adminScreen .admin-workspace{top:82px;padding:11px}
+ #adminScreen .admintabs .admin-nav-items button{font-size:.78rem;padding:0 9px}
+ #adminScreen .stats,#adminScreen .salegrid,#adminScreen #adminKpiGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ #adminScreen>.wrap,#adminScreen.admin-section-open>.wrap{display:flex!important;flex-direction:column;gap:13px;padding:13px 11px 34px}
+ #adminScreen>.wrap>.adminhead{width:100%;flex-wrap:wrap;padding:17px}
+ #adminScreen>.wrap>.adminhead>.btn{width:auto}
+ #adminScreen .admin-workspace{position:static;width:100%;max-height:none;overflow:visible;padding:11px}
+ #adminScreen .admin-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ #adminScreen .admin-search{margin-top:0}
+ #adminScreen .admintabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:8px}
+ #adminScreen .admin-nav-group{padding:8px 6px}
+ #adminScreen .admin-nav-title{font-size:.6rem;letter-spacing:.8px}
+ #adminScreen .admin-nav-items{grid-template-columns:minmax(0,1fr);gap:3px}
+ #adminScreen .admintabs .admin-nav-items button{height:auto;min-height:40px;max-height:none;padding:8px;font-size:.75rem}
+ #adminScreen .adminpane,#adminScreen.admin-section-open .adminpane{width:100%;min-width:0}
+ #adminScreen .adminpane>.admin-pagebar{align-items:flex-start}
+ #adminScreen .stats,#adminScreen .salegrid,#adminScreen #adminKpiGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adminScreen .adminpane .formgrid{grid-template-columns:minmax(0,1fr)}
+ #adminScreen .adminpane .panel{padding:13px}
+ #adminScreen .adminpane table{min-width:620px}
+ #adminScreen .adminpane .table-wrap,#adminScreen .adminpane .table-responsive{overflow-x:auto}
+ #adminScreen .notice{width:100%;margin:0}
+}
+@media(max-width:420px){
+ #adminScreen .admintabs{grid-template-columns:minmax(0,1fr)}
+ #adminScreen .stats,#adminScreen .salegrid,#adminScreen #adminKpiGrid{grid-template-columns:minmax(0,1fr)}
+ #adminScreen>.wrap>.adminhead>.btn{width:100%}
+ #adminScreen .admin-hero{padding:17px}
+}
+</style>
+</head>
 <body>
 <header><div class="nav"><div class="logo"><img class="header-brand-image" src="assets/ss-aquatic-empire-logo.webp" alt="SS Aquatic Empire logo"><span class="brand-name">SS AQUATIC<br><b>EMPIRE</b></span></div><nav id="storeNav" aria-label="Main store navigation"><button class="store-nav-link active" data-customer-page="homePage">⌂ <span>Home</span></button><button class="store-nav-link" data-customer-page="shopPage">▣ <span>Shop</span></button><button class="store-nav-link" data-customer-page="competitionPage">🏆 <span>Competition</span></button><button class="store-nav-link" data-customer-page="rewardsPage">♔ <span>Rewards</span></button><button class="store-nav-link" data-customer-page="referralPage">♧ <span>Refer a Friend</span></button><button class="store-nav-link" data-customer-page="galleryPage">▧ <span>Fish Gallery</span></button><button class="store-nav-link" data-customer-page="trackingPage">▣ <span>Track Order</span></button><a class="store-nav-link" href="https://wa.me/601149723828" target="_blank" rel="noopener">✉ <span>Contact</span></a></nav><div class="navright"><button id="storeSearchButton" class="store-icon-button" type="button" aria-label="Search products">⌕</button><button id="storeCartButton" class="store-icon-button cart-icon-button" type="button" aria-label="Open cart">🛒</button><button id="storeWalletButton" class="store-icon-button wallet-icon-button" type="button" data-customer-page="walletPage" aria-label="Open wallet" title="My Wallet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h13a1 1 0 0 1 1 1v2H6a2.5 2.5 0 0 0-2.5 2.5v-3Z"/><path d="M3.5 9.5A2.5 2.5 0 0 1 6 7h14v12a1.5 1.5 0 0 1-1.5 1.5h-13A2 2 0 0 1 3.5 18.5v-9Z"/><path d="M20 11h-4a2 2 0 0 0 0 4h4v-4Z"/><circle cx="16" cy="13" r=".65" class="wallet-dot"/></svg></button><span id="who" class="muted"></span><button id="navLogout" class="pill hidden">Log out</button></div></div></header>
 <main id="loginScreen" class="authwrap">
