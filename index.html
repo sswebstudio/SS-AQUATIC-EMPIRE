@@ -583,7 +583,7 @@ button, .btn, input, select, textarea { max-width: 100%; }
 #adminScreen>.wrap{max-width:1320px;padding-top:30px}
 #adminScreen .adminhead{align-items:center}
 #adminScreen .adminhead>div:first-child{max-width:760px}
-#adminScreen .adminhead h1{font-size:clamp(1.9rem,4vw,2.65rem);letter-spacing:-1.4px}
+#adminScreen>.wrap>.adminhead h1{font-size:clamp(1.9rem,4vw,2.65rem);letter-spacing:-1.4px}
 .admin-workspace{margin:24px 0 26px;padding:18px;border:1px solid #ffffff18;border-radius:22px;background:linear-gradient(145deg,#082b3aee,#062331ee);box-shadow:0 16px 42px #0002}
 .admin-tools{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 2px 17px}
 .admin-tools strong{display:block;margin-top:5px;font-size:1.05rem}
@@ -660,11 +660,11 @@ body:has(#loginScreen:not(.hidden)) header .navright #storeWalletButton{display:
 /* SS Aquatic Empire — premium admin control room */
 #adminScreen{min-height:100vh;background:radial-gradient(ellipse at 65% 0%,#073e65 0%,#03182c 48%,#020d1b 100%);color:#eef8ff}
 #adminScreen>.wrap{width:100%;max-width:none;margin:0;padding:94px 26px 46px 272px}
-#adminScreen .adminhead{position:fixed;z-index:120;top:0;left:250px;right:0;height:72px;padding:10px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(100deg,rgba(3,19,40,.97),rgba(4,49,79,.94));border-bottom:1px solid #28b9ff55;box-shadow:0 8px 28px #0005;backdrop-filter:blur(16px)}
-#adminScreen .adminhead .eyebrow{color:#8bdcff;font-size:.68rem;letter-spacing:2px;text-transform:uppercase}
+#adminScreen>.wrap>.adminhead{position:fixed;z-index:120;top:0;left:250px;right:0;height:72px;padding:10px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(100deg,rgba(3,19,40,.97),rgba(4,49,79,.94));border-bottom:1px solid #28b9ff55;box-shadow:0 8px 28px #0005;backdrop-filter:blur(16px)}
+#adminScreen>.wrap>.adminhead .eyebrow{color:#8bdcff;font-size:.68rem;letter-spacing:2px;text-transform:uppercase}
 #adminScreen .adminhead h1{font-size:1.05rem!important;letter-spacing:.2px!important;margin:3px 0!important;color:#fff}
-#adminScreen .adminhead p{display:none}
-#adminScreen .adminhead #backToShop{min-height:40px;border:1px solid #55cfff88;background:linear-gradient(110deg,#0874b6,#07517e);color:white;border-radius:10px}
+#adminScreen>.wrap>.adminhead p{display:none}
+#adminScreen>.wrap>.adminhead #backToShop{min-height:40px;border:1px solid #55cfff88;background:linear-gradient(110deg,#0874b6,#07517e);color:white;border-radius:10px}
 #adminScreen .admin-workspace{position:fixed;z-index:130;top:0;bottom:0;left:0;width:250px;margin:0;padding:17px 12px 22px;border:0;border-right:1px solid #20aaff66;border-radius:0;background:linear-gradient(180deg,rgba(2,17,38,.99),rgba(2,27,51,.98));box-shadow:12px 0 35px #0004;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#1686bd #04172b}
 #adminScreen .admin-workspace:before{content:"♛  SS AQUATIC EMPIRE";display:block;padding:12px 8px 18px;margin-bottom:12px;border-bottom:1px solid #36baff44;color:#f6d36f;font-family:Georgia,serif;font-size:19px;letter-spacing:.6px;text-align:center;text-shadow:0 0 18px #e8b94366}
 #adminScreen .admin-tools{display:none}
