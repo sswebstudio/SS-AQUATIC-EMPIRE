@@ -835,9 +835,75 @@ button,a.btn,.btn{min-height:42px}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
-<style id="ss-aquatic-login-brand-polish">.auth-emblem{width:66px;height:66px;flex:0 0 66px;padding:3px;overflow:hidden;border-radius:15px;background:#061522;border:1px solid #d8ad50;box-shadow:0 5px 20px #d8a83a2b;transform:none}.auth-emblem img{display:block;width:100%;height:100%;object-fit:contain}.auth-brand strong{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1rem,2.2vw,1.2rem);font-weight:700;letter-spacing:1.1px;line-height:1.15;color:#f3d58b;text-shadow:0 1px 12px #c38a2c35}.auth-brand small{font-family:Georgia,"Times New Roman",serif;font-size:.62rem;letter-spacing:1.35px;color:#d5c29a}</style><style id="accounting-blue-theme">#accountingPane>.panel{background:linear-gradient(145deg,#f8fbff,#edf5fc)!important;color:#173b5b;border:1px solid #c8ddef!important;box-shadow:0 14px 36px #0b3d6812!important}#accountingPane h2,#accountingPane h3{color:#123f69}#accountingPane .stat{background:linear-gradient(145deg,#155b96,#0a3762)!important;border:1px solid #5b9acb!important;color:#fff}#accountingPane .stat b{color:#fff!important}#accountingPane .panel{background:#fff!important;border:1px solid #d4e5f3!important;box-shadow:0 8px 22px #174b7610!important}#accountingPane .field label{color:#214f77}#accountingPane .field input,#accountingPane .field select{background:#f6faff!important;border:1px solid #c5d9eb!important;color:#153b5d!important}#accountingPane .btn{background:linear-gradient(120deg,#1768a8,#104879)!important;color:#fff!important;border:1px solid #2e77b3!important}#accountingPane .btn.alt{background:#e7f1fa!important;color:#164f7e!important;border:1px solid #c2d9ec!important}#accountingPane table th{background:#e8f2fb;color:#164d7c}#accountingPane table td{border-bottom:1px solid #dce8f2}#accountingPane #accountingDateRange{color:#426987;font-weight:600}</style></head>
+<style id="ss-aquatic-login-brand-polish">.auth-emblem{width:66px;height:66px;flex:0 0 66px;padding:3px;overflow:hidden;border-radius:15px;background:#061522;border:1px solid #d8ad50;box-shadow:0 5px 20px #d8a83a2b;transform:none}.auth-emblem img{display:block;width:100%;height:100%;object-fit:contain}.auth-brand strong{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1rem,2.2vw,1.2rem);font-weight:700;letter-spacing:1.1px;line-height:1.15;color:#f3d58b;text-shadow:0 1px 12px #c38a2c35}.auth-brand small{font-family:Georgia,"Times New Roman",serif;font-size:.62rem;letter-spacing:1.35px;color:#d5c29a}
+/* Premium reference-matched SS Aquatic Empire homepage */
+header{height:82px;background:rgba(4,20,43,.88);border-bottom:1px solid rgba(100,190,255,.28);backdrop-filter:blur(18px)}
+header .nav{max-width:1560px;padding:0 clamp(16px,3vw,42px);gap:18px}
+header .logo{display:flex;align-items:center;gap:12px;min-width:210px;color:#ffe08a;letter-spacing:1.3px;font-family:Georgia,serif;font-size:1.12rem;line-height:1.02}
+header .logo .brand-crown{font-size:2.15rem;color:#ffd65c;text-shadow:0 0 18px #e9ae3c66}
+header .logo .brand-name b{font-size:1.08em}
+#storeNav{display:none;align-items:center;justify-content:center;gap:clamp(2px,1vw,14px);flex:1;min-width:0}
+body:has(#customerScreen:not(.hidden)) #storeNav{display:flex}
+#storeNav .store-nav-link{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:10px 12px;border:1px solid transparent;border-radius:999px;background:transparent;color:#e9f5ff;text-decoration:none;font-size:.91rem;font-weight:700;white-space:nowrap;cursor:pointer}
+#storeNav .store-nav-link:hover,#storeNav .store-nav-link.active{background:linear-gradient(120deg,#147fc2,#07518c);border-color:#62caff88;box-shadow:0 5px 20px #168bd844;color:#fff}
+.navright{gap:10px}
+.store-icon-button{width:44px;height:44px;min-height:44px;border:0;border-radius:50%;background:transparent;color:#f2f8ff;font-size:1.65rem;display:grid;place-items:center}
+.store-icon-button:hover{background:#ffffff14}
+.cart-icon-button{font-size:1.35rem}
+#customerScreen .wrap{max-width:1560px;padding:26px clamp(14px,2.5vw,38px) 70px}
+#customerScreen .premium-home-hero{position:relative;isolation:isolate;min-height:590px;margin:0 0 0;padding:clamp(42px,5vw,76px) clamp(24px,4vw,62px);display:flex;align-items:center;justify-content:flex-start;text-align:left;border:1px solid #55baff66;border-radius:26px;overflow:hidden;background:linear-gradient(90deg,rgba(2,14,35,.97) 0%,rgba(2,25,54,.91) 43%,rgba(2,36,72,.12) 100%),radial-gradient(ellipse at 76% 35%,#087ac0 0%,#063b70 38%,#03162e 78%);box-shadow:0 26px 80px #0008,inset 0 1px #ffffff22}
+#customerScreen .premium-home-hero:before{content:"";position:absolute;z-index:-1;right:-2%;top:0;width:68%;height:100%;border-radius:0;background-image:url("https://images.pexels.com/photos/36982252/pexels-photo-36982252/free-photo-of-vibrant-red-arowana-fish-swimming-underwater.jpeg?auto=compress&cs=tinysrgb&w=1800");background-size:cover;background-repeat:no-repeat;background-position:center 48%;opacity:.96;filter:saturate(1.2) contrast(1.08) drop-shadow(0 22px 26px #001020);mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%);animation:premiumArowanaDrift 20s ease-in-out infinite alternate}
+#customerScreen .premium-home-hero:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 52% 0%,#28aaff45,transparent 42%),linear-gradient(0deg,#00132955,transparent 34%);opacity:.9}
+#customerScreen .premium-home-hero .hero-inner{max-width:760px;margin:0;z-index:1}
+#customerScreen .premium-home-hero .eyebrow{display:inline-flex;align-items:center;padding:10px 16px;border:1px solid #f6d477aa;border-radius:999px;background:#061a36b8;color:#ffe18a;letter-spacing:1.1px;font-size:.78rem}
+#customerScreen .premium-home-hero h1{max-width:850px;margin:24px 0 20px;color:#fff;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.8rem,5.3vw,5.35rem);font-weight:700;line-height:1.02;letter-spacing:-2px;text-shadow:0 5px 24px #0009}
+#customerScreen .premium-home-hero h1 em{display:inline-block;margin-top:5px;color:#ffd66a;background:linear-gradient(90deg,#fff0b5,#f6c64f 48%,#fff0a3);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;font-style:normal}
+#customerScreen .premium-home-hero p{max-width:690px;margin:0 0 28px;color:#e4f1ff;font-size:clamp(.98rem,1.2vw,1.12rem);line-height:1.75;text-shadow:0 2px 12px #0009}
+#customerScreen .hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#customerScreen .premium-home-hero .hero-shop-button{min-height:58px;padding:15px 30px;border:1px solid #fff0a4;border-radius:999px;background:linear-gradient(135deg,#fff0a0,#ffbf27 48%,#e99a08);color:#17233a;font-size:1.02rem;box-shadow:0 0 0 4px #f7c94b20,0 9px 30px #e99d1c66}
+#customerScreen .premium-home-hero .hero-shop-button:hover{transform:translateY(-3px);box-shadow:0 0 0 5px #f7c94b28,0 14px 36px #e99d1c88}
+#customerScreen .premium-home-hero .hero-explore-button{min-height:56px;padding:14px 24px;border:1px solid #75caffaa;border-radius:999px;background:#041b37a8;color:#f3f8ff;box-shadow:inset 0 1px #ffffff18}
+#customerScreen .premium-home-hero .hero-scroll-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;color:#d8eaff;font-size:.76rem;letter-spacing:.5px;opacity:.9}
+#customerScreen .premium-home-hero .hero-scroll-cue b{display:grid;place-items:center;width:38px;height:38px;border:1px solid #d8eaffaa;border-radius:50%;font-size:1.2rem;font-weight:500}
+#customerScreen .home-stats-section{z-index:2;max-width:1080px;margin:-48px auto 38px;padding:20px 26px;border:1px solid #57baffaa;border-radius:22px;background:linear-gradient(120deg,rgba(3,29,62,.94),rgba(4,51,91,.92));box-shadow:0 18px 55px #0008,inset 0 1px #ffffff2b;backdrop-filter:blur(16px)}
+#customerScreen .home-stats-heading{margin-bottom:12px}
+#customerScreen .home-stats-heading .eyebrow{color:#f6d477}
+#customerScreen .home-stats-heading h2{font-family:Georgia,serif;color:#fff0bd}
+#customerScreen .home-stats-grid{gap:8px}
+#customerScreen .home-stat-card{padding:12px 8px;border:0;border-right:1px solid #8ecfff55;border-radius:0;background:transparent;box-shadow:none}
+#customerScreen .home-stat-card:last-child{border-right:0}
+#customerScreen .home-stat-icon{width:34px;height:34px;margin-bottom:4px;background:transparent;color:#ffd65c;font-size:1.55rem}
+#customerScreen .home-stat-number{color:#fff;font-size:clamp(1.65rem,3vw,2.25rem)}
+#customerScreen .home-stat-label{color:#eaf5ff}
+#customerScreen .home-stat-card small{color:#b8d6f0}
+#customerScreen .home-stats-footnote{color:#a9c8e3}
+@keyframes premiumArowanaDrift{0%{transform:translateX(1%) scale(1.02);background-position:44% 48%}100%{transform:translateX(-2%) scale(1.07);background-position:57% 48%}}
+@media(max-width:1050px){header .logo{min-width:155px;font-size:.94rem}#storeNav{gap:0}#storeNav .store-nav-link{padding:9px 7px;font-size:.8rem}#storeNav .store-nav-link span{display:none}}
+@media(max-width:760px){
+ header{height:auto;min-height:66px}header .nav{min-height:66px;flex-wrap:wrap;padding:8px 12px;gap:8px}
+ header .logo{min-width:0;font-size:.88rem;gap:7px}header .logo .brand-crown{font-size:1.65rem}
+ #storeNav{order:3;flex:1 0 100%;width:100%;justify-content:flex-start;overflow-x:auto;padding:4px 0 7px;scrollbar-width:none}
+ #storeNav::-webkit-scrollbar{display:none}
+ #storeNav .store-nav-link{flex:0 0 auto;min-height:39px;padding:8px 11px;font-size:.79rem}
+ #storeNav .store-nav-link span{display:inline}
+ .navright{margin-left:auto;gap:3px}
+ .store-icon-button{width:38px;height:38px;min-height:38px;font-size:1.4rem}
+ #customerScreen .wrap{padding:14px 12px 48px}
+ #customerScreen .premium-home-hero{min-height:640px;padding:32px 22px 170px;align-items:flex-start;border-radius:20px}
+ #customerScreen .premium-home-hero:before{right:-25%;top:auto;bottom:0;width:130%;height:58%;opacity:.78;background-position:55% 50%;mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 100%)}
+ #customerScreen .premium-home-hero .hero-inner{max-width:100%}
+ #customerScreen .premium-home-hero h1{font-size:clamp(2.5rem,11vw,4rem);letter-spacing:-1.7px}
+ #customerScreen .premium-home-hero p{font-size:.95rem;max-width:96%}
+ #customerScreen .premium-home-hero .hero-shop-button,#customerScreen .premium-home-hero .hero-explore-button{min-height:49px;padding:12px 16px;font-size:.86rem}
+ #customerScreen .premium-home-hero .hero-scroll-cue{bottom:12px}
+ #customerScreen .home-stats-section{margin:-28px 5px 30px;padding:16px 10px}
+ #customerScreen .home-stats-heading h2{font-size:1.35rem}
+ #customerScreen .home-stat-card{padding:10px 4px}
+}
+@media(prefers-reduced-motion:reduce){#customerScreen .premium-home-hero:before{animation:none}}
+</style><style id="accounting-blue-theme">#accountingPane>.panel{background:linear-gradient(145deg,#f8fbff,#edf5fc)!important;color:#173b5b;border:1px solid #c8ddef!important;box-shadow:0 14px 36px #0b3d6812!important}#accountingPane h2,#accountingPane h3{color:#123f69}#accountingPane .stat{background:linear-gradient(145deg,#155b96,#0a3762)!important;border:1px solid #5b9acb!important;color:#fff}#accountingPane .stat b{color:#fff!important}#accountingPane .panel{background:#fff!important;border:1px solid #d4e5f3!important;box-shadow:0 8px 22px #174b7610!important}#accountingPane .field label{color:#214f77}#accountingPane .field input,#accountingPane .field select{background:#f6faff!important;border:1px solid #c5d9eb!important;color:#153b5d!important}#accountingPane .btn{background:linear-gradient(120deg,#1768a8,#104879)!important;color:#fff!important;border:1px solid #2e77b3!important}#accountingPane .btn.alt{background:#e7f1fa!important;color:#164f7e!important;border:1px solid #c2d9ec!important}#accountingPane table th{background:#e8f2fb;color:#164d7c}#accountingPane table td{border-bottom:1px solid #dce8f2}#accountingPane #accountingDateRange{color:#426987;font-weight:600}</style></head>
 <body>
-<header><div class="nav"><div class="logo">SS <span>AQUATIC</span></div><div class="navright"><span id="who" class="muted"></span><button id="navLogout" class="pill hidden">Log out</button></div></div></header>
+<header><div class="nav"><div class="logo"><span class="brand-crown">♛</span><span class="brand-name">SS AQUATIC<br><b>EMPIRE</b></span></div><nav id="storeNav" aria-label="Main store navigation"><button class="store-nav-link active" data-customer-page="homePage">⌂ <span>Home</span></button><button class="store-nav-link" data-customer-page="shopPage">▣ <span>Shop</span></button><button class="store-nav-link" data-customer-page="galleryPage">▧ <span>Gallery</span></button><button class="store-nav-link" data-customer-page="rewardsPage">♔ <span>Rewards</span></button><button class="store-nav-link" data-customer-page="referralPage">♧ <span>Refer a Friend</span></button><button class="store-nav-link" data-customer-page="trackingPage">▣ <span>Track Order</span></button><a class="store-nav-link" href="https://wa.me/601149723828" target="_blank" rel="noopener">✉ <span>Contact</span></a></nav><div class="navright"><button id="storeSearchButton" class="store-icon-button" type="button" aria-label="Search products">⌕</button><button id="storeCartButton" class="store-icon-button cart-icon-button" type="button" aria-label="Open cart">🛒</button><span id="who" class="muted"></span><button id="navLogout" class="pill hidden">Log out</button></div></div></header>
 <main id="loginScreen" class="authwrap">
 <section class="login-showcase">
 <div class="login-kicker">THE DEEP BLUE COLLECTION</div>
@@ -859,7 +925,7 @@ button,a.btn,.btn{min-height:42px}
 
 </section></main>
 <main id="customerScreen" class="hidden"><div class="wrap"><button id="agentReturnButton" class="btn alt hidden" type="button" style="width:100%;margin:0 0 16px;position:relative;z-index:5">← Back to Agent Dashboard</button><section id="siteDirectory" class="site-directory"><div class="directory-heading"><div class="eyebrow">WELCOME TO SS AQUATIC</div><h1>Where would you like to go?</h1><p>Choose a destination to open its own page.</p></div><div class="directory-grid"><a href="?page=home" class="directory-card"><span>🏠</span><strong>1. Home</strong><small>Premium welcome page and shop introduction</small></a><a href="?page=shop" class="directory-card"><span>🐠</span><strong>2. Shop</strong><small>Fish, fish food, aquarium lights and Coming Soon</small></a><a href="?page=checkout" class="directory-card"><span>🛒</span><strong>3. Cart & Checkout</strong><small>Shopping cart and payment</small></a><a href="?page=rewards" class="directory-card"><span>🎁</span><strong>4. Rewards</strong><small>Loyalty points and vouchers</small></a><a href="?page=wallet" class="directory-card"><span>💳</span><strong>My Wallet</strong><small>Wallet balance, manual top-ups and transaction history</small></a><a href="?page=referral" class="directory-card"><span>🤝</span><strong>5. Refer a Friend</strong><small>Referral rewards</small></a><a href="?page=gallery" class="directory-card"><span>🎬</span><strong>6. Fish Video & Photo Gallery</strong><small>Watch our fish swimming and view customer photos</small></a><a href="?page=tracking" class="directory-card"><span>📦</span><strong>7. Track Order</strong><small>Customer delivery tracking</small></a><a href="?page=competition" class="directory-card"><span>🏆</span><strong>8. Arowana Competition</strong><small>Enter your fish and vote</small></a></div></section><nav class="customer-tabs hidden" aria-label="Customer pages"><button class="active" data-customer-page="homePage">Home</button><button data-customer-page="shopPage">Shop</button><button data-customer-page="competitionPage">🏆 Competition</button><button data-customer-page="checkoutPage">Cart & Checkout</button><button data-customer-page="rewardsPage">Rewards</button><button data-customer-page="walletPage">My Wallet</button><button data-customer-page="referralPage">Refer a Friend</button><button data-customer-page="galleryPage">Fish Gallery</button><button data-customer-page="trackingPage">Track Order</button></nav>
-<div class="customer-page active" id="homePage"><section class="hero"><div class="hero-inner"><div class="eyebrow">A world beneath the surface</div><h1>Bring the <em>extraordinary</em><br>home.</h1><p>Browse available fish, check live stock and place your order directly. No account needed.</p><a class="btn" href="#collection" style="display:inline-block;text-decoration:none">Shop available fish ↓</a></div></section>
+<div class="customer-page active" id="homePage"><section class="hero premium-home-hero"><div class="hero-inner"><div class="eyebrow">♛ &nbsp; PREMIUM AROWANA STORE</div><h1>Transform Your Space<br><em>Into Nature’s Masterpiece</em></h1><p>Discover extraordinary Arowana, exotic aquatic life and premium aquarium essentials. Bring the beauty of the underwater world home with SS Aquatic Empire.</p><div class="hero-actions"><button class="btn hero-shop-button" type="button" data-customer-page="shopPage">🛒 &nbsp; Shop Now &nbsp; →</button><button class="btn alt hero-explore-button" type="button" data-customer-page="galleryPage">▶ &nbsp; Explore Our Collection</button></div><div class="hero-scroll-cue"><span>Scroll to explore</span><b>↓</b></div></div></section>
 <section class="home-stats-section" aria-label="SS Aquatic store statistics">
  <div class="home-stats-heading"><div class="eyebrow">SS AQUATIC EMPIRE · LIVE STORE FIGURES</div><h2>Our aquatic community</h2><p>Real numbers, refreshed from our store records.</p></div>
  <div class="home-stats-grid">
@@ -979,6 +1045,8 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let role='customer', cart={}, products=[], orders=[], activePromo=null, activePromoData=null, agentPrices={},currentAgentProfile=null,reservedProductIds=new Set(); const wishlist=new Set(JSON.parse(localStorage.getItem('ssaWishlist')||'[]')); 
 const WHATSAPP='601149723828';
+$('storeSearchButton')?.addEventListener('click',()=>{history.pushState({page:'shop'},'', '?page=shop');openCustomerPage('shop');$('fishSearch')?.focus()});
+$('storeCartButton')?.addEventListener('click',()=>{history.pushState({page:'checkout'},'', '?page=checkout');openCustomerPage('checkout')});
 const money=n=>'RM '+Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const imageUrl=(bucket,path)=>path?(String(path).startsWith('data:image/')?path:sb.storage.from(bucket).getPublicUrl(path).data.publicUrl):'';
