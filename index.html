@@ -2831,3 +2831,69 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
 })();
 </script>
 </body></html>
+
+/* Admin navigation: normalize every section selector to one consistent size */
+#adminScreen .admintabs .admin-nav-items{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  align-items:stretch !important;
+  gap:7px !important;
+}
+#adminScreen .admintabs .admin-nav-items button{
+  box-sizing:border-box !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:9px !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:46px !important;
+  min-height:46px !important;
+  max-height:46px !important;
+  padding:0 12px !important;
+  margin:0 !important;
+  border-radius:10px !important;
+  font-size:13px !important;
+  line-height:1.15 !important;
+  font-weight:650 !important;
+  text-align:left !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+}
+#adminScreen .admintabs .admin-nav-items button span{
+  display:block !important;
+  min-width:0 !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  white-space:nowrap !important;
+}
+#adminScreen .admin-nav-group{
+  box-sizing:border-box !important;
+  min-width:0 !important;
+}
+@media(max-width:900px){
+  #adminScreen .admintabs .admin-nav-items{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:7px !important;
+  }
+  #adminScreen .admintabs .admin-nav-items button{
+    height:44px !important;
+    min-height:44px !important;
+    max-height:44px !important;
+    padding:0 9px !important;
+    font-size:12px !important;
+  }
+}
+@media(max-width:520px){
+  #adminScreen .admintabs .admin-nav-items{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  #adminScreen .admintabs .admin-nav-items button{
+    height:44px !important;
+    min-height:44px !important;
+    max-height:44px !important;
+    padding:0 8px !important;
+    font-size:11.5px !important;
+  }
+}
+
