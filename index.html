@@ -1486,8 +1486,8 @@ function printInvoice(orderId){
  document.querySelector('[data-customer-page="walletPage"]')?.addEventListener('click',()=>loadWalletPaymentInfo());
  // Expose loaders to the existing navigation and login flow.
  document.querySelector('button[data-pane="walletPane"]')?.addEventListener('click',loadWalletAdmin);
- const agentLoginForm=el('agentLoginForm');
- agentLoginForm?.addEventListener('submit',()=>setTimeout(()=>loadAgentWallet().catch(e=>showError(el('agentWalletSummary'),e)),1200));
+ const priorAgentDashboardLoader=loadAgentDashboard;
+ loadAgentDashboard=async function(){await priorAgentDashboardLoader();try{await loadAgentWallet()}catch(e){showError(el('agentWalletSummary'),e)}};
  el('agentShopButton')?.addEventListener('click',()=>setTimeout(()=>updateCheckoutWalletFields(),100));
  if(typeof customerPageMap!=='undefined')customerPageMap.wallet='walletPage';
 })();
