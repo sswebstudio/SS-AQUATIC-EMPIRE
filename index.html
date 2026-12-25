@@ -216,7 +216,7 @@ header{background:#061a2df2;border-bottom-color:#8bcdf52b}
 .status.accepted{background:#174d68;color:#b9eaff}
 
 /* ADMIN OCEAN BLUE THEME */
-#adminScreen{background:linear-gradient(180deg,rgba(2,12,22,.72),rgba(2,12,22,.86)),url('/SS-AQUATIC-EMPIRE/admin-aquatic-background.png') center center/cover fixed;background-color:#031521;min-height:calc(100vh - 72px)}
+#adminScreen{background:linear-gradient(180deg,rgba(2,12,22,.72),rgba(2,12,22,.86)),url('ss-aquatic-admin-wallpaper.jpg') center center/cover fixed;background-color:#031521;min-height:calc(100vh - 72px)}
 @media(max-width:850px){#adminScreen{background-attachment:scroll;background-position:center top}}
 #adminScreen>.wrap>.adminhead{border-color:#8bcdf53b;background:linear-gradient(115deg,#103a59ed,#0b2b45ed 62%,#174b70);box-shadow:0 20px 55px #0005}
 #adminScreen>.wrap>.adminhead:after{border-color:#a9e3ff24;box-shadow:0 0 0 22px #a9e3ff0a,0 0 0 48px #a9e3ff07}
@@ -1368,7 +1368,7 @@ header .logo{flex:0 0 auto}
 #adminScreen .stats,#adminScreen .salegrid,#adminScreen #adminKpiGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
 #adminScreen .stat{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;min-height:100px;padding:16px;border:1px solid #27618d;border-radius:13px;background:linear-gradient(145deg,#123456,#0b2039);color:#a9c4df;box-shadow:0 8px 20px #0002;overflow-wrap:anywhere}
 #adminScreen .stat b{font-size:clamp(1.15rem,1.8vw,1.55rem);line-height:1.15;color:#fff;overflow-wrap:anywhere}
-#adminScreen .admin-hero{position:relative;isolation:isolate;min-height:150px;margin:0 0 14px;padding:22px 24px;border:1px solid #27618d;border-radius:16px;background:linear-gradient(105deg,#0c2b4bdf,#071b31e8),url('admin-aquatic-background.png') center 42%/cover;overflow:hidden}
+#adminScreen .admin-hero{position:relative;isolation:isolate;min-height:150px;margin:0 0 14px;padding:22px 24px;border:1px solid #27618d;border-radius:16px;background:linear-gradient(105deg,#0c2b4bdf,#071b31e8),url('ss-aquatic-admin-wallpaper.jpg') center 42%/cover;overflow:hidden}
 #adminScreen .admin-hero h2{font-size:clamp(1.55rem,2.6vw,2.25rem);color:#f4ca69}
 #adminScreen .admin-hero p{color:#c2d5e8}
 #adminScreen .panel{padding:18px}
@@ -3375,6 +3375,24 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
   #adminScreen #dashPane .salegrid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
   #adminScreen .adminpane .orderactions { grid-template-columns:minmax(0,1fr) !important; }
   #adminScreen .adminpane > .admin-pagebar { padding:10px !important; }
+}
+
+/* Final admin wallpaper override: keep the uploaded image visible above earlier theme rules. */
+#adminScreen{
+  background-image:linear-gradient(180deg,rgba(2,12,22,.48),rgba(2,12,22,.68)),url('ss-aquatic-admin-wallpaper.jpg')!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+  background-color:#031521!important;
+}
+#adminScreen .admin-hero{
+  background-image:linear-gradient(105deg,rgba(12,43,75,.58),rgba(7,27,49,.66)),url('ss-aquatic-admin-wallpaper.jpg')!important;
+  background-position:center 42%!important;
+  background-size:cover!important;
+}
+@media(max-width:850px){
+  #adminScreen{background-attachment:scroll!important;background-position:center top!important}
 }
 </style></head><body><main class="sheet"><header class="top"><div class="brand">SS Aquatic Empire</div><h1>Weekly Financial Statement</h1><p>Management accounts · Malaysian Ringgit (MYR)</p><div class="topmeta"><span>STATEMENT PERIOD&nbsp; <strong>${dateLabel}</strong></span><span>REFERENCE&nbsp; <strong>${weekLabel}</strong></span></div></header>
   <section class="content"><p class="eyebrow">Financial overview</p><div class="summary"><div class="metric"><span>Total paid income</span><strong>${moneyA(income)}</strong></div><div class="metric"><span>Total recorded expenses</span><strong>${moneyA(expenses)}</strong></div><div class="metric primary"><span>Net operating balance</span><strong>${moneyA(net)}</strong></div></div>
