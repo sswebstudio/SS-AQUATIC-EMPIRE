@@ -3394,6 +3394,151 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
 @media(max-width:850px){
   #adminScreen{background-attachment:scroll!important;background-position:center top!important}
 }
+
+/* Mobile admin redesign: compact horizontal section bar, full-width workspace */
+@media (max-width: 760px) {
+  html body #adminScreen { width:100%; min-width:0; overflow-x:hidden; }
+  html body #adminScreen > .wrap,
+  html body #adminScreen.admin-section-open > .wrap,
+  html body #adminScreen:not(.admin-section-open) > .wrap {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    gap:12px !important;
+    margin:0 !important;
+    padding:12px 12px 38px !important;
+  }
+  html body #adminScreen > .wrap > .adminhead { display:none !important; }
+  html body #adminScreen .admin-workspace {
+    display:block !important;
+    position:relative !important;
+    inset:auto !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    height:auto !important;
+    max-height:none !important;
+    overflow:visible !important;
+    margin:0 !important;
+    padding:10px !important;
+    border:1px solid #36a9d455 !important;
+    border-radius:15px !important;
+    background:linear-gradient(145deg,#082c43f5,#041c31f5) !important;
+  }
+  html body #adminScreen .admin-tools { display:none !important; }
+  html body #adminScreen .admintabs {
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:7px !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+    padding:0 0 4px !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+  }
+  html body #adminScreen .admin-nav-group,
+  html body #adminScreen .admin-nav-items { display:contents !important; }
+  html body #adminScreen .admin-nav-title { display:none !important; }
+  html body #adminScreen .admintabs .admin-nav-items button,
+  html body #adminScreen .admintabs button {
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:7px !important;
+    width:auto !important;
+    min-width:max-content !important;
+    max-width:none !important;
+    min-height:42px !important;
+    padding:10px 13px !important;
+    border:1px solid #3a8bb566 !important;
+    border-radius:11px !important;
+    background:#0a2942 !important;
+    color:#dceeff !important;
+    font-size:13px !important;
+    line-height:1.15 !important;
+    text-align:center !important;
+    white-space:nowrap !important;
+    overflow:visible !important;
+    overflow-wrap:normal !important;
+  }
+  html body #adminScreen .admintabs button.active {
+    background:linear-gradient(135deg,#e6bd53,#c9952e) !important;
+    border-color:#f4d77b !important;
+    color:#14263a !important;
+    font-weight:900 !important;
+  }
+  html body #adminScreen .adminpane,
+  html body #adminScreen .adminpane.active {
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    margin:0 !important;
+    grid-column:auto !important;
+    grid-row:auto !important;
+  }
+  html body #adminScreen .adminpane > .panel,
+  html body #adminScreen .adminpane.panel {
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    padding:15px !important;
+    border-radius:15px !important;
+  }
+  html body #adminScreen #dashPane .admin-hero {
+    min-height:190px !important;
+    padding:23px 17px !important;
+    background-position:center !important;
+    border-radius:16px !important;
+  }
+  html body #adminScreen #dashPane .admin-hero h2 {
+    font-size:clamp(1.5rem,7vw,2.1rem) !important;
+    overflow-wrap:normal !important;
+  }
+  html body #adminScreen #dashPane > .stats,
+  html body #adminScreen #dashPane .salegrid,
+  html body #adminScreen .adminpane .stats,
+  html body #adminScreen .adminpane .salegrid {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+  }
+  html body #adminScreen .adminpane .formgrid,
+  html body #adminScreen .adminpane .checkoutgrid {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  html body #adminScreen .adminpane table { min-width:620px !important; }
+  html body #adminScreen .adminpane .tablewrap {
+    max-width:100% !important;
+    overflow-x:auto !important;
+    -webkit-overflow-scrolling:touch;
+  }
+  html body #adminScreen .adminpane input,
+  html body #adminScreen .adminpane select,
+  html body #adminScreen .adminpane textarea {
+    max-width:100% !important;
+    min-width:0 !important;
+  }
+}
+@media (max-width: 390px) {
+  html body #adminScreen > .wrap,
+  html body #adminScreen.admin-section-open > .wrap { padding-left:9px !important; padding-right:9px !important; }
+  html body #adminScreen .adminpane > .panel,
+  html body #adminScreen .adminpane.panel { padding:12px !important; }
+}
+
 </style></head><body><main class="sheet"><header class="top"><div class="brand">SS Aquatic Empire</div><h1>Weekly Financial Statement</h1><p>Management accounts · Malaysian Ringgit (MYR)</p><div class="topmeta"><span>STATEMENT PERIOD&nbsp; <strong>${dateLabel}</strong></span><span>REFERENCE&nbsp; <strong>${weekLabel}</strong></span></div></header>
   <section class="content"><p class="eyebrow">Financial overview</p><div class="summary"><div class="metric"><span>Total paid income</span><strong>${moneyA(income)}</strong></div><div class="metric"><span>Total recorded expenses</span><strong>${moneyA(expenses)}</strong></div><div class="metric primary"><span>Net operating balance</span><strong>${moneyA(net)}</strong></div></div>
   <p class="eyebrow">Transaction details</p><h2>01 / Sales income</h2>${incomeRows?'<table><thead><tr><th>Date</th><th>Order reference</th><th>Customer</th><th>Payment method</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+incomeRows+'</tbody></table>':'<div class="empty">No paid sales were recorded during this statement period.</div>'}<h2>02 / Operating expenses</h2>${expenseRows?'<table><thead><tr><th>Date</th><th>Category</th><th>Description / Supplier</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+expenseRows+'</tbody></table>':'<div class="empty">No expenses were recorded during this statement period.</div>'}<div class="closing"><table><tbody><tr><td>Paid income</td><td class="amount">${moneyA(income)}</td></tr><tr><td>Less: expenses</td><td class="amount">− ${moneyA(expenses)}</td></tr><tr><td>NET BALANCE</td><td class="amount">${moneyA(net)}</td></tr></tbody></table></div>
