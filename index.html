@@ -2380,6 +2380,158 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
   .note{background:#f3f7fb;border-left:3px solid #6ca6d3;padding:11px 14px;color:var(--muted);font-size:10px;margin-top:22px}.footer{padding:16px 42px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#8193a3;font-size:9px;letter-spacing:.4px}
   @page{size:A4;margin:12mm}@media print{body{background:#fff}.sheet{max-width:none;margin:0;box-shadow:none}.top,.metric.primary,.metric,thead,.closing tr:last-child td,.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}.content{padding:24px 30px}.footer{padding:12px 30px}tr{break-inside:avoid}}@media(max-width:640px){.sheet{margin:0}.top,.content{padding:24px 20px}.footer{padding:14px 20px}.summary{grid-template-columns:1fr}.topmeta{flex-direction:column;gap:5px}table{font-size:10px}td,th{padding:8px 5px}}
   
+
+
+/* SS AQUATIC EMPIRE — PROFESSIONAL ADMIN DASHBOARD LAYOUT */
+#adminScreen:not(.admin-section-open)>.wrap{
+  display:grid!important;
+  grid-template-columns:248px minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+  max-width:1680px;
+  min-height:calc(100vh - 72px);
+  padding:26px 26px 54px;
+}
+#adminScreen:not(.admin-section-open) .admin-workspace{
+  grid-column:1;grid-row:1;
+  width:100%;max-width:none;
+  position:sticky;top:92px;
+  height:calc(100vh - 116px);
+  overflow-y:auto;
+  margin:0;padding:15px;
+  border:1px solid #168dd866;
+  border-radius:20px;
+  background:linear-gradient(180deg,rgba(3,20,39,.97),rgba(4,30,53,.96));
+  box-shadow:0 16px 44px #0005,inset 0 1px #ffffff12;
+  scrollbar-width:thin;scrollbar-color:#167db4 transparent;
+}
+#adminScreen:not(.admin-section-open) .admin-tools{display:none!important}
+#adminScreen:not(.admin-section-open) .admintabs{
+  display:flex!important;flex-direction:column;gap:12px;
+  width:100%;margin:0;padding:0;border:0;background:transparent;
+}
+#adminScreen:not(.admin-section-open) .admin-nav-group{
+  padding:11px 9px;border:1px solid #4bb9ed25;border-radius:14px;
+  background:linear-gradient(145deg,#082443aa,#061b34aa);
+}
+#adminScreen:not(.admin-section-open) .admin-nav-title{
+  color:#6fcdf5;font-size:.65rem;letter-spacing:1.6px;margin:0 0 9px 7px;
+}
+#adminScreen:not(.admin-section-open) .admin-nav-items{display:grid;grid-template-columns:1fr;gap:5px}
+#adminScreen:not(.admin-section-open) .admintabs .admin-nav-items button{
+  min-height:42px;padding:10px 11px;border:1px solid transparent;border-radius:10px;
+  color:#d5e9fb;background:transparent;font-size:.82rem;font-weight:700;
+}
+#adminScreen:not(.admin-section-open) .admintabs .admin-nav-items button:hover{
+  background:#0c4774aa;border-color:#31baff55;color:#fff;transform:translateX(2px);
+}
+#adminScreen:not(.admin-section-open) .admintabs .admin-nav-items button.active{
+  color:#08182b;background:linear-gradient(105deg,#ffe27c,#c28b2c);
+  border-color:#ffe7a4;box-shadow:0 0 18px #e9b94355,inset 0 1px #fff8;
+}
+#adminScreen:not(.admin-section-open) #dashPane{
+  display:block!important;grid-column:2;grid-row:1;min-width:0;margin:0;
+}
+#adminScreen:not(.admin-section-open) .adminpane:not(#dashPane){display:none!important}
+#adminScreen #dashPane .admin-hero{
+  position:relative;overflow:hidden;text-align:left;
+  min-height:205px;padding:30px 34px;margin:0 0 18px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  border:1px solid #35baff66;border-radius:20px;
+  background:
+    radial-gradient(ellipse at 82% 18%,#087fc866 0,transparent 35%),
+    radial-gradient(ellipse at 96% 100%,#d99b2b33 0,transparent 32%),
+    linear-gradient(112deg,#061b35f5,#07345af0 58%,#061a32f5);
+  box-shadow:0 14px 38px #0004,inset 0 1px #ffffff18;
+}
+#adminScreen #dashPane .admin-hero:after{
+  content:"";position:absolute;right:-28px;top:-95px;width:300px;height:300px;
+  border:1px solid #70d7ff44;border-radius:50%;
+  box-shadow:0 0 0 24px #70d7ff0c,0 0 0 50px #70d7ff09,0 0 70px #139de633;
+  pointer-events:none;
+}
+#adminScreen #dashPane .admin-hero .eyebrow{color:#78d9ff;letter-spacing:2.2px}
+#adminScreen #dashPane .admin-hero h2{
+  margin:10px 0 5px;color:#ffdf79;font-family:Georgia,serif;
+  font-size:clamp(2rem,3.4vw,3.1rem);letter-spacing:.2px;
+  text-shadow:0 3px 18px #0008;
+}
+#adminScreen #dashPane .admin-hero .hero-rule{
+  width:min(430px,70%);height:3px;margin:5px 0 8px;
+  background:linear-gradient(90deg,#ffe18a,#d89b2f,transparent);
+}
+#adminScreen #dashPane .admin-hero p{margin:0;color:#d8eafb;font-size:.95rem}
+#adminScreen #dashPane>.stats{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px;
+}
+#adminScreen #dashPane .stat{
+  min-height:112px;padding:19px 20px;
+  border:1px solid #239fe477;border-radius:16px;
+  background:linear-gradient(145deg,#082b50f2,#061b35f5);
+  box-shadow:0 9px 28px #0004,inset 0 1px #ffffff12;
+  color:#b7d5ee;font-size:.82rem;font-weight:700;
+}
+#adminScreen #dashPane .stat b{
+  display:block;margin:0 0 7px;color:#fff;font-size:1.85rem;
+  letter-spacing:-.6px;text-shadow:0 0 18px #35baff44;
+}
+#adminScreen #dashPane>.panel{
+  padding:21px 23px;border:1px solid #168dd866;border-radius:17px;
+  background:linear-gradient(145deg,#08294aee,#061a34f5);
+  box-shadow:0 12px 32px #0004;
+}
+#adminScreen #dashPane>.panel .adminhead{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0;margin:0 0 12px;background:transparent;border:0;box-shadow:none;
+}
+#adminScreen #dashPane>.panel h2,
+#adminScreen #dashPane>.panel h3{color:#f4f8ff}
+#adminScreen #dashPane .salegrid{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 0!important;
+}
+#adminScreen #dashPane #adminKpiGrid .stat{min-height:100px}
+#adminScreen #dashPane>.panel[style*="margin-top"]{margin-top:17px!important}
+#adminScreen .adminpane .panel,
+#adminScreen .adminpane .ordercard,
+#adminScreen .adminpane .invrow{
+  border-color:#168dd866;box-shadow:0 10px 28px #0003,inset 0 1px #ffffff0b;
+}
+#adminScreen .adminpane .btn{font-weight:800;transition:transform .18s,filter .18s}
+#adminScreen .adminpane .btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+#adminScreen .adminpane input:focus,
+#adminScreen .adminpane select:focus,
+#adminScreen .adminpane textarea:focus{
+  border-color:#35baff;box-shadow:0 0 0 3px #35baff22;outline:none;
+}
+@media(max-width:1050px){
+  #adminScreen:not(.admin-section-open)>.wrap{grid-template-columns:218px minmax(0,1fr);gap:15px;padding:20px 16px 44px}
+  #adminScreen:not(.admin-section-open) .admin-workspace{padding:11px}
+  #adminScreen #dashPane>.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #adminScreen:not(.admin-section-open)>.wrap{display:flex!important;flex-direction:column;gap:15px;padding:16px 12px 40px}
+  #adminScreen:not(.admin-section-open) .admin-workspace{
+    position:static;height:auto;max-height:none;overflow:visible;width:100%;padding:11px;
+  }
+  #adminScreen:not(.admin-section-open) .admintabs{display:grid!important;grid-template-columns:1fr 1fr;gap:9px}
+  #adminScreen:not(.admin-section-open) .admin-nav-group{padding:9px 7px}
+  #adminScreen:not(.admin-section-open) .admin-nav-items{grid-template-columns:1fr 1fr}
+  #adminScreen:not(.admin-section-open) .admintabs .admin-nav-items button{min-height:40px;padding:8px 7px;font-size:.74rem;gap:6px}
+  #adminScreen:not(.admin-section-open) #dashPane{width:100%}
+  #adminScreen #dashPane .admin-hero{min-height:170px;padding:23px 19px}
+  #adminScreen #dashPane>.stats,#adminScreen #dashPane .salegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #adminScreen #dashPane>.panel{padding:16px}
+}
+@media(max-width:420px){
+  #adminScreen:not(.admin-section-open) .admintabs{grid-template-columns:1fr}
+  #adminScreen:not(.admin-section-open) .admin-nav-items{grid-template-columns:1fr 1fr}
+  #adminScreen #dashPane>.stats,#adminScreen #dashPane .salegrid{grid-template-columns:1fr 1fr;gap:8px}
+  #adminScreen #dashPane .stat{padding:13px;min-height:88px}
+  #adminScreen #dashPane .stat b{font-size:1.35rem}
+  #adminScreen #dashPane>.panel .adminhead{align-items:flex-start;flex-direction:column}
+}
+
 </style></head><body><main class="sheet"><header class="top"><div class="brand">SS Aquatic Empire</div><h1>Weekly Financial Statement</h1><p>Management accounts · Malaysian Ringgit (MYR)</p><div class="topmeta"><span>STATEMENT PERIOD&nbsp; <strong>${dateLabel}</strong></span><span>REFERENCE&nbsp; <strong>${weekLabel}</strong></span></div></header>
   <section class="content"><p class="eyebrow">Financial overview</p><div class="summary"><div class="metric"><span>Total paid income</span><strong>${moneyA(income)}</strong></div><div class="metric"><span>Total recorded expenses</span><strong>${moneyA(expenses)}</strong></div><div class="metric primary"><span>Net operating balance</span><strong>${moneyA(net)}</strong></div></div>
   <p class="eyebrow">Transaction details</p><h2>01 / Sales income</h2>${incomeRows?'<table><thead><tr><th>Date</th><th>Order reference</th><th>Customer</th><th>Payment method</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+incomeRows+'</tbody></table>':'<div class="empty">No paid sales were recorded during this statement period.</div>'}<h2>02 / Operating expenses</h2>${expenseRows?'<table><thead><tr><th>Date</th><th>Category</th><th>Description / Supplier</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+expenseRows+'</tbody></table>':'<div class="empty">No expenses were recorded during this statement period.</div>'}<div class="closing"><table><tbody><tr><td>Paid income</td><td class="amount">${moneyA(income)}</td></tr><tr><td>Less: expenses</td><td class="amount">− ${moneyA(expenses)}</td></tr><tr><td>NET BALANCE</td><td class="amount">${moneyA(net)}</td></tr></tbody></table></div>
