@@ -656,6 +656,61 @@ button, .btn, input, select, textarea { max-width: 100%; }
 body:has(#loginScreen:not(.hidden)) header .navright #storeSearchButton,
 body:has(#loginScreen:not(.hidden)) header .navright #storeCartButton,
 body:has(#loginScreen:not(.hidden)) header .navright #storeWalletButton{display:none!important}
+
+/* SS Aquatic Empire — premium admin control room */
+#adminScreen{min-height:100vh;background:radial-gradient(ellipse at 65% 0%,#073e65 0%,#03182c 48%,#020d1b 100%);color:#eef8ff}
+#adminScreen>.wrap{width:100%;max-width:none;margin:0;padding:94px 26px 46px 272px}
+#adminScreen .adminhead{position:fixed;z-index:120;top:0;left:250px;right:0;height:72px;padding:10px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(100deg,rgba(3,19,40,.97),rgba(4,49,79,.94));border-bottom:1px solid #28b9ff55;box-shadow:0 8px 28px #0005;backdrop-filter:blur(16px)}
+#adminScreen .adminhead .eyebrow{color:#8bdcff;font-size:.68rem;letter-spacing:2px;text-transform:uppercase}
+#adminScreen .adminhead h1{font-size:1.05rem!important;letter-spacing:.2px!important;margin:3px 0!important;color:#fff}
+#adminScreen .adminhead p{display:none}
+#adminScreen .adminhead #backToShop{min-height:40px;border:1px solid #55cfff88;background:linear-gradient(110deg,#0874b6,#07517e);color:white;border-radius:10px}
+#adminScreen .admin-workspace{position:fixed;z-index:130;top:0;bottom:0;left:0;width:250px;margin:0;padding:17px 12px 22px;border:0;border-right:1px solid #20aaff66;border-radius:0;background:linear-gradient(180deg,rgba(2,17,38,.99),rgba(2,27,51,.98));box-shadow:12px 0 35px #0004;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#1686bd #04172b}
+#adminScreen .admin-workspace:before{content:"♛  SS AQUATIC EMPIRE";display:block;padding:12px 8px 18px;margin-bottom:12px;border-bottom:1px solid #36baff44;color:#f6d36f;font-family:Georgia,serif;font-size:19px;letter-spacing:.6px;text-align:center;text-shadow:0 0 18px #e8b94366}
+#adminScreen .admin-tools{display:none}
+#adminScreen .admintabs{display:flex;flex-direction:column;gap:13px;margin:0}
+#adminScreen .admin-nav-group{padding:0;border:0;background:transparent}
+#adminScreen .admin-nav-title{margin:0 0 6px 10px;color:#4fcaff;font-size:.62rem;letter-spacing:1.7px}
+#adminScreen .admin-nav-items{gap:4px}
+#adminScreen .admintabs .admin-nav-items button{min-height:43px;padding:9px 11px;border:1px solid transparent;border-radius:10px;color:#d8eafa;font-size:.83rem;font-weight:650}
+#adminScreen .admintabs .admin-nav-items button:hover{background:#0d4770aa;border-color:#31baff55;color:#fff}
+#adminScreen .admintabs .admin-nav-items button.active{background:linear-gradient(105deg,#f8d66f,#bd8425);border-color:#ffe6a0;color:#07182a;box-shadow:0 0 18px #e9b94355}
+#adminScreen .admin-nav-items button span{line-height:1.25}
+#adminScreen .adminpane{max-width:1600px;margin:0 auto 24px;scroll-margin-top:88px}
+#adminScreen .adminpane.active{animation:adminPanelIn .22s ease-out}
+@keyframes adminPanelIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+#adminScreen .panel,#adminScreen .adminpane>.panel{background:linear-gradient(145deg,rgba(7,39,69,.96),rgba(3,23,45,.97));border:1px solid #168dd866;border-radius:17px;box-shadow:0 12px 30px #0003,inset 0 1px #ffffff0c}
+#adminScreen .stat{position:relative;overflow:hidden;min-height:100px;padding:18px 19px;background:linear-gradient(145deg,#092e50,#061b35);border:1px solid #168fd977;border-radius:15px;color:#a9c9e3;box-shadow:0 8px 24px #0003}
+#adminScreen .stat b{font-size:1.55rem;color:#fff}
+#adminScreen .stats,#adminScreen .salegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}
+#adminScreen #adminKpiGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#adminScreen .adminpane h2,#adminScreen .adminpane h3{color:#f4f8ff}
+#adminScreen .muted{color:#a9c4dc}
+#adminScreen .adminpane input,#adminScreen .adminpane select,#adminScreen .adminpane textarea{background:#061d35;border:1px solid #286087;color:#eef8ff;border-radius:9px}
+#adminScreen .adminpane input:focus,#adminScreen .adminpane select:focus,#adminScreen .adminpane textarea:focus{outline:2px solid #1ba9ee55;border-color:#32bfff}
+#adminScreen .btn{background:linear-gradient(110deg,#078ed0,#0864a5);border:1px solid #47c7ff88;color:#fff;border-radius:10px}
+#adminScreen .btn.alt{background:#0b2b49;border:1px solid #367ba8;color:#dff5ff}
+#adminScreen .adminpane table{width:100%;border-collapse:collapse}
+#adminScreen .adminpane th{background:#0a3558;color:#dff4ff}
+#adminScreen .adminpane td,#adminScreen .adminpane th{border-color:#ffffff18}
+#adminScreen #dashPane .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#adminScreen #dashPane .stats .stat{display:flex;flex-direction:column;justify-content:center;gap:6px}
+#adminScreen #dashPane .stats .stat b{font-size:1.8rem;color:#ffda70}
+#adminScreen #dashPane .panel{padding:20px}
+#adminScreen #dashPane .adminhead{position:static;height:auto;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}
+#adminScreen #dashPane .adminhead h2{font-size:1.25rem}
+#adminScreen #dashPane #adminRecentOrders{overflow-x:auto}
+#adminScreen .adminpane .empty{padding:22px;border:1px dashed #367ba8;border-radius:12px;color:#a9c4dc}
+#adminScreen .admin-hero{position:relative;isolation:isolate;overflow:hidden;min-height:205px;margin:0 0 18px;padding:28px 32px;border:1px solid #159eea88;border-radius:18px;background:linear-gradient(90deg,rgba(2,17,38,.97) 0%,rgba(3,33,60,.82) 47%,rgba(2,24,44,.16) 100%),url("https://images.pexels.com/photos/36982252/pexels-photo-36982252/free-photo-of-vibrant-red-arowana-fish-swimming-underwater.jpeg?auto=compress&dpr=1&h=750&w=1260") center 43%/cover;box-shadow:0 14px 38px #0005}
+#adminScreen .admin-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#03182c88,transparent 65%)}
+#adminScreen .admin-hero .eyebrow{color:#76d8ff;font-size:.68rem;font-weight:900;letter-spacing:2.3px}
+#adminScreen .admin-hero h2{max-width:650px;margin:10px 0 6px;color:#ffdc78;font-family:Georgia,serif;font-size:clamp(1.9rem,4vw,3.25rem);line-height:1.05;text-shadow:0 3px 15px #000}
+#adminScreen .admin-hero p{max-width:600px;margin:0;color:#e4f4ff;font-size:.95rem}
+#adminScreen .admin-hero .hero-rule{width:220px;height:3px;margin:12px 0;background:linear-gradient(90deg,#ffdb70,transparent);border-radius:4px}
+#adminScreen .adminpane .salegrid .stat{min-width:0}
+@media(max-width:1050px){#adminScreen>.wrap{padding-left:235px;padding-right:18px}#adminScreen .admin-workspace{width:215px}#adminScreen .adminhead{left:215px}#adminScreen .stats,#adminScreen .salegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#adminScreen>.wrap{padding:145px 12px 28px;margin:0}#adminScreen .admin-workspace{top:0;bottom:auto;width:100%;height:66px;padding:5px 8px;border-right:0;border-bottom:1px solid #20aaff66;overflow-x:auto;overflow-y:hidden}#adminScreen .admin-workspace:before{display:none}#adminScreen .admintabs{flex-direction:row;gap:8px;width:max-content;min-width:100%}#adminScreen .admin-nav-group{display:flex;align-items:center;gap:5px}#adminScreen .admin-nav-title{display:none}#adminScreen .admin-nav-items{display:flex;gap:5px}#adminScreen .admintabs .admin-nav-items button{width:auto;min-height:42px;white-space:nowrap;padding:8px 11px;font-size:.76rem}#adminScreen .adminhead{top:66px;left:0;right:0;height:64px;padding:8px 12px}#adminScreen .adminhead h1{font-size:.95rem!important}#adminScreen .adminhead #backToShop{font-size:.75rem;padding:8px 10px}#adminScreen .admin-hero{min-height:175px;padding:20px 17px;background-position:58% center}#adminScreen .admin-hero h2{font-size:1.8rem;max-width:80%}#adminScreen .admin-hero p{max-width:78%;font-size:.82rem}#adminScreen #dashPane .stats,#adminScreen #adminKpiGrid,#adminScreen .stats,#adminScreen .salegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#adminScreen .stat{padding:13px;min-height:84px}#adminScreen .stat b{font-size:1.25rem}#adminScreen #dashPane .panel{padding:14px}#adminScreen .formgrid{grid-template-columns:1fr}#adminScreen .adminpane{min-width:0;overflow-x:auto}}
+@media(max-width:390px){#adminScreen>.wrap{padding-left:9px;padding-right:9px}#adminScreen .admin-hero h2{font-size:1.5rem}#adminScreen .admin-hero p{max-width:100%}#adminScreen #dashPane .stats,#adminScreen #adminKpiGrid{grid-template-columns:1fr 1fr}}
 </style><style id="ss-aquatic-customer-background">
 /* Customer-facing 4K aquatic background — Admin remains independent */
 #customerScreen{
@@ -1122,7 +1177,7 @@ header .logo{flex:0 0 auto}
 <div class="admin-nav-group"><div class="admin-nav-title">Store & content</div><div class="admin-nav-items"><button data-pane="productsPane" data-label="Products">♧ <span>Products</span></button><button data-pane="homepageStatsPane" data-label="Homepage Stats">▥ <span>Homepage Stats</span></button><button data-pane="paymentsPane" data-label="Payment methods">▣ <span>Payment methods</span></button><button data-pane="promoPane" data-label="Promo codes">％ <span>Promo codes</span></button><button data-pane="galleryPane" data-label="Customer Gallery">▧ <span>Customer Gallery</span></button><button data-pane="competitionAdminPane" data-label="Competitions">🏆 <span>Competitions</span></button></div></div>
 <div class="admin-nav-group"><div class="admin-nav-title">Agents & rewards</div><div class="admin-nav-items"><button data-pane="agentsPane" data-label="Reseller Agents">♧ <span>Reseller Agents</span></button><button data-pane="loyaltyPane" data-label="Loyalty Rewards">✧ <span>Loyalty Rewards</span></button><button data-pane="walletPane" data-label="Wallet Management">◉ <span>Wallet Management</span></button><button data-pane="netflixRewardsPane" data-label="Netflix Rewards">🎁 <span>Netflix Rewards</span></button></div></div>
 </nav></div>
-<section id="dashPane" class="adminpane active"><div class="stats"><div class="stat"><b id="listingCount">0</b>Products listed</div><div class="stat"><b id="stockCount">0</b>Fish in stock</div><div class="stat"><b id="orderCount">0</b>Orders to review</div></div><div class="panel"><div class="adminhead"><h2 style="margin:0">Store overview</h2><button class="btn alt" id="refreshAdminDashboard" type="button">↻ Refresh dashboard</button></div><p class="muted">Use the tabs above to open each part of your store. Keep this admin page open to receive live in-dashboard order and receipt alerts.</p><button class="btn alt" id="enableNotifications" type="button">Enable browser notifications</button><span class="muted" id="notificationPermission" style="margin-left:10px"></span></div><div id="adminKpiGrid" class="salegrid" style="margin-top:18px"><div class="stat"><b id="dashRevenue">RM 0.00</b>Paid revenue</div><div class="stat"><b id="dashAwaiting">0</b>Awaiting payment</div><div class="stat"><b id="dashLowStock">0</b>Low / out of stock</div></div><div class="panel" style="margin-top:18px"><h2>Recent activity</h2><div id="adminRecentOrders"><p class="muted">Loading…</p></div></div></section>
+<section id="dashPane" class="adminpane active"><div class="admin-hero"><div class="eyebrow">SS AQUATIC EMPIRE · ADMIN CONTROL ROOM</div><h2>SS Aquatic Empire</h2><div class="hero-rule"></div><p>Manage your store · Track performance · Grow your business</p></div><div class="stats"><div class="stat"><b id="listingCount">0</b>Products listed</div><div class="stat"><b id="stockCount">0</b>Fish in stock</div><div class="stat"><b id="orderCount">0</b>Orders to review</div></div><div class="panel"><div class="adminhead"><h2 style="margin:0">Store overview</h2><button class="btn alt" id="refreshAdminDashboard" type="button">↻ Refresh dashboard</button></div><p class="muted">Use the tabs above to open each part of your store. Keep this admin page open to receive live in-dashboard order and receipt alerts.</p><button class="btn alt" id="enableNotifications" type="button">Enable browser notifications</button><span class="muted" id="notificationPermission" style="margin-left:10px"></span></div><div id="adminKpiGrid" class="salegrid" style="margin-top:18px"><div class="stat"><b id="dashRevenue">RM 0.00</b>Paid revenue</div><div class="stat"><b id="dashAwaiting">0</b>Awaiting payment</div><div class="stat"><b id="dashLowStock">0</b>Low / out of stock</div></div><div class="panel" style="margin-top:18px"><h2>Recent activity</h2><div id="adminRecentOrders"><p class="muted">Loading…</p></div></div></section>
 <section id="notifyPane" class="adminpane panel"><div class="adminhead"><div><h2 style="margin:0">Notifications</h2><p class="muted">New orders and payment receipts appear here while the admin page is open.</p></div><button class="btn alt" id="clearNotifications" type="button">Clear alerts</button></div><div id="notificationsList"><div class="empty">No new notifications.</div></div></section>
 <section id="salesPane" class="adminpane"><div class="salegrid"><div class="stat"><b id="salesRevenue">RM 0.00</b>Paid sales</div><div class="stat"><b id="salesOrders">0</b>Total orders</div><div class="stat"><b id="salesPending">0</b>Pending orders</div></div><div class="panel" style="margin-top:18px"><h2>Sales summary</h2><p class="muted">Paid sales are calculated only from orders manually marked as paid by the admin.</p><div id="salesSummary"></div><div id="salesAnalytics" style="margin-top:18px"></div></div></section>
 <section id="accountingPane" class="adminpane">
