@@ -3608,5 +3608,34 @@ html body #adminScreen .admin-hero{
   html body #adminScreen.admin-section-open .adminpane.active { width:100%!important; min-width:0!important; }
   html body #adminScreen .adminhead, html body #adminScreen .panel { min-width:0!important; max-width:100%!important; }
 }
+
+/* Selected admin workspace: full-width page, no leftover sidebar grid */
+#adminScreen.admin-section-open>.wrap{display:block!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;width:100%!important;max-width:1440px!important;min-width:0!important;margin:0 auto!important;padding:clamp(12px,3vw,30px)!important;box-sizing:border-box!important}
+#adminScreen.admin-section-open .admin-workspace{display:none!important}
+#adminScreen.admin-section-open .adminpane:not(.active){display:none!important}
+#adminScreen.admin-section-open .adminpane.active{display:block!important;position:relative!important;grid-column:1!important;grid-row:auto!important;float:none!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
+#adminScreen.admin-section-open .adminpane.active>*{max-width:100%;min-width:0;box-sizing:border-box}
+#adminScreen.admin-section-open .adminpane .panel,#adminScreen.admin-section-open .adminpane.panel,#adminScreen.admin-section-open .adminpane .ordercard,#adminScreen.admin-section-open .adminpane .invrow{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#adminScreen.admin-section-open .adminpane .formgrid,#adminScreen.admin-section-open .adminpane .fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#adminScreen.admin-section-open .adminpane input,#adminScreen.admin-section-open .adminpane select,#adminScreen.admin-section-open .adminpane textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#adminScreen.admin-section-open .adminpane button{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#adminScreen.admin-section-open .adminpane .tablewrap,#adminScreen.admin-section-open .adminpane .table-responsive{width:100%;max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+#adminScreen.admin-section-open .adminpane table{max-width:100%;min-width:640px}
+#adminScreen.admin-section-open .admin-pagebar{width:100%;max-width:100%;box-sizing:border-box}
+#adminScreen.admin-section-open .adminpane .stats,#adminScreen.admin-section-open .adminpane .salegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+@media(max-width:760px){
+ #adminScreen.admin-section-open>.wrap{padding:10px!important}
+ #adminScreen.admin-section-open .adminpane .formgrid,#adminScreen.admin-section-open .adminpane .fieldgrid{grid-template-columns:minmax(0,1fr)!important}
+ #adminScreen.admin-section-open .adminpane .stats,#adminScreen.admin-section-open .adminpane .salegrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #adminScreen.admin-section-open .adminpane .panel,#adminScreen.admin-section-open .adminpane.panel{padding:12px!important;border-radius:14px!important}
+ #adminScreen.admin-section-open .adminpane .ordercard{padding:12px!important}
+ #adminScreen.admin-section-open .admin-pagebar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;padding:12px!important}
+ #adminScreen.admin-section-open .admin-pagebar .admin-back-button{width:100%!important}
+ #adminScreen.admin-section-open .adminpane .orderactions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #adminScreen.admin-section-open .adminpane .orderactions>*{width:100%!important;min-width:0!important}
+}
+@media(max-width:380px){
+ #adminScreen.admin-section-open .adminpane .stats,#adminScreen.admin-section-open .adminpane .salegrid,#adminScreen.admin-section-open .adminpane .orderactions{grid-template-columns:minmax(0,1fr)!important}
+}
 </style>
 </body></html>
