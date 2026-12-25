@@ -3403,4 +3403,19 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
  window.loadAccountingStatement=loadAccountingStatement;
 })();
 </script>
+<style id="admin-wallpaper-final-override">
+/* Definitive wallpaper layer for the admin portal */
+html body #adminScreen,
+html body #adminScreen.admin-section-open,
+html body #adminScreen:not(.hidden){
+  background:linear-gradient(180deg,rgba(2,12,22,.30),rgba(2,12,22,.48)),url('https://sswebstudio.github.io/SS-AQUATIC-EMPIRE/ss-aquatic-admin-wallpaper.jpg') center center / cover no-repeat fixed!important;
+  background-color:#031521!important;
+}
+html body #adminScreen .admin-hero{
+  background:linear-gradient(105deg,rgba(12,43,75,.45),rgba(7,27,49,.52)),url('https://sswebstudio.github.io/SS-AQUATIC-EMPIRE/ss-aquatic-admin-wallpaper.jpg') center 42% / cover no-repeat!important;
+}
+@media(max-width:850px){
+  html body #adminScreen,html body #adminScreen.admin-section-open,html body #adminScreen:not(.hidden){background-attachment:scroll!important;background-position:center top!important}
+}
+</style>
 </body></html>
