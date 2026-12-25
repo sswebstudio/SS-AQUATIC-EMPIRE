@@ -2622,6 +2622,205 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
 
 /* Previous misplaced admin layout override removed. */
 
+
+
+/* SS Aquatic admin workspace layout correction — desktop sidebar + unobstructed content */
+@media (min-width: 901px) {
+  #adminScreen.admin-section-open > .wrap {
+    display: grid !important;
+    grid-template-columns: 258px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 22px !important;
+    width: 100% !important;
+    max-width: 1680px !important;
+    min-height: calc(100vh - 72px) !important;
+    margin: 0 auto !important;
+    padding: 24px clamp(18px, 2.2vw, 36px) 56px !important;
+  }
+  #adminScreen.admin-section-open > .wrap > .adminhead {
+    display: none !important;
+  }
+  #adminScreen.admin-section-open .admin-workspace {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 / span 20 !important;
+    position: sticky !important;
+    top: 18px !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    max-height: calc(100vh - 36px) !important;
+    overflow-y: auto !important;
+    margin: 0 !important;
+    padding: 14px !important;
+    border-radius: 18px !important;
+    background: linear-gradient(180deg,#082c43 0%,#041c31 100%) !important;
+    border: 1px solid #36a9d455 !important;
+    box-shadow: 0 16px 44px #0005 !important;
+  }
+  #adminScreen.admin-section-open .admin-tools {
+    display: none !important;
+  }
+  #adminScreen.admin-section-open .admintabs {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  #adminScreen.admin-section-open .admin-nav-group {
+    min-width: 0 !important;
+    padding: 11px !important;
+    border: 1px solid #ffffff16 !important;
+    border-radius: 13px !important;
+    background: #ffffff06 !important;
+  }
+  #adminScreen.admin-section-open .admin-nav-items {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 5px !important;
+  }
+  #adminScreen.admin-section-open .admintabs .admin-nav-items button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    padding: 9px 10px !important;
+    justify-content: flex-start !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  #adminScreen.admin-section-open .adminpane,
+  #adminScreen.admin-section-open .adminpane.active {
+    grid-column: 2 !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  #adminScreen.admin-section-open .adminpane.active {
+    display: block !important;
+  }
+  #adminScreen.admin-section-open .adminpane > .panel,
+  #adminScreen.admin-section-open .adminpane.panel {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+@media (max-width: 900px) {
+  #adminScreen.admin-section-open > .wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 16px 14px 42px !important;
+    gap: 16px !important;
+  }
+  #adminScreen.admin-section-open .admin-workspace {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 12px !important;
+  }
+  #adminScreen.admin-section-open .admin-tools {
+    display: none !important;
+  }
+  #adminScreen.admin-section-open .admintabs {
+    position: static !important;
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    width: 100% !important;
+    gap: 9px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #adminScreen.admin-section-open .admin-nav-group {
+    min-width: 0 !important;
+    padding: 10px !important;
+  }
+  #adminScreen.admin-section-open .admin-nav-items {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 5px !important;
+  }
+  #adminScreen.admin-section-open .admintabs .admin-nav-items button {
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    padding: 8px !important;
+    font-size: .78rem !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  #adminScreen.admin-section-open .adminpane,
+  #adminScreen.admin-section-open .adminpane.active {
+    display: none;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  #adminScreen.admin-section-open .adminpane.active {
+    display: block !important;
+  }
+  #adminScreen.admin-section-open .adminpane > .panel,
+  #adminScreen.admin-section-open .adminpane.panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 16px !important;
+  }
+  #adminScreen.admin-section-open .adminpane > .admin-pagebar {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+@media (max-width: 520px) {
+  #adminScreen.admin-section-open > .wrap {
+    padding: 12px 10px 34px !important;
+  }
+  #adminScreen.admin-section-open .admintabs {
+    grid-template-columns: 1fr !important;
+  }
+  #adminScreen.admin-section-open .admin-nav-items {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+  #adminScreen.admin-section-open .adminpane > .panel,
+  #adminScreen.admin-section-open .adminpane.panel {
+    padding: 13px !important;
+    border-radius: 15px !important;
+  }
+  #adminScreen.admin-section-open .adminhead {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  #adminScreen.admin-section-open .adminpane .formgrid {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+  #adminScreen.admin-section-open .adminpane .admin-pagebar {
+    align-items: stretch !important;
+    flex-direction: column !important;
+  }
+  #adminScreen.admin-section-open .adminpane .admin-back-button {
+    width: 100% !important;
+  }
+}
+
 </style></head><body><main class="sheet"><header class="top"><div class="brand">SS Aquatic Empire</div><h1>Weekly Financial Statement</h1><p>Management accounts · Malaysian Ringgit (MYR)</p><div class="topmeta"><span>STATEMENT PERIOD&nbsp; <strong>${dateLabel}</strong></span><span>REFERENCE&nbsp; <strong>${weekLabel}</strong></span></div></header>
   <section class="content"><p class="eyebrow">Financial overview</p><div class="summary"><div class="metric"><span>Total paid income</span><strong>${moneyA(income)}</strong></div><div class="metric"><span>Total recorded expenses</span><strong>${moneyA(expenses)}</strong></div><div class="metric primary"><span>Net operating balance</span><strong>${moneyA(net)}</strong></div></div>
   <p class="eyebrow">Transaction details</p><h2>01 / Sales income</h2>${incomeRows?'<table><thead><tr><th>Date</th><th>Order reference</th><th>Customer</th><th>Payment method</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+incomeRows+'</tbody></table>':'<div class="empty">No paid sales were recorded during this statement period.</div>'}<h2>02 / Operating expenses</h2>${expenseRows?'<table><thead><tr><th>Date</th><th>Category</th><th>Description / Supplier</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+expenseRows+'</tbody></table>':'<div class="empty">No expenses were recorded during this statement period.</div>'}<div class="closing"><table><tbody><tr><td>Paid income</td><td class="amount">${moneyA(income)}</td></tr><tr><td>Less: expenses</td><td class="amount">− ${moneyA(expenses)}</td></tr><tr><td>NET BALANCE</td><td class="amount">${moneyA(net)}</td></tr></tbody></table></div>
