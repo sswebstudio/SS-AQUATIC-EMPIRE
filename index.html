@@ -929,6 +929,134 @@ body:has(#customerScreen:not(.hidden)) #storeNav{display:flex}
 header .logo .brand-crown{display:none!important}
 header .logo .header-brand-image{display:block;width:62px;height:62px;flex:0 0 62px;object-fit:contain;border-radius:10px;filter:drop-shadow(0 2px 8px #2ebeff38)}
 @media(max-width:760px){header .logo .header-brand-image{width:52px;height:52px;flex-basis:52px}}
+
+/* SS Aquatic Empire — final phone, tablet and desktop responsive polish */
+:root{scroll-padding-top:90px}
+body{min-width:320px}
+header{z-index:100}
+header .nav{width:100%;min-width:0}
+header .logo{flex:0 0 auto}
+#storeNav{min-width:0}
+.navright{flex:0 0 auto;min-width:0}
+#customerScreen .wrap,#adminScreen>.wrap,#agentScreen>.wrap{margin-left:auto;margin-right:auto}
+#customerScreen .premium-home-hero,#customerScreen .home-stats-section{width:100%;min-width:0}
+#customerScreen .premium-home-hero .hero-inner{min-width:0}
+#customerScreen .home-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#customerScreen .grid,#customerScreen .competition-grid,#customerScreen .directory-grid{align-items:stretch}
+#customerScreen .grid>* ,#customerScreen .competition-grid>* ,#customerScreen .directory-grid>*{min-width:0}
+#customerScreen img,#adminScreen img,#agentScreen img{max-width:100%;height:auto}
+#adminScreen .admin-workspace,#adminScreen .adminpane,#adminScreen .panel,#agentScreen .panel{min-width:0;max-width:100%}
+#adminScreen .admin-nav-group,#adminScreen .admin-nav-items{min-width:0}
+#adminScreen .admin-nav-items button{max-width:100%;white-space:normal}
+#adminScreen .admin-tools{min-width:0;gap:14px}
+#adminScreen .admin-search{min-width:0;max-width:100%}
+#adminScreen .admin-search input{min-width:0}
+#adminScreen .orderactions button,#adminScreen .orderactions .btn{white-space:normal}
+#adminScreen table,#agentScreen table{display:block;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#adminScreen th,#adminScreen td,#agentScreen th,#agentScreen td{white-space:nowrap}
+#loginScreen{width:100%;max-width:100%;min-width:0}
+#loginScreen .auth{max-width:465px}
+.modal,.modal-backdrop,[role=dialog]{box-sizing:border-box}
+@media(min-width:1200px){
+ #customerScreen .wrap{max-width:1500px;padding-left:clamp(28px,4vw,64px);padding-right:clamp(28px,4vw,64px)}
+ #adminScreen>.wrap{max-width:1540px;padding-left:32px;padding-right:32px}
+ #agentScreen>.wrap{max-width:1450px;padding-left:32px;padding-right:32px}
+ #customerScreen .premium-home-hero{min-height:610px}
+ #customerScreen .home-stats-section{max-width:1120px}
+ #adminScreen .stats,#adminScreen .salegrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:851px) and (max-width:1199px){
+ header .nav{gap:10px;padding-left:18px;padding-right:18px}
+ header .logo{min-width:155px;gap:8px;font-size:.92rem}
+ header .logo .header-brand-image{width:48px;height:48px;flex-basis:48px}
+ #storeNav{gap:1px}
+ #storeNav .store-nav-link{padding:8px 6px;font-size:.72rem}
+ #storeNav .store-nav-link span{display:inline}
+ .navright{gap:3px}
+ .store-icon-button{width:36px;height:36px}
+ #customerScreen .home-stats-section{margin-left:auto;margin-right:auto}
+}
+@media(max-width:850px){
+ header{height:auto;min-height:0}
+ header .nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px}
+ header .logo{min-width:0;max-width:calc(100% - 150px);font-size:.83rem;gap:7px}
+ header .logo .header-brand-image{width:44px;height:44px;flex-basis:44px}
+ header .logo .brand-name{line-height:1}
+ .navright{margin-left:auto;gap:2px}
+ #who{display:none!important}
+ #storeNav{order:3;flex:1 0 100%;width:100%;max-width:100%;margin:0;gap:5px;padding:5px 0 7px}
+ #storeNav .store-nav-link{min-height:42px;padding:8px 12px;font-size:.78rem}
+ .store-icon-button{width:38px;height:38px;min-width:38px}
+ #customerScreen .wrap{padding:16px 12px 42px}
+ #customerScreen .premium-home-hero{min-height:590px;padding:30px 22px 150px}
+ #customerScreen .premium-home-hero:before{right:-18%;width:118%;height:58%;background-position:58% center}
+ #customerScreen .home-stats-section{margin:-22px 0 28px;padding:16px 12px}
+ #customerScreen .home-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adminScreen>.wrap,#agentScreen>.wrap{padding-left:14px;padding-right:14px}
+ #adminScreen .admin-tools{grid-template-columns:minmax(0,1fr)}
+ #adminScreen .admin-search{width:100%}
+ #adminScreen .admintabs{max-width:100%;overscroll-behavior-x:contain}
+ #adminScreen .admin-nav-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adminScreen .admin-nav-items button{min-width:0;justify-content:flex-start}
+}
+@media(max-width:600px){
+ html{scroll-padding-top:120px}
+ header .nav{padding:7px 9px;gap:5px}
+ header .logo{font-size:.76rem;max-width:calc(100% - 142px)}
+ header .logo .header-brand-image{width:40px;height:40px;flex-basis:40px}
+ #storeNav{gap:5px;padding:4px 0 6px}
+ #storeNav .store-nav-link{min-height:40px;padding:8px 11px;font-size:.76rem}
+ .navright{gap:1px}
+ .store-icon-button{width:35px;height:35px;min-width:35px;padding:5px}
+ #navLogout{min-height:35px;padding:7px 9px;font-size:.75rem}
+ #customerScreen .wrap{padding:12px 10px 34px}
+ #customerScreen .premium-home-hero{min-height:550px;padding:25px 17px 140px;border-radius:17px}
+ #customerScreen .premium-home-hero h1{font-size:clamp(2.15rem,10vw,3.35rem);line-height:1.04;letter-spacing:-1.2px}
+ #customerScreen .premium-home-hero p{font-size:.91rem;line-height:1.6}
+ #customerScreen .premium-home-hero:before{right:-28%;width:138%;height:53%;opacity:.72;background-position:58% center}
+ #customerScreen .hero-actions{gap:9px}
+ #customerScreen .premium-home-hero .hero-shop-button,#customerScreen .premium-home-hero .hero-explore-button{flex:1 1 145px;justify-content:center;min-height:46px;padding:11px 12px;font-size:.82rem}
+ #customerScreen .premium-home-hero .hero-scroll-cue{display:none}
+ #customerScreen .home-stats-section{padding:14px 9px}
+ #customerScreen .home-stat-card{padding:10px 5px}
+ #customerScreen .home-stat-number{font-size:1.45rem}
+ #customerScreen .home-stat-label{font-size:.72rem}
+ #customerScreen .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #customerScreen .grid .fishphoto{height:170px}
+ #customerScreen .fishbody{padding:11px}
+ #customerScreen .sectionhead{align-items:stretch}
+ #customerScreen .sectionhead .btn,#customerScreen .sectionhead button{width:100%}
+ #adminScreen>.wrap,#agentScreen>.wrap{padding:12px 10px 32px}
+ #adminScreen .adminhead{align-items:flex-start;gap:10px;flex-wrap:wrap}
+ #adminScreen .adminhead>*{min-width:0}
+ #adminScreen .admin-workspace{padding:12px;margin-top:12px}
+ #adminScreen .admin-nav-items{grid-template-columns:minmax(0,1fr)}
+ #adminScreen .stats,#adminScreen .salegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adminScreen .stat{padding:10px}
+ #adminScreen .stat b{font-size:1.1rem;overflow-wrap:anywhere}
+ #adminScreen .panel,#agentScreen .panel{padding:12px}
+ #adminScreen .orderactions>*{flex:1 1 100%}
+ #adminScreen .field,#agentScreen .field{min-width:0}
+ #adminScreen table,#agentScreen table{font-size:.78rem}
+ #loginScreen{padding:16px 10px;min-height:calc(100dvh - 60px)}
+ #loginScreen .auth{width:100%;padding:20px 15px}
+ .modal{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;margin:10px auto}
+}
+@media(max-width:380px){
+ header .logo{font-size:.7rem;max-width:calc(100% - 132px)}
+ header .logo .header-brand-image{width:36px;height:36px;flex-basis:36px}
+ .store-icon-button{width:32px;height:32px;min-width:32px}
+ #storeNav .store-nav-link{padding:7px 9px;font-size:.72rem}
+ #customerScreen .grid{grid-template-columns:minmax(0,1fr)}
+ #customerScreen .grid .fishphoto{height:210px}
+ #customerScreen .home-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adminScreen .stats,#adminScreen .salegrid{grid-template-columns:minmax(0,1fr)}
+ #adminScreen .admintabs button{font-size:.73rem}
+}
+@media(hover:none) and (pointer:coarse){
+ button,.btn,a.btn,.store-nav-link{ -webkit-tap-highlight-color:transparent }
+ button,.btn,a.btn{touch-action:manipulation}
+}
 </style><style id="accounting-blue-theme">#accountingPane>.panel{background:linear-gradient(145deg,#f8fbff,#edf5fc)!important;color:#173b5b;border:1px solid #c8ddef!important;box-shadow:0 14px 36px #0b3d6812!important}#accountingPane h2,#accountingPane h3{color:#123f69}#accountingPane .stat{background:linear-gradient(145deg,#155b96,#0a3762)!important;border:1px solid #5b9acb!important;color:#fff}#accountingPane .stat b{color:#fff!important}#accountingPane .panel{background:#fff!important;border:1px solid #d4e5f3!important;box-shadow:0 8px 22px #174b7610!important}#accountingPane .field label{color:#214f77}#accountingPane .field input,#accountingPane .field select{background:#f6faff!important;border:1px solid #c5d9eb!important;color:#153b5d!important}#accountingPane .btn{background:linear-gradient(120deg,#1768a8,#104879)!important;color:#fff!important;border:1px solid #2e77b3!important}#accountingPane .btn.alt{background:#e7f1fa!important;color:#164f7e!important;border:1px solid #c2d9ec!important}#accountingPane table th{background:#e8f2fb;color:#164d7c}#accountingPane table td{border-bottom:1px solid #dce8f2}#accountingPane #accountingDateRange{color:#426987;font-weight:600}</style></head>
 <body>
 <header><div class="nav"><div class="logo"><img class="header-brand-image" src="assets/ss-aquatic-empire-logo.webp" alt="SS Aquatic Empire logo"><span class="brand-name">SS AQUATIC<br><b>EMPIRE</b></span></div><nav id="storeNav" aria-label="Main store navigation"><button class="store-nav-link active" data-customer-page="homePage">⌂ <span>Home</span></button><button class="store-nav-link" data-customer-page="shopPage">▣ <span>Shop</span></button><button class="store-nav-link" data-customer-page="competitionPage">🏆 <span>Competition</span></button><button class="store-nav-link" data-customer-page="rewardsPage">♔ <span>Rewards</span></button><button class="store-nav-link" data-customer-page="referralPage">♧ <span>Refer a Friend</span></button><button class="store-nav-link" data-customer-page="galleryPage">▧ <span>Fish Gallery</span></button><button class="store-nav-link" data-customer-page="trackingPage">▣ <span>Track Order</span></button><a class="store-nav-link" href="https://wa.me/601149723828" target="_blank" rel="noopener">✉ <span>Contact</span></a></nav><div class="navright"><button id="storeSearchButton" class="store-icon-button" type="button" aria-label="Search products">⌕</button><button id="storeCartButton" class="store-icon-button cart-icon-button" type="button" aria-label="Open cart">🛒</button><button id="storeWalletButton" class="store-icon-button wallet-icon-button" type="button" data-customer-page="walletPage" aria-label="Open wallet" title="My Wallet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h13a1 1 0 0 1 1 1v2H6a2.5 2.5 0 0 0-2.5 2.5v-3Z"/><path d="M3.5 9.5A2.5 2.5 0 0 1 6 7h14v12a1.5 1.5 0 0 1-1.5 1.5h-13A2 2 0 0 1 3.5 18.5v-9Z"/><path d="M20 11h-4a2 2 0 0 0 0 4h4v-4Z"/><circle cx="16" cy="13" r=".65" class="wallet-dot"/></svg></button><span id="who" class="muted"></span><button id="navLogout" class="pill hidden">Log out</button></div></div></header>
