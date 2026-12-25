@@ -860,6 +860,77 @@ body:has(#loginScreen:not(.hidden)) header .navright #storeWalletButton{display:
   #adminScreen.admin-section-open .admin-nav-items button{font-size:.78rem}
 }
 
+
+/* Unified responsive layout for desktop, tablet and mobile */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+img,video,canvas,svg{max-width:100%}
+button,input,select,textarea{max-width:100%}
+#customerScreen,#adminScreen,#agentScreen{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+#customerScreen .wrap,#agentScreen .wrap{width:min(100% - 40px,1440px);max-width:1440px;margin-inline:auto}
+#customerScreen .grid,#agentScreen .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));min-width:0}
+#customerScreen .panel,#agentScreen .panel,#adminScreen .panel{min-width:0;max-width:100%}
+#customerScreen .formgrid,#agentScreen .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#customerScreen input,#customerScreen select,#customerScreen textarea,#agentScreen input,#agentScreen select,#agentScreen textarea,#adminScreen input,#adminScreen select,#adminScreen textarea{width:100%;min-width:0}
+#customerScreen .tablewrap,#agentScreen .tablewrap,#adminScreen .tablewrap,#customerScreen .table-responsive,#agentScreen .table-responsive,#adminScreen .table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#adminScreen>.wrap{width:100%;max-width:1600px;margin-inline:auto}
+#adminScreen.admin-section-open>.wrap{display:grid!important;grid-template-columns:minmax(220px,258px) minmax(0,1fr)!important;align-items:start!important;gap:20px!important;width:100%!important;max-width:1600px!important}
+#adminScreen.admin-section-open .admin-workspace{grid-column:1!important;grid-row:1!important;position:sticky!important;top:14px!important;width:100%!important;max-width:none!important;min-width:0!important;max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;margin:0!important}
+#adminScreen.admin-section-open .adminpane,#adminScreen.admin-section-open .adminpane.active{grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important}
+#adminScreen.admin-section-open .adminpane>*{min-width:0;max-width:100%}
+#adminScreen .admin-pagebar{min-width:0;max-width:100%;flex-wrap:wrap}
+#adminScreen .admin-page-title{overflow-wrap:anywhere}
+#adminScreen .admin-nav-group,#adminScreen .admin-nav-items,#adminScreen .admin-nav-items button{min-width:0;max-width:100%}
+#adminScreen .admin-nav-items button{height:auto;min-height:42px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+#adminScreen .adminpane .stats,#adminScreen .adminpane .salegrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+#adminScreen .adminpane .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#adminScreen .adminpane .ordercard,#adminScreen .adminpane .invrow{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#adminScreen .adminpane .orderactions{display:flex;flex-wrap:wrap;gap:8px}
+#adminScreen .adminpane .orderactions .btn{flex:1 1 120px;min-width:0}
+@media(max-width:1050px){
+ #customerScreen .wrap,#agentScreen .wrap{width:calc(100% - 32px)}
+ #adminScreen.admin-section-open>.wrap{grid-template-columns:220px minmax(0,1fr)!important;gap:14px!important;padding-inline:16px!important}
+ #adminScreen.admin-section-open .admin-workspace{padding:10px!important}
+ #adminScreen .admin-nav-items button{font-size:.78rem;padding:8px}
+}
+@media(max-width:760px){
+ header .nav{gap:8px;padding:8px 12px;flex-wrap:wrap}
+ header .navright{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
+ #who{max-width:48vw;overflow-wrap:anywhere}
+ #customerScreen .wrap,#agentScreen .wrap{width:calc(100% - 24px)}
+ #customerScreen .formgrid,#agentScreen .formgrid{grid-template-columns:minmax(0,1fr)}
+ #customerScreen .grid,#agentScreen .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #adminScreen.admin-section-open>.wrap{display:flex!important;flex-direction:column!important;gap:12px!important;padding:12px!important}
+ #adminScreen.admin-section-open .admin-workspace{position:relative!important;top:auto!important;width:100%!important;max-height:34dvh!important;overflow:auto!important;padding:10px!important}
+ #adminScreen.admin-section-open .admintabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #adminScreen.admin-section-open .admin-nav-group{padding:8px!important}
+ #adminScreen.admin-section-open .admin-nav-title{font-size:.62rem;margin-bottom:6px}
+ #adminScreen.admin-section-open .admin-nav-items{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ #adminScreen.admin-section-open .admintabs .admin-nav-items button{width:100%!important;min-height:40px!important;padding:7px!important;font-size:.72rem!important;line-height:1.2!important}
+ #adminScreen.admin-section-open .adminpane,#adminScreen.admin-section-open .adminpane.active{width:100%!important;min-width:0!important}
+ #adminScreen .adminpane .formgrid{grid-template-columns:minmax(0,1fr)!important}
+ #adminScreen .adminpane .stats,#adminScreen .adminpane .salegrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #adminScreen .adminpane>.panel,#adminScreen .adminpane.panel{padding:14px!important}
+ #adminScreen .admin-pagebar{gap:10px!important;padding:12px!important}
+ #adminScreen .admin-pagebar .admin-back-button{width:100%;text-align:center}
+ #adminScreen .adminpane table{display:block;overflow-x:auto;white-space:nowrap}
+}
+@media(max-width:480px){
+ header .nav{align-items:flex-start}
+ header .navright{width:100%;justify-content:flex-end}
+ #customerScreen .grid,#agentScreen .grid{grid-template-columns:minmax(0,1fr)}
+ #adminScreen.admin-section-open>.wrap{padding:9px!important}
+ #adminScreen.admin-section-open .admin-workspace{max-height:30dvh!important}
+ #adminScreen.admin-section-open .admintabs{grid-template-columns:minmax(0,1fr)!important}
+ #adminScreen.admin-section-open .admin-nav-items{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #adminScreen.admin-section-open .admintabs .admin-nav-items button{font-size:.7rem!important;min-height:38px!important}
+ #adminScreen .adminpane .stats,#adminScreen .adminpane .salegrid{grid-template-columns:minmax(0,1fr)!important}
+ #adminScreen .adminpane .orderactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adminScreen .adminpane .orderactions .btn{width:100%}
+ #adminScreen .adminpane>.panel,#adminScreen .adminpane.panel{padding:11px!important;border-radius:13px!important}
+ #customerScreen .panel,#agentScreen .panel{padding:12px}
+}
+@media(hover:none) and (pointer:coarse){button,.btn,.admintabs button{min-height:42px}input,select,textarea{font-size:16px!important}}
+
 </style><style id="ss-aquatic-customer-background">
 /* Customer-facing 4K aquatic background — Admin remains independent */
 #customerScreen{
