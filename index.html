@@ -774,6 +774,92 @@ body:has(#loginScreen:not(.hidden)) header .navright #storeWalletButton{display:
 }
 @media(max-width:390px){#adminScreen>.wrap,#adminScreen.admin-section-open>.wrap{padding-left:9px!important;padding-right:9px!important}#adminScreen .stats,#adminScreen .salegrid{grid-template-columns:1fr 1fr!important}}
 
+
+/* Corrected responsive admin workspace: sidebar and content occupy separate columns */
+#adminScreen.admin-section-open>.wrap{
+  display:grid!important;
+  grid-template-columns:minmax(220px,250px) minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr);
+  gap:18px;
+  align-items:start;
+  width:100%;
+  max-width:1680px;
+  margin:0 auto;
+  padding:22px clamp(12px,2vw,28px) 52px;
+  box-sizing:border-box;
+}
+#adminScreen.admin-section-open>.wrap>.adminhead{display:none!important}
+#adminScreen.admin-section-open .admin-workspace{
+  display:block!important;
+  grid-column:1;grid-row:1 / span 2;
+  position:sticky;top:88px;
+  width:100%;max-width:none;min-width:0;
+  height:calc(100dvh - 108px);max-height:calc(100dvh - 108px);
+  overflow-x:hidden;overflow-y:auto;
+  margin:0;padding:12px;
+  box-sizing:border-box;
+  border:1px solid #168dd866;border-radius:18px;
+  background:linear-gradient(180deg,rgba(3,20,39,.98),rgba(4,30,53,.97));
+  box-shadow:0 14px 38px #0005,inset 0 1px #ffffff12;
+}
+#adminScreen.admin-section-open .admin-tools{display:none!important}
+#adminScreen.admin-section-open .admintabs{
+  display:flex!important;flex-direction:column;gap:10px;
+  width:100%;margin:0;padding:0;border:0;background:transparent;
+}
+#adminScreen.admin-section-open .admin-nav-group{width:100%;min-width:0;padding:10px 7px;box-sizing:border-box}
+#adminScreen.admin-section-open .admin-nav-items{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:5px}
+#adminScreen.admin-section-open .admintabs .admin-nav-items button{
+  display:flex;align-items:center;justify-content:flex-start;
+  width:100%;min-width:0;min-height:38px;padding:9px 10px;
+  box-sizing:border-box;white-space:normal;text-align:left;
+}
+#adminScreen.admin-section-open .admin-nav-items button span{min-width:0;overflow-wrap:anywhere}
+#adminScreen.admin-section-open .adminpane{
+  display:none!important;
+  grid-column:2;grid-row:1 / span 2;
+  width:100%;max-width:100%;min-width:0;
+  margin:0;padding:0;box-sizing:border-box;
+  overflow-wrap:anywhere;
+}
+#adminScreen.admin-section-open .adminpane.active{display:block!important}
+#adminScreen.admin-section-open .adminpane>*{max-width:100%;box-sizing:border-box}
+#adminScreen.admin-section-open .adminpane>.admin-pagebar{margin:0 0 18px;max-width:100%}
+#adminScreen.admin-section-open .adminpane .stats,
+#adminScreen.admin-section-open .adminpane .salegrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));}
+#adminScreen.admin-section-open .adminpane table{display:block;max-width:100%;overflow-x:auto}
+#adminScreen.admin-section-open .adminpane input,
+#adminScreen.admin-section-open .adminpane select,
+#adminScreen.admin-section-open .adminpane textarea{max-width:100%;box-sizing:border-box}
+@media(max-width:900px){
+  #adminScreen.admin-section-open>.wrap{grid-template-columns:minmax(190px,220px) minmax(0,1fr)!important;gap:13px;padding:16px 12px 40px}
+  #adminScreen.admin-section-open .admin-workspace{top:80px;height:calc(100dvh - 96px);max-height:calc(100dvh - 96px);padding:9px}
+}
+@media(max-width:680px){
+  #adminScreen.admin-section-open>.wrap{
+    display:flex!important;flex-direction:column;align-items:stretch;
+    gap:14px;padding:14px 10px 36px;
+  }
+  #adminScreen.admin-section-open .admin-workspace{
+    position:relative;top:auto;left:auto;
+    width:100%;height:auto;max-height:none;overflow:visible;
+    padding:10px;border-radius:15px;
+  }
+  #adminScreen.admin-section-open .admintabs{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  }
+  #adminScreen.admin-section-open .admin-nav-group{padding:7px 5px}
+  #adminScreen.admin-section-open .admin-nav-items{grid-template-columns:1fr!important}
+  #adminScreen.admin-section-open .adminpane.active{display:block!important;width:100%;min-width:0}
+  #adminScreen.admin-section-open .adminpane>.admin-pagebar{align-items:stretch;flex-direction:column;gap:10px;padding:12px}
+  #adminScreen.admin-section-open .admin-back-button{width:100%}
+}
+@media(max-width:390px){
+  #adminScreen.admin-section-open>.wrap{padding-left:8px;padding-right:8px}
+  #adminScreen.admin-section-open .admintabs{grid-template-columns:1fr}
+  #adminScreen.admin-section-open .admin-nav-items button{font-size:.78rem}
+}
+
 </style><style id="ss-aquatic-customer-background">
 /* Customer-facing 4K aquatic background — Admin remains independent */
 #customerScreen{
@@ -2534,46 +2620,7 @@ document.addEventListener('click',async function ssAdminActionBridge(e){
 
 
 
-/* Keep the same professional sidebar visible inside every admin workspace */
-#adminScreen.admin-section-open>.wrap{
-  display:grid!important;grid-template-columns:248px minmax(0,1fr);
-  grid-template-rows:minmax(0,1fr);gap:22px;align-items:start;
-  max-width:1680px;min-height:calc(100vh - 72px);padding:26px 26px 54px;
-}
-#adminScreen.admin-section-open .admin-workspace{
-  display:block!important;grid-column:1;grid-row:1;
-  position:sticky;top:92px;width:100%;max-width:none;height:calc(100vh - 116px);
-  overflow-y:auto;margin:0;padding:15px;border:1px solid #168dd866;border-radius:20px;
-  background:linear-gradient(180deg,rgba(3,20,39,.97),rgba(4,30,53,.96));
-  box-shadow:0 16px 44px #0005,inset 0 1px #ffffff12;
-}
-#adminScreen.admin-section-open .admin-tools{display:none!important}
-#adminScreen.admin-section-open .admintabs{
-  display:flex!important;flex-direction:column;gap:12px;width:100%;
-  margin:0;padding:0;border:0;background:transparent;
-}
-#adminScreen.admin-section-open .admin-nav-group{padding:11px 9px}
-#adminScreen.admin-section-open .admin-nav-items{display:grid;grid-template-columns:1fr;gap:5px}
-#adminScreen.admin-section-open .adminpane{
-  display:none!important;grid-column:2;grid-row:1;min-width:0;width:100%;margin:0;
-}
-#adminScreen.admin-section-open .adminpane.active{display:block!important}
-#adminScreen.admin-section-open .adminpane>.admin-pagebar{margin-bottom:18px}
-@media(max-width:1050px){
-  #adminScreen.admin-section-open>.wrap{grid-template-columns:218px minmax(0,1fr);gap:15px;padding:20px 16px 44px}
-  #adminScreen.admin-section-open .admin-workspace{padding:11px}
-}
-@media(max-width:760px){
-  #adminScreen.admin-section-open>.wrap{display:flex!important;flex-direction:column;gap:15px;padding:16px 12px 40px}
-  #adminScreen.admin-section-open .admin-workspace{position:static;height:auto;max-height:none;overflow:visible;width:100%;padding:11px}
-  #adminScreen.admin-section-open .admintabs{display:grid!important;grid-template-columns:1fr 1fr;gap:9px}
-  #adminScreen.admin-section-open .admin-nav-items{grid-template-columns:1fr 1fr}
-  #adminScreen.admin-section-open .adminpane.active{width:100%}
-}
-@media(max-width:420px){
-  #adminScreen.admin-section-open .admintabs{grid-template-columns:1fr}
-  #adminScreen.admin-section-open .admin-nav-items{grid-template-columns:1fr 1fr}
-}
+/* Previous misplaced admin layout override removed. */
 
 </style></head><body><main class="sheet"><header class="top"><div class="brand">SS Aquatic Empire</div><h1>Weekly Financial Statement</h1><p>Management accounts · Malaysian Ringgit (MYR)</p><div class="topmeta"><span>STATEMENT PERIOD&nbsp; <strong>${dateLabel}</strong></span><span>REFERENCE&nbsp; <strong>${weekLabel}</strong></span></div></header>
   <section class="content"><p class="eyebrow">Financial overview</p><div class="summary"><div class="metric"><span>Total paid income</span><strong>${moneyA(income)}</strong></div><div class="metric"><span>Total recorded expenses</span><strong>${moneyA(expenses)}</strong></div><div class="metric primary"><span>Net operating balance</span><strong>${moneyA(net)}</strong></div></div>
